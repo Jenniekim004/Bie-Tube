@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -7,7 +7,7 @@
   <link rel="manifest" href="/manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Ikhlasul Qolbi, S.T. — StreamHub</title>
+  <title>Ikhlasul Qolbi, S.T. â€” StreamHub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
@@ -138,7 +138,7 @@
         <div class="bg-[#15131e] border border-zinc-800/90 rounded-2xl p-3.5 sm:p-4 space-y-3.5">
           <div>
             <h1 id="currentVideoTitle" class="text-base sm:text-lg font-bold text-zinc-100 leading-snug">Judul Video</h1>
-            <p id="currentVideoMeta" class="text-xs text-zinc-400 mt-1">Channel • Resolusi</p>
+            <p id="currentVideoMeta" class="text-xs text-zinc-400 mt-1">Channel â€¢ Resolusi</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800/80">
@@ -259,7 +259,7 @@
   </nav>
 
   <script>
-    const YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWFCfe1dTqtMXF2ieL8";
+    const YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWfCfe1dTqtMXF2ieL8";
     const PIPED_NODES = [
       "https://pipedapi.kavin.rocks",
       "https://pipedapi.adminforge.de",
@@ -624,7 +624,7 @@
           </div>
           <div class="overflow-hidden flex-1">
             <h4 class="font-bold text-xs sm:text-sm text-zinc-100 truncate group-hover:text-purple-300 transition">${v.title}</h4>
-            <p class="text-[11px] text-zinc-400 truncate mt-0.5">${v.channel} • ${v.duration}</p>
+            <p class="text-[11px] text-zinc-400 truncate mt-0.5">${v.channel} â€¢ ${v.duration}</p>
           </div>
         </div>
       `).join('');
@@ -678,7 +678,7 @@
 
       loader.classList.remove('hidden');
       document.getElementById('currentVideoTitle').textContent = video.title;
-      document.getElementById('currentVideoMeta').textContent = `${video.channel} • Memuat kualitas ${quality}p...`;
+      document.getElementById('currentVideoMeta').textContent = `${video.channel} â€¢ Memuat kualitas ${quality}p...`;
 
       audioPlayer.pause();
       syncAudio.pause();
@@ -713,13 +713,13 @@
         try { await videoPlayer.play(); } catch (e) {}
 
         const resBadge = chosenH >= 2160 ? `${chosenH}p (4K)` : `${chosenH}p`;
-        document.getElementById('currentVideoMeta').textContent = `${video.channel} • Bebas Iklan • Resolusi Aktif: ${resBadge}`;
+        document.getElementById('currentVideoMeta').textContent = `${video.channel} â€¢ Bebas Iklan â€¢ Resolusi Aktif: ${resBadge}`;
       } else {
         videoPlayer.pause();
         videoPlayer.classList.add('hidden');
         fallbackIframe.classList.remove('hidden');
         fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`;
-        document.getElementById('currentVideoMeta').textContent = `${video.channel} • Mode Pemutar Cadangan Bebas Iklan`;
+        document.getElementById('currentVideoMeta').textContent = `${video.channel} â€¢ Mode Pemutar Cadangan Bebas Iklan`;
       }
 
       loader.classList.add('hidden');
