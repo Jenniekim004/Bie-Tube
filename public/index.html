@@ -55,14 +55,13 @@
       <button id="toggleBrandBtn" aria-label="Toggle Brand" class="p-2 rounded-full hover:bg-zinc-800/80 active:scale-95 transition text-zinc-300">
         <i class="fa-solid fa-bars text-base sm:text-lg"></i>
       </button>
-      <!-- Klik Logo = Kembali ke Beranda Rekomendasi -->
       <div id="brandWrapper" onclick="goHome()" title="Kembali ke Beranda" class="flex items-center gap-2.5 cursor-pointer select-none">
         <div id="videoIconBox" class="brand-icon w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 via-violet-600 to-indigo-700 flex items-center justify-center transition-all duration-500">
           <i class="fa-solid fa-play text-white text-xs sm:text-sm ml-0.5"></i>
         </div>
         <div id="brandTextBox" class="overflow-hidden transition-all duration-500 max-w-[230px]">
           <span id="brandTitle" class="brand-text-anim font-extrabold text-base sm:text-lg tracking-tight block whitespace-nowrap">
-            Ikhlasul Qalbi, S.T.
+            Ikhlasul Qolbi, S.T.
           </span>
           <span class="text-[9px] sm:text-[10px] text-purple-300/70 uppercase tracking-widest block -mt-1">Ad-Free Media</span>
         </div>
@@ -93,7 +92,6 @@
 
     <!-- ==================== 1. HALAMAN BERANDA (REKOMENDASI GRID) ==================== -->
     <section id="homeSection" class="space-y-4">
-      <!-- Chip Kategori Cepat -->
       <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button onclick="selectCategory(this, 'trending indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white transition">Semua</button>
         <button onclick="selectCategory(this, 'musik indonesia terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Musik</button>
@@ -103,20 +101,17 @@
         <button onclick="selectCategory(this, 'live streaming berita indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Live</button>
       </div>
 
-      <!-- Status Loading Beranda -->
       <div id="homeLoader" class="hidden py-16 flex flex-col items-center justify-center gap-3 text-zinc-400">
         <i class="fa-solid fa-circle-notch fa-spin text-3xl text-purple-500"></i>
         <span class="text-xs">Memuat rekomendasi video YouTube...</span>
       </div>
 
-      <!-- Grid Kartu Video Beranda -->
       <div id="homeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
     </section>
 
-    <!-- ==================== 2. HALAMAN PEMUTAR VIDEO (MUNCUL SAAT KARTU DIKLIK) ==================== -->
+    <!-- ==================== 2. HALAMAN PEMUTAR VIDEO ==================== -->
     <section id="watchSection" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
       <div class="lg:col-span-2 space-y-3 sm:space-y-4">
-        <!-- Tombol Kembali ke Beranda -->
         <div class="flex items-center justify-between">
           <button onclick="goHome()" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-300 hover:text-purple-300 bg-[#15131e] hover:bg-[#1f1c2c] border border-zinc-800 px-3.5 py-1.5 rounded-xl transition active:scale-95">
             <i class="fa-solid fa-arrow-left text-purple-400"></i>
@@ -125,9 +120,9 @@
           <span class="text-[11px] text-zinc-500">Mode Pemutar Bebas Iklan</span>
         </div>
 
-        <!-- Kotak Video Player -->
         <div class="relative bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
           <video id="mainVideoPlayer" class="w-full aspect-video bg-black" controls autoplay playsinline webkit-playsinline></video>
+          <iframe id="fallbackIframePlayer" class="hidden w-full aspect-video bg-black border-0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
           <audio id="syncAudioPlayer" preload="auto" class="hidden"></audio>
           
           <div id="videoLoader" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2">
@@ -140,7 +135,6 @@
           </div>
         </div>
 
-        <!-- Panel Kontrol Video -->
         <div class="bg-[#15131e] border border-zinc-800/90 rounded-2xl p-3.5 sm:p-4 space-y-3.5">
           <div>
             <h1 id="currentVideoTitle" class="text-base sm:text-lg font-bold text-zinc-100 leading-snug">Judul Video</h1>
@@ -168,7 +162,6 @@
               <i class="fa-solid fa-mobile-screen-button"></i> <span id="bgPlayText">Layar Mati: Aktif</span>
             </button>
 
-            <!-- Download Multi-Format -->
             <div class="relative ml-auto">
               <button onclick="toggleDownloadMenu()" class="flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-lg shadow-purple-600/25 transition active:scale-95">
                 <i class="fa-solid fa-download"></i> <span>Download</span>
@@ -268,13 +261,26 @@
 
   <script>
     const API_BASE = "/api";
+    const PIPED_NODES = [
+      "https://pipedapi.kavin.rocks",
+      "https://pipedapi.adminforge.de",
+      "https://api.piped.yt",
+      "https://pipedapi.drgns.space"
+    ];
+    const INVIDIOUS_NODES = [
+      "https://inv.nadeko.net",
+      "https://invidious.nerdvpn.de",
+      "https://yt.artemislena.eu"
+    ];
 
     let currentVideos = [];
     let activeVideoObj = null;
     let backgroundPlayEnabled = true;
     let hasSeparateAudio = false;
+    const STREAM_MEM_CACHE = {};
 
     const videoPlayer = document.getElementById('mainVideoPlayer');
+    const fallbackIframe = document.getElementById('fallbackIframePlayer');
     const syncAudio = document.getElementById('syncAudioPlayer');
     const audioPlayer = document.getElementById('mainAudioPlayer');
 
@@ -410,7 +416,102 @@
       `).join('');
     }
 
-    // 5. KATEGORI & PENCARIAN
+    // 5. EKSTRAKTOR STREAM LANGSUNG DARI BROWSER PENGGUNA
+    async function resolveDirectStreams(videoId) {
+      if (STREAM_MEM_CACHE[videoId]) return STREAM_MEM_CACHE[videoId];
+
+      // Coba Piped API langsung dari browser pengguna
+      for (const node of PIPED_NODES) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch(`${node}/streams/${videoId}`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const j = await res.json();
+
+          const audios = (j.audioStreams || []).sort((a, b) => {
+            const aMp4 = (a.mimeType || "").includes("mp4") ? 1 : 0;
+            const bMp4 = (b.mimeType || "").includes("mp4") ? 1 : 0;
+            return (bMp4 - aMp4) || ((b.bitrate || 0) - (a.bitrate || 0));
+          });
+          const bestAudio = audios.length ? audios[0].url : null;
+
+          const videoByHeight = {};
+          for (const v of (j.videoStreams || [])) {
+            const h = v.height;
+            if (!h || !v.url) continue;
+            const isMp4 = (v.mimeType || "").includes("mp4") ? 1 : 0;
+            const score = isMp4 * 100000000 + (v.bitrate || 0);
+            if (!videoByHeight[h] || score > videoByHeight[h].score) {
+              videoByHeight[h] = {
+                height: h,
+                url: v.url,
+                hasAudio: !v.videoOnly,
+                score
+              };
+            }
+          }
+
+          const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
+          if (qualities.length > 0) {
+            const result = { bestAudio, videoByHeight, availableQualities: qualities };
+            STREAM_MEM_CACHE[videoId] = result;
+            return result;
+          }
+        } catch (e) {}
+      }
+
+      // Fallback ke Invidious API langsung dari browser pengguna
+      for (const node of INVIDIOUS_NODES) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch(`${node}/api/v1/videos/${videoId}`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const j = await res.json();
+
+          let bestAudio = null;
+          const videoByHeight = {};
+
+          for (const af of (j.adaptiveFormats || [])) {
+            const type = af.type || "";
+            if (type.includes("audio/mp4") && af.url && !bestAudio) {
+              bestAudio = af.url;
+            } else if (type.includes("video/mp4") && af.url) {
+              const h = parseInt((af.resolution || "").replace("p", ""), 10);
+              if (!isNaN(h)) {
+                videoByHeight[h] = {
+                  height: h,
+                  url: af.url,
+                  hasAudio: false,
+                  score: parseInt(af.bitrate || "0", 10)
+                };
+              }
+            }
+          }
+
+          for (const fmt of (j.formatStreams || [])) {
+            const h = parseInt((fmt.resolution || "").replace("p", ""), 10);
+            if (!isNaN(h) && fmt.url && !videoByHeight[h]) {
+              videoByHeight[h] = { height: h, url: fmt.url, hasAudio: true, score: 500000 };
+            }
+          }
+
+          const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
+          if (qualities.length > 0) {
+            const result = { bestAudio, videoByHeight, availableQualities: qualities };
+            STREAM_MEM_CACHE[videoId] = result;
+            return result;
+          }
+        } catch (e) {}
+      }
+
+      return null;
+    }
+
+    // 6. KATEGORI & PENCARIAN
     function selectCategory(btnEl, query) {
       document.querySelectorAll('.cat-chip').forEach(el => {
         el.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition";
@@ -431,7 +532,7 @@
         currentVideos = data.videos || [];
         renderAllViews();
       } catch (err) {
-        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Gagal memuat daftar video. Pastikan server aktif.</div>`;
+        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Gagal memuat daftar video. Coba muat ulang halaman.</div>`;
       } finally {
         homeLoader.classList.add('hidden');
       }
@@ -441,7 +542,6 @@
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim();
       if (q) {
-        // Saat mencari, tampilkan hasil di Beranda (kecuali sedang di tab Musik)
         if (document.getElementById('musicSection').classList.contains('hidden')) {
           goHome(false);
         }
@@ -449,13 +549,12 @@
       }
     }
 
-    // 6. RENDER GRID BERANDA, SIDEBAR WATCH, DAN TAB MUSIK
+    // 7. RENDER GRID BERANDA, SIDEBAR WATCH, DAN TAB MUSIK
     function renderAllViews() {
       const homeGrid = document.getElementById('homeGrid');
       const videoContainer = document.getElementById('videoPlaylist');
       const musicContainer = document.getElementById('musicPlaylist');
 
-      // A. Grid Beranda (Tampilan Utama Tanpa Pemutar Langsung)
       homeGrid.innerHTML = currentVideos.map(v => `
         <div onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="group cursor-pointer flex flex-col gap-2.5 bg-[#15131e]/60 hover:bg-[#15131e] border border-zinc-800/60 hover:border-purple-500/40 rounded-2xl p-2.5 transition">
           <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-900">
@@ -477,7 +576,6 @@
         </div>
       `).join('');
 
-      // B. Sidebar saat mode Watch aktif
       videoContainer.innerHTML = currentVideos.map(v => {
         const isActive = activeVideoObj && v.id === activeVideoObj.id;
         return `
@@ -493,7 +591,6 @@
         </div>`;
       }).join('');
 
-      // C. Daftar Tab Musik
       musicContainer.innerHTML = currentVideos.map(v => `
         <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="bg-[#15131e] hover:bg-[#1f1c2c] border border-zinc-800/80 hover:border-purple-500/40 p-3 rounded-2xl cursor-pointer transition flex items-center gap-3 group">
           <div class="relative w-14 h-14 rounded-xl overflow-hidden shrink-0">
@@ -510,7 +607,7 @@
       `).join('');
     }
 
-    // 7. NAVIGASI BERANDA <-> WATCH <-> MUSIK
+    // 8. NAVIGASI BERANDA <-> WATCH <-> MUSIK
     function goHome(stopPlayback = false) {
       if (stopPlayback) {
         videoPlayer.pause();
@@ -549,32 +646,39 @@
       }
     }
 
-    // 8. PUTAR VIDEO & UBAH KUALITAS
+    // 9. PUTAR VIDEO & UBAH KUALITAS
     async function playYouTubeVideo(video, preserveTime = 0, requestedQuality = null) {
       activeVideoObj = video;
       renderAllViews();
       updateMediaSession(video);
 
-      const quality = requestedQuality || document.getElementById('qualitySelect').value || "1080";
+      const quality = parseInt(requestedQuality || document.getElementById('qualitySelect').value || "1080", 10);
       const loader = document.getElementById('videoLoader');
 
       loader.classList.remove('hidden');
       document.getElementById('currentVideoTitle').textContent = video.title;
       document.getElementById('currentVideoMeta').textContent = `${video.channel} • Memuat kualitas ${quality}p...`;
 
-      try {
-        const res = await fetch(`${API_BASE}/stream/${video.id}?quality=${quality}&mode=video`);
-        const data = await res.json();
+      audioPlayer.pause();
+      syncAudio.pause();
 
-        audioPlayer.pause();
-        syncAudio.pause();
+      const streamData = await resolveDirectStreams(video.id);
 
-        updateQualityDropdown(data.available_qualities, data.actual_height);
+      if (streamData && streamData.availableQualities.length > 0) {
+        fallbackIframe.classList.add('hidden');
+        fallbackIframe.src = "";
+        videoPlayer.classList.remove('hidden');
 
-        hasSeparateAudio = Boolean(data.audio_url);
-        videoPlayer.src = data.stream_url;
+        const avail = streamData.availableQualities;
+        const chosenH = avail.find(h => h <= quality) || avail[avail.length - 1];
+        const chosen = streamData.videoByHeight[chosenH];
+
+        updateQualityDropdown(avail, chosenH);
+
+        hasSeparateAudio = !chosen.hasAudio && Boolean(streamData.bestAudio);
+        videoPlayer.src = chosen.url;
         if (hasSeparateAudio) {
-          syncAudio.src = data.audio_url;
+          syncAudio.src = streamData.bestAudio;
           syncAudio.load();
         } else {
           syncAudio.removeAttribute('src');
@@ -585,15 +689,22 @@
           videoPlayer.currentTime = preserveTime;
           if (hasSeparateAudio) syncAudio.currentTime = preserveTime;
         }
-        await videoPlayer.play();
+        try {
+          await videoPlayer.play();
+        } catch (e) {}
 
-        const resBadge = data.actual_height >= 2160 ? `${data.actual_height}p (4K)` : `${data.actual_height}p`;
+        const resBadge = chosenH >= 2160 ? `${chosenH}p (4K)` : `${chosenH}p`;
         document.getElementById('currentVideoMeta').textContent = `${video.channel} • Bebas Iklan • Resolusi Aktif: ${resBadge}`;
-      } catch (e) {
-        document.getElementById('currentVideoMeta').textContent = "Gagal memuat video.";
-      } finally {
-        loader.classList.add('hidden');
+      } else {
+        // Fallback otomatis ke YouTube No-Cookie Embed jika seluruh node stream sedang sibuk
+        videoPlayer.pause();
+        videoPlayer.classList.add('hidden');
+        fallbackIframe.classList.remove('hidden');
+        fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`;
+        document.getElementById('currentVideoMeta').textContent = `${video.channel} • Mode Pemutar Cadangan Bebas Iklan`;
       }
+
+      loader.classList.add('hidden');
     }
 
     function changeQuality() {
@@ -602,7 +713,7 @@
       playYouTubeVideo(activeVideoObj, videoPlayer.currentTime, selectedQ);
     }
 
-    // 9. PUTAR MUSIK
+    // 10. PUTAR MUSIK
     async function playYouTubeMusic(video) {
       activeVideoObj = video;
       updateMediaSession(video);
@@ -614,18 +725,17 @@
       document.getElementById('musicThumb').src = video.thumb;
       document.getElementById('musicStatus').textContent = "Menyiapkan audio...";
 
-      try {
-        const res = await fetch(`${API_BASE}/stream/${video.id}?mode=music`);
-        const data = await res.json();
-        audioPlayer.src = data.stream_url;
-        audioPlayer.play();
+      const streamData = await resolveDirectStreams(video.id);
+      if (streamData && streamData.bestAudio) {
+        audioPlayer.src = streamData.bestAudio;
+        audioPlayer.play().catch(() => {});
         document.getElementById('musicStatus').textContent = "Memutar audio (Layar mati aktif)";
-      } catch (e) {
-        document.getElementById('musicStatus').textContent = "Gagal memuat audio.";
+      } else {
+        document.getElementById('musicStatus').textContent = "Audio sedang tidak tersedia untuk lagu ini.";
       }
     }
 
-    // 10. DOWNLOAD MULTI-FORMAT
+    // 11. DOWNLOAD MULTI-FORMAT
     function toggleDownloadMenu() {
       document.getElementById('downloadDropdown').classList.toggle('hidden');
     }
@@ -633,14 +743,18 @@
     async function triggerDownload(formatType, quality) {
       document.getElementById('downloadDropdown').classList.add('hidden');
       if (!activeVideoObj) return alert("Pilih video atau lagu terlebih dahulu.");
-      const mode = (formatType === 'mp3' || formatType === 'm4a' || formatType === 'audio') ? 'music' : 'video';
-      const q = mode === 'music' ? '1080' : quality;
-      try {
-        const res = await fetch(`${API_BASE}/stream/${activeVideoObj.id}?quality=${q}&mode=${mode}`);
-        const data = await res.json();
-        if (data.stream_url) window.open(data.stream_url, '_blank');
-      } catch (e) {
-        alert("Gagal menyiapkan tautan download.");
+
+      const streamData = await resolveDirectStreams(activeVideoObj.id);
+      if (!streamData) return alert("Tautan unduhan sedang sibuk, coba beberapa detik lagi.");
+
+      if (formatType === 'mp3' || formatType === 'm4a' || formatType === 'audio') {
+        if (streamData.bestAudio) window.open(streamData.bestAudio, '_blank');
+      } else {
+        const targetH = parseInt(quality, 10);
+        const avail = streamData.availableQualities;
+        const chosenH = avail.find(h => h <= targetH) || avail[avail.length - 1];
+        const chosen = streamData.videoByHeight[chosenH];
+        if (chosen && chosen.url) window.open(chosen.url, '_blank');
       }
     }
 
@@ -650,9 +764,7 @@
       }
     });
 
-    // Muat halaman Beranda Rekomendasi (tanpa membuka pemutar otomatis)
     loadYouTubeFeed("trending indonesia");
   </script>
 </body>
 </html>
-
