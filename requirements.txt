@@ -1,3 +1,2 @@
-fastapi
-yt-dlp
+﻿fastapi
 requests
