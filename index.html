@@ -580,6 +580,53 @@
       return [];
     }
 
+    const YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWFCfe1dTqtMXF2ieL8";
+
+    function parseIsoDur(iso) {
+      if (!iso || iso === "P0D") return "LIVE";
+      const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+      if (!m) return "HD";
+      const h = parseInt(m[1] || "0", 10);
+      const mins = parseInt(m[2] || "0", 10);
+      const secs = parseInt(m[3] || "0", 10);
+      return h > 0
+        ? `${h}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
+        : `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    async function searchYouTubeDirectV3(query) {
+      try {
+        const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=16&regionCode=ID&q=${encodeURIComponent(query)}&key=${YT_API_KEY}`;
+        const sRes = await fetch(sUrl);
+        if (!sRes.ok) return [];
+        const sData = await sRes.json();
+        const items = sData.items || [];
+        const ids = items.map(i => i.id && i.id.videoId).filter(Boolean);
+
+        const durMap = {};
+        if (ids.length > 0) {
+          const vUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids.join(',')}&key=${YT_API_KEY}`;
+          const vRes = await fetch(vUrl);
+          if (vRes.ok) {
+            const vData = await vRes.json();
+            for (const v of (vData.items || [])) {
+              durMap[v.id] = parseIsoDur(v.contentDetails && v.contentDetails.duration);
+            }
+          }
+        }
+
+        return items.filter(i => i.id && i.id.videoId).map(i => ({
+          id: i.id.videoId,
+          title: (i.snippet && i.snippet.title) || "YouTube Video",
+          channel: (i.snippet && i.snippet.channelTitle) || "YouTube Channel",
+          duration: durMap[i.id.videoId] || "HD",
+          thumb: `https://i.ytimg.com/vi/${i.id.videoId}/hqdefault.jpg`
+        }));
+      } catch (e) {
+        return [];
+      }
+    }
+
     async function loadYouTubeFeed(query = "trending indonesia") {
       const homeLoader = document.getElementById('homeLoader');
       const homeGrid = document.getElementById('homeGrid');
@@ -587,14 +634,9 @@
       homeGrid.innerHTML = "";
 
       try {
-        // Jalankan pencarian browser-side & backend secara paralel, ambil mana yang paling cepat berhasil
-        let videos = await searchFromBrowserNodes(query);
+        let videos = await searchYouTubeDirectV3(query);
         if (!videos || videos.length === 0) {
-          const res = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}`);
-          if (res.ok) {
-            const data = await res.json();
-            videos = data.videos || [];
-          }
+          videos = await searchFromBrowserNodes(query);
         }
 
         currentVideos = videos;
@@ -840,4 +882,5 @@
   </script>
 </body>
 </html>
+
 
