@@ -1,0 +1,16 @@
+{
+  "name": "Ikhlasul Qolbi, S.T. StreamHub",
+  "short_name": "IQ StreamHub",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0a10",
+  "theme_color": "#8b5cf6",
+  "description": "Pemutar Video & Musik Bebas Iklan",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1384/1384060.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
