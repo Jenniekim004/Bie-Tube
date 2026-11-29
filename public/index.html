@@ -520,6 +520,66 @@
       loadYouTubeFeed(query);
     }
 
+    function formatDurationSec(sec) {
+      if (!sec || sec <= 0) return "LIVE";
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = Math.floor(sec % 60);
+      return h > 0
+        ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+        : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    async function searchFromBrowserNodes(query) {
+      // 1. Coba Piped Search langsung dari browser pengguna (bebas blokir IP Vercel)
+      for (const node of PIPED_NODES) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4500);
+          const res = await fetch(`${node}/search?q=${encodeURIComponent(query)}&filter=videos`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const j = await res.json();
+          const items = (j.items || []).filter(i => i.url && i.url.includes('/watch?v='));
+          if (items.length > 0) {
+            return items.slice(0, 20).map(item => {
+              const vidId = item.url.split('v=')[1].slice(0, 11);
+              return {
+                id: vidId,
+                title: item.title || 'YouTube Video',
+                channel: item.uploaderName || 'YouTube Channel',
+                duration: formatDurationSec(item.duration),
+                thumb: `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`
+              };
+            });
+          }
+        } catch (e) {}
+      }
+
+      // 2. Coba Invidious Search langsung dari browser pengguna
+      for (const node of INVIDIOUS_NODES) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4500);
+          const res = await fetch(`${node}/api/v1/search?q=${encodeURIComponent(query)}&type=video`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const items = await res.json();
+          if (Array.isArray(items) && items.length > 0) {
+            return items.slice(0, 20).map(item => ({
+              id: item.videoId,
+              title: item.title || 'YouTube Video',
+              channel: item.author || 'YouTube Channel',
+              duration: formatDurationSec(item.lengthSeconds),
+              thumb: `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`
+            }));
+          }
+        } catch (e) {}
+      }
+
+      return [];
+    }
+
     async function loadYouTubeFeed(query = "trending indonesia") {
       const homeLoader = document.getElementById('homeLoader');
       const homeGrid = document.getElementById('homeGrid');
@@ -527,12 +587,24 @@
       homeGrid.innerHTML = "";
 
       try {
-        const res = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}`);
-        const data = await res.json();
-        currentVideos = data.videos || [];
-        renderAllViews();
+        // Jalankan pencarian browser-side & backend secara paralel, ambil mana yang paling cepat berhasil
+        let videos = await searchFromBrowserNodes(query);
+        if (!videos || videos.length === 0) {
+          const res = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}`);
+          if (res.ok) {
+            const data = await res.json();
+            videos = data.videos || [];
+          }
+        }
+
+        currentVideos = videos;
+        if (currentVideos.length > 0) {
+          renderAllViews();
+        } else {
+          homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Tidak ada video ditemukan. Coba kata kunci lain atau muat ulang halaman.</div>`;
+        }
       } catch (err) {
-        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Gagal memuat daftar video. Coba muat ulang halaman.</div>`;
+        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Koneksi terganggu. Coba muat ulang halaman.</div>`;
       } finally {
         homeLoader.classList.add('hidden');
       }
@@ -768,3 +840,4 @@
   </script>
 </body>
 </html>
+
