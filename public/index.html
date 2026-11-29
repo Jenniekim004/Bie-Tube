@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -90,7 +90,7 @@
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-5">
 
-    <!-- ==================== 1. HALAMAN BERANDA (REKOMENDASI GRID) ==================== -->
+    <!-- 1. HALAMAN BERANDA -->
     <section id="homeSection" class="space-y-4">
       <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button onclick="selectCategory(this, 'trending indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white transition">Semua</button>
@@ -103,13 +103,13 @@
 
       <div id="homeLoader" class="hidden py-16 flex flex-col items-center justify-center gap-3 text-zinc-400">
         <i class="fa-solid fa-circle-notch fa-spin text-3xl text-purple-500"></i>
-        <span class="text-xs">Memuat rekomendasi video YouTube...</span>
+        <span class="text-xs">Memuat video YouTube...</span>
       </div>
 
       <div id="homeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
     </section>
 
-    <!-- ==================== 2. HALAMAN PEMUTAR VIDEO ==================== -->
+    <!-- 2. HALAMAN PEMUTAR VIDEO -->
     <section id="watchSection" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
       <div class="lg:col-span-2 space-y-3 sm:space-y-4">
         <div class="flex items-center justify-between">
@@ -201,7 +201,6 @@
         </div>
       </div>
 
-      <!-- Sidebar Video Berikutnya -->
       <div class="space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Video Berikutnya</h2>
@@ -211,7 +210,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3. TAB MUSIK ==================== -->
+    <!-- 3. TAB MUSIK -->
     <section id="musicSection" class="hidden space-y-5">
       <div class="bg-gradient-to-br from-[#191526] via-[#15131e] to-[#0b0a10] border border-purple-500/20 rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
         <div class="flex items-center gap-4 w-full md:w-auto">
@@ -260,7 +259,7 @@
   </nav>
 
   <script>
-    const API_BASE = "/api";
+    const YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWFCfe1dTqtMXF2ieL8";
     const PIPED_NODES = [
       "https://pipedapi.kavin.rocks",
       "https://pipedapi.adminforge.de",
@@ -284,22 +283,17 @@
     const syncAudio = document.getElementById('syncAudioPlayer');
     const audioPlayer = document.getElementById('mainAudioPlayer');
 
-    // SINKRONISASI VIDEO HD + AUDIO TERPISAH
     videoPlayer.addEventListener('play', () => {
       if (hasSeparateAudio && syncAudio.src) {
         syncAudio.currentTime = videoPlayer.currentTime;
         syncAudio.play().catch(() => {});
       }
     });
-    videoPlayer.addEventListener('pause', () => {
-      if (hasSeparateAudio) syncAudio.pause();
-    });
+    videoPlayer.addEventListener('pause', () => { if (hasSeparateAudio) syncAudio.pause(); });
     videoPlayer.addEventListener('seeking', () => {
       if (hasSeparateAudio && syncAudio.src) syncAudio.currentTime = videoPlayer.currentTime;
     });
-    videoPlayer.addEventListener('waiting', () => {
-      if (hasSeparateAudio) syncAudio.pause();
-    });
+    videoPlayer.addEventListener('waiting', () => { if (hasSeparateAudio) syncAudio.pause(); });
     videoPlayer.addEventListener('playing', () => {
       if (hasSeparateAudio && syncAudio.src) {
         if (Math.abs(syncAudio.currentTime - videoPlayer.currentTime) > 0.35) {
@@ -312,11 +306,8 @@
       syncAudio.volume = videoPlayer.volume;
       syncAudio.muted = videoPlayer.muted;
     });
-    videoPlayer.addEventListener('ratechange', () => {
-      syncAudio.playbackRate = videoPlayer.playbackRate;
-    });
+    videoPlayer.addEventListener('ratechange', () => { syncAudio.playbackRate = videoPlayer.playbackRate; });
 
-    // 1. ANIMASI LOGO KIRI ATAS
     let isCompact = false;
     function toggleBrandAnimation(e) {
       if (e) e.stopPropagation();
@@ -339,15 +330,12 @@
     }
     document.getElementById('toggleBrandBtn').addEventListener('click', toggleBrandAnimation);
 
-    // 2. BACKGROUND PLAY
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && backgroundPlayEnabled) {
-        if (!videoPlayer.paused && videoPlayer.src) {
-          setTimeout(() => {
-            videoPlayer.play().catch(() => {});
-            if (hasSeparateAudio && syncAudio.src) syncAudio.play().catch(() => {});
-          }, 150);
-        }
+      if (document.hidden && backgroundPlayEnabled && !videoPlayer.paused && videoPlayer.src) {
+        setTimeout(() => {
+          videoPlayer.play().catch(() => {});
+          if (hasSeparateAudio && syncAudio.src) syncAudio.play().catch(() => {});
+        }, 150);
       }
     });
 
@@ -384,7 +372,6 @@
       }
     }
 
-    // 3. MODE PIP
     async function togglePiP() {
       try {
         if (document.pictureInPictureElement) {
@@ -395,7 +382,6 @@
       } catch (err) {}
     }
 
-    // 4. DROPDOWN KUALITAS DINAMIS
     function formatQualityLabel(h) {
       if (h >= 2160) return `${h}p (4K Ultra HD)`;
       if (h >= 1440) return `${h}p (2K QHD)`;
@@ -416,11 +402,9 @@
       `).join('');
     }
 
-    // 5. EKSTRAKTOR STREAM LANGSUNG DARI BROWSER PENGGUNA
     async function resolveDirectStreams(videoId) {
       if (STREAM_MEM_CACHE[videoId]) return STREAM_MEM_CACHE[videoId];
 
-      // Coba Piped API langsung dari browser pengguna
       for (const node of PIPED_NODES) {
         try {
           const ctrl = new AbortController();
@@ -444,12 +428,7 @@
             const isMp4 = (v.mimeType || "").includes("mp4") ? 1 : 0;
             const score = isMp4 * 100000000 + (v.bitrate || 0);
             if (!videoByHeight[h] || score > videoByHeight[h].score) {
-              videoByHeight[h] = {
-                height: h,
-                url: v.url,
-                hasAudio: !v.videoOnly,
-                score
-              };
+              videoByHeight[h] = { height: h, url: v.url, hasAudio: !v.videoOnly, score };
             }
           }
 
@@ -462,7 +441,6 @@
         } catch (e) {}
       }
 
-      // Fallback ke Invidious API langsung dari browser pengguna
       for (const node of INVIDIOUS_NODES) {
         try {
           const ctrl = new AbortController();
@@ -482,12 +460,7 @@
             } else if (type.includes("video/mp4") && af.url) {
               const h = parseInt((af.resolution || "").replace("p", ""), 10);
               if (!isNaN(h)) {
-                videoByHeight[h] = {
-                  height: h,
-                  url: af.url,
-                  hasAudio: false,
-                  score: parseInt(af.bitrate || "0", 10)
-                };
+                videoByHeight[h] = { height: h, url: af.url, hasAudio: false, score: parseInt(af.bitrate || "0", 10) };
               }
             }
           }
@@ -511,77 +484,6 @@
       return null;
     }
 
-    // 6. KATEGORI & PENCARIAN
-    function selectCategory(btnEl, query) {
-      document.querySelectorAll('.cat-chip').forEach(el => {
-        el.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition";
-      });
-      btnEl.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white transition";
-      loadYouTubeFeed(query);
-    }
-
-    function formatDurationSec(sec) {
-      if (!sec || sec <= 0) return "LIVE";
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = Math.floor(sec % 60);
-      return h > 0
-        ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-        : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    async function searchFromBrowserNodes(query) {
-      // 1. Coba Piped Search langsung dari browser pengguna (bebas blokir IP Vercel)
-      for (const node of PIPED_NODES) {
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 4500);
-          const res = await fetch(`${node}/search?q=${encodeURIComponent(query)}&filter=videos`, { signal: ctrl.signal });
-          clearTimeout(t);
-          if (!res.ok) continue;
-          const j = await res.json();
-          const items = (j.items || []).filter(i => i.url && i.url.includes('/watch?v='));
-          if (items.length > 0) {
-            return items.slice(0, 20).map(item => {
-              const vidId = item.url.split('v=')[1].slice(0, 11);
-              return {
-                id: vidId,
-                title: item.title || 'YouTube Video',
-                channel: item.uploaderName || 'YouTube Channel',
-                duration: formatDurationSec(item.duration),
-                thumb: `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`
-              };
-            });
-          }
-        } catch (e) {}
-      }
-
-      // 2. Coba Invidious Search langsung dari browser pengguna
-      for (const node of INVIDIOUS_NODES) {
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 4500);
-          const res = await fetch(`${node}/api/v1/search?q=${encodeURIComponent(query)}&type=video`, { signal: ctrl.signal });
-          clearTimeout(t);
-          if (!res.ok) continue;
-          const items = await res.json();
-          if (Array.isArray(items) && items.length > 0) {
-            return items.slice(0, 20).map(item => ({
-              id: item.videoId,
-              title: item.title || 'YouTube Video',
-              channel: item.author || 'YouTube Channel',
-              duration: formatDurationSec(item.lengthSeconds),
-              thumb: `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`
-            }));
-          }
-        } catch (e) {}
-      }
-
-      return [];
-    }
-
-    const YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWFCfe1dTqtMXF2ieL8";
-
     function parseIsoDur(iso) {
       if (!iso || iso === "P0D") return "LIVE";
       const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
@@ -594,37 +496,49 @@
         : `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
-    async function searchYouTubeDirectV3(query) {
-      try {
-        const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=16&regionCode=ID&q=${encodeURIComponent(query)}&key=${YT_API_KEY}`;
-        const sRes = await fetch(sUrl);
-        if (!sRes.ok) return [];
-        const sData = await sRes.json();
-        const items = sData.items || [];
-        const ids = items.map(i => i.id && i.id.videoId).filter(Boolean);
+    function decodeHtmlEntities(str) {
+      const txt = document.createElement("textarea");
+      txt.innerHTML = str || "";
+      return txt.value;
+    }
 
-        const durMap = {};
-        if (ids.length > 0) {
-          const vUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids.join(',')}&key=${YT_API_KEY}`;
-          const vRes = await fetch(vUrl);
-          if (vRes.ok) {
-            const vData = await vRes.json();
-            for (const v of (vData.items || [])) {
-              durMap[v.id] = parseIsoDur(v.contentDetails && v.contentDetails.duration);
-            }
+    async function searchYouTubeDirectV3(query) {
+      const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=16&regionCode=ID&q=${encodeURIComponent(query)}&key=${YT_API_KEY}`;
+      const sRes = await fetch(sUrl);
+      const sData = await sRes.json();
+      if (!sRes.ok) {
+        throw new Error((sData.error && sData.error.message) || "Gagal memuat YouTube API");
+      }
+      const items = sData.items || [];
+      const ids = items.map(i => i.id && i.id.videoId).filter(Boolean);
+
+      const durMap = {};
+      if (ids.length > 0) {
+        const vUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids.join(',')}&key=${YT_API_KEY}`;
+        const vRes = await fetch(vUrl);
+        if (vRes.ok) {
+          const vData = await vRes.json();
+          for (const v of (vData.items || [])) {
+            durMap[v.id] = parseIsoDur(v.contentDetails && v.contentDetails.duration);
           }
         }
-
-        return items.filter(i => i.id && i.id.videoId).map(i => ({
-          id: i.id.videoId,
-          title: (i.snippet && i.snippet.title) || "YouTube Video",
-          channel: (i.snippet && i.snippet.channelTitle) || "YouTube Channel",
-          duration: durMap[i.id.videoId] || "HD",
-          thumb: `https://i.ytimg.com/vi/${i.id.videoId}/hqdefault.jpg`
-        }));
-      } catch (e) {
-        return [];
       }
+
+      return items.filter(i => i.id && i.id.videoId).map(i => ({
+        id: i.id.videoId,
+        title: decodeHtmlEntities((i.snippet && i.snippet.title) || "YouTube Video"),
+        channel: decodeHtmlEntities((i.snippet && i.snippet.channelTitle) || "YouTube Channel"),
+        duration: durMap[i.id.videoId] || "HD",
+        thumb: `https://i.ytimg.com/vi/${i.id.videoId}/hqdefault.jpg`
+      }));
+    }
+
+    function selectCategory(btnEl, query) {
+      document.querySelectorAll('.cat-chip').forEach(el => {
+        el.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition";
+      });
+      btnEl.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white transition";
+      loadYouTubeFeed(query);
     }
 
     async function loadYouTubeFeed(query = "trending indonesia") {
@@ -634,19 +548,15 @@
       homeGrid.innerHTML = "";
 
       try {
-        let videos = await searchYouTubeDirectV3(query);
-        if (!videos || videos.length === 0) {
-          videos = await searchFromBrowserNodes(query);
-        }
-
+        const videos = await searchYouTubeDirectV3(query);
         currentVideos = videos;
         if (currentVideos.length > 0) {
           renderAllViews();
         } else {
-          homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Tidak ada video ditemukan. Coba kata kunci lain atau muat ulang halaman.</div>`;
+          homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Tidak ada video ditemukan untuk kata kunci tersebut.</div>`;
         }
       } catch (err) {
-        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Koneksi terganggu. Coba muat ulang halaman.</div>`;
+        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-red-400">Error API: ${err.message}</div>`;
       } finally {
         homeLoader.classList.add('hidden');
       }
@@ -663,7 +573,6 @@
       }
     }
 
-    // 7. RENDER GRID BERANDA, SIDEBAR WATCH, DAN TAB MUSIK
     function renderAllViews() {
       const homeGrid = document.getElementById('homeGrid');
       const videoContainer = document.getElementById('videoPlaylist');
@@ -721,7 +630,6 @@
       `).join('');
     }
 
-    // 8. NAVIGASI BERANDA <-> WATCH <-> MUSIK
     function goHome(stopPlayback = false) {
       if (stopPlayback) {
         videoPlayer.pause();
@@ -760,7 +668,6 @@
       }
     }
 
-    // 9. PUTAR VIDEO & UBAH KUALITAS
     async function playYouTubeVideo(video, preserveTime = 0, requestedQuality = null) {
       activeVideoObj = video;
       renderAllViews();
@@ -803,14 +710,11 @@
           videoPlayer.currentTime = preserveTime;
           if (hasSeparateAudio) syncAudio.currentTime = preserveTime;
         }
-        try {
-          await videoPlayer.play();
-        } catch (e) {}
+        try { await videoPlayer.play(); } catch (e) {}
 
         const resBadge = chosenH >= 2160 ? `${chosenH}p (4K)` : `${chosenH}p`;
         document.getElementById('currentVideoMeta').textContent = `${video.channel} • Bebas Iklan • Resolusi Aktif: ${resBadge}`;
       } else {
-        // Fallback otomatis ke YouTube No-Cookie Embed jika seluruh node stream sedang sibuk
         videoPlayer.pause();
         videoPlayer.classList.add('hidden');
         fallbackIframe.classList.remove('hidden');
@@ -827,7 +731,6 @@
       playYouTubeVideo(activeVideoObj, videoPlayer.currentTime, selectedQ);
     }
 
-    // 10. PUTAR MUSIK
     async function playYouTubeMusic(video) {
       activeVideoObj = video;
       updateMediaSession(video);
@@ -849,7 +752,6 @@
       }
     }
 
-    // 11. DOWNLOAD MULTI-FORMAT
     function toggleDownloadMenu() {
       document.getElementById('downloadDropdown').classList.toggle('hidden');
     }
@@ -882,5 +784,3 @@
   </script>
 </body>
 </html>
-
-
