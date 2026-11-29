@@ -630,11 +630,18 @@
       document.getElementById('downloadDropdown').classList.toggle('hidden');
     }
 
-    function triggerDownload(formatType, quality) {
+    async function triggerDownload(formatType, quality) {
       document.getElementById('downloadDropdown').classList.add('hidden');
       if (!activeVideoObj) return alert("Pilih video atau lagu terlebih dahulu.");
-      const downloadUrl = `${API_BASE}/download/${activeVideoObj.id}?format_type=${formatType}&quality=${quality}`;
-      window.open(downloadUrl, '_blank');
+      const mode = (formatType === 'mp3' || formatType === 'm4a' || formatType === 'audio') ? 'music' : 'video';
+      const q = mode === 'music' ? '1080' : quality;
+      try {
+        const res = await fetch(`${API_BASE}/stream/${activeVideoObj.id}?quality=${q}&mode=${mode}`);
+        const data = await res.json();
+        if (data.stream_url) window.open(data.stream_url, '_blank');
+      } catch (e) {
+        alert("Gagal menyiapkan tautan download.");
+      }
     }
 
     window.addEventListener('click', (e) => {
@@ -648,3 +655,4 @@
   </script>
 </body>
 </html>
+
