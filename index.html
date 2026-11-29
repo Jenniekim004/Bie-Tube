@@ -1,0 +1,843 @@
+﻿<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0b14" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ikhlasul Qolbi, S.T. — StreamHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0b0a10;
+      --surface: #15131e;
+      --surface-hover: #1f1c2c;
+      --accent-purple: #8b5cf6;
+      --accent-violet: #a855f7;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: #f4f4f6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0a10; }
+    ::-webkit-scrollbar-thumb { background: #2e2942; border-radius: 99px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes logoReveal {
+      0% { opacity: 0; transform: translateX(-10px) scale(0.95); letter-spacing: 0.15em; }
+      100% { opacity: 1; transform: translateX(0) scale(1); letter-spacing: normal; }
+    }
+    @keyframes pulsePurple {
+      0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); }
+      50% { transform: scale(1.08) rotate(-5deg); box-shadow: 0 0 24px rgba(168, 85, 247, 0.7); }
+    }
+    .brand-icon { animation: pulsePurple 3s infinite ease-in-out; }
+    .brand-text-anim {
+      animation: logoReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: linear-gradient(90deg, #ffffff, #c084fc, #8b5cf6, #e4e4e7);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased pb-20 md:pb-8">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-50 bg-[#0b0a10]/90 backdrop-blur-lg border-b border-zinc-800/80 px-3 sm:px-5 py-3 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2.5 shrink-0">
+      <button id="toggleBrandBtn" aria-label="Toggle Brand" class="p-2 rounded-full hover:bg-zinc-800/80 active:scale-95 transition text-zinc-300">
+        <i class="fa-solid fa-bars text-base sm:text-lg"></i>
+      </button>
+      <div id="brandWrapper" onclick="goHome()" title="Kembali ke Beranda" class="flex items-center gap-2.5 cursor-pointer select-none">
+        <div id="videoIconBox" class="brand-icon w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 via-violet-600 to-indigo-700 flex items-center justify-center transition-all duration-500">
+          <i class="fa-solid fa-play text-white text-xs sm:text-sm ml-0.5"></i>
+        </div>
+        <div id="brandTextBox" class="overflow-hidden transition-all duration-500 max-w-[230px]">
+          <span id="brandTitle" class="brand-text-anim font-extrabold text-base sm:text-lg tracking-tight block whitespace-nowrap">
+            Ikhlasul Qolbi, S.T.
+          </span>
+          <span class="text-[9px] sm:text-[10px] text-purple-300/70 uppercase tracking-widest block -mt-1">Ad-Free Media</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <form onsubmit="handleSearch(event)" class="flex-1 max-w-lg flex bg-[#15131e] border border-zinc-700/80 rounded-full overflow-hidden focus-within:border-purple-500 transition">
+      <input id="searchInput" type="text" placeholder="Telusuri YouTube tanpa iklan..." class="w-full bg-transparent px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none" />
+      <button type="submit" class="px-3.5 sm:px-5 bg-zinc-800/90 hover:bg-purple-600/30 text-zinc-300 hover:text-purple-300 transition border-l border-zinc-700/80">
+        <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
+      </button>
+    </form>
+
+    <!-- Desktop Tabs -->
+    <nav class="hidden md:flex items-center gap-1.5 bg-[#15131e] p-1 rounded-full border border-zinc-800">
+      <button id="tabHomeDesktop" onclick="goHome()" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white shadow-md shadow-purple-600/30 transition flex items-center gap-2">
+        <i class="fa-solid fa-house"></i> <span>Beranda</span>
+      </button>
+      <button id="tabMusicDesktop" onclick="switchTab('music')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-2">
+        <i class="fa-solid fa-music"></i> <span>Musik</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-5">
+
+    <!-- ==================== 1. HALAMAN BERANDA (REKOMENDASI GRID) ==================== -->
+    <section id="homeSection" class="space-y-4">
+      <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="selectCategory(this, 'trending indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white transition">Semua</button>
+        <button onclick="selectCategory(this, 'musik indonesia terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Musik</button>
+        <button onclick="selectCategory(this, 'podcast indonesia terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Podcast</button>
+        <button onclick="selectCategory(this, 'teknologi & AI terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Teknologi</button>
+        <button onclick="selectCategory(this, 'video 4k ultra hd')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">4K Ultra HD</button>
+        <button onclick="selectCategory(this, 'live streaming berita indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Live</button>
+      </div>
+
+      <div id="homeLoader" class="hidden py-16 flex flex-col items-center justify-center gap-3 text-zinc-400">
+        <i class="fa-solid fa-circle-notch fa-spin text-3xl text-purple-500"></i>
+        <span class="text-xs">Memuat rekomendasi video YouTube...</span>
+      </div>
+
+      <div id="homeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- ==================== 2. HALAMAN PEMUTAR VIDEO ==================== -->
+    <section id="watchSection" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+      <div class="lg:col-span-2 space-y-3 sm:space-y-4">
+        <div class="flex items-center justify-between">
+          <button onclick="goHome()" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-300 hover:text-purple-300 bg-[#15131e] hover:bg-[#1f1c2c] border border-zinc-800 px-3.5 py-1.5 rounded-xl transition active:scale-95">
+            <i class="fa-solid fa-arrow-left text-purple-400"></i>
+            <span>Kembali ke Beranda</span>
+          </button>
+          <span class="text-[11px] text-zinc-500">Mode Pemutar Bebas Iklan</span>
+        </div>
+
+        <div class="relative bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
+          <video id="mainVideoPlayer" class="w-full aspect-video bg-black" controls autoplay playsinline webkit-playsinline></video>
+          <iframe id="fallbackIframePlayer" class="hidden w-full aspect-video bg-black border-0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <audio id="syncAudioPlayer" preload="auto" class="hidden"></audio>
+          
+          <div id="videoLoader" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2">
+            <i class="fa-solid fa-circle-notch fa-spin text-3xl text-purple-500"></i>
+            <span class="text-xs text-zinc-300">Memuat stream resolusi tinggi tanpa iklan...</span>
+          </div>
+
+          <div class="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-md text-purple-300 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-purple-500/30 flex items-center gap-1.5 pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span> Bebas Iklan
+          </div>
+        </div>
+
+        <div class="bg-[#15131e] border border-zinc-800/90 rounded-2xl p-3.5 sm:p-4 space-y-3.5">
+          <div>
+            <h1 id="currentVideoTitle" class="text-base sm:text-lg font-bold text-zinc-100 leading-snug">Judul Video</h1>
+            <p id="currentVideoMeta" class="text-xs text-zinc-400 mt-1">Channel • Resolusi</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800/80">
+            <div class="flex items-center gap-1.5 bg-[#0b0a10] px-2.5 py-1.5 rounded-xl border border-zinc-800">
+              <i class="fa-solid fa-sliders text-purple-400 text-xs"></i>
+              <select id="qualitySelect" onchange="changeQuality()" class="bg-transparent text-zinc-200 text-xs font-semibold focus:outline-none cursor-pointer">
+                <option value="2160" class="bg-zinc-900">2160p (4K)</option>
+                <option value="1440" class="bg-zinc-900">1440p (2K)</option>
+                <option value="1080" selected class="bg-zinc-900">1080p HD</option>
+                <option value="720" class="bg-zinc-900">720p HD</option>
+                <option value="480" class="bg-zinc-900">480p SD</option>
+                <option value="360" class="bg-zinc-900">360p Hemat</option>
+              </select>
+            </div>
+
+            <button onclick="togglePiP()" class="flex items-center gap-1.5 bg-zinc-800/90 hover:bg-purple-600/30 text-zinc-200 hover:text-purple-300 border border-zinc-700/80 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95">
+              <i class="fa-solid fa-up-right-from-square text-purple-400"></i> <span>Mode PIP</span>
+            </button>
+
+            <button id="bgPlayBtn" onclick="toggleBackgroundMode()" class="flex items-center gap-1.5 bg-purple-600/20 text-purple-300 border border-purple-500/40 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95">
+              <i class="fa-solid fa-mobile-screen-button"></i> <span id="bgPlayText">Layar Mati: Aktif</span>
+            </button>
+
+            <div class="relative ml-auto">
+              <button onclick="toggleDownloadMenu()" class="flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-lg shadow-purple-600/25 transition active:scale-95">
+                <i class="fa-solid fa-download"></i> <span>Download</span>
+              </button>
+
+              <div id="downloadDropdown" class="hidden absolute right-0 mt-2 w-56 bg-[#1a1726] border border-zinc-700 rounded-2xl shadow-2xl p-2 z-40 space-y-1">
+                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Format Video</div>
+                <button onclick="triggerDownload('mp4', '2160')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
+                  <span><i class="fa-solid fa-film text-purple-400 mr-2"></i>Video Ultra HD</span>
+                  <span class="text-[10px] bg-purple-900/60 px-1.5 py-0.5 rounded text-purple-300 font-bold">4K</span>
+                </button>
+                <button onclick="triggerDownload('mp4', '1080')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
+                  <span><i class="fa-solid fa-film text-purple-400 mr-2"></i>Video Full HD</span>
+                  <span class="text-[10px] bg-zinc-800 px-1.5 py-0.5 rounded text-purple-300">1080p</span>
+                </button>
+                <button onclick="triggerDownload('mp4', '720')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
+                  <span><i class="fa-solid fa-film text-purple-400 mr-2"></i>Video HD</span>
+                  <span class="text-[10px] bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-300">720p</span>
+                </button>
+                <button onclick="triggerDownload('mp4', '360')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
+                  <span><i class="fa-solid fa-film text-purple-400 mr-2"></i>Video Hemat</span>
+                  <span class="text-[10px] bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-400">360p</span>
+                </button>
+                <div class="border-t border-zinc-800 my-1"></div>
+                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Format Musik / Audio</div>
+                <button onclick="triggerDownload('mp3', 'audio')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
+                  <span><i class="fa-solid fa-music text-violet-400 mr-2"></i>Musik MP3</span>
+                  <span class="text-[10px] bg-purple-900/50 text-purple-300 px-1.5 py-0.5 rounded">Audio</span>
+                </button>
+                <button onclick="triggerDownload('m4a', 'audio')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
+                  <span><i class="fa-solid fa-headphones text-violet-400 mr-2"></i>Musik M4A</span>
+                  <span class="text-[10px] bg-zinc-800 text-zinc-300 px-1.5 py-0.5 rounded">HQ</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Video Berikutnya -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Video Berikutnya</h2>
+          <span class="text-[11px] text-purple-400">Tap untuk putar</span>
+        </div>
+        <div id="videoPlaylist" class="space-y-2.5 lg:max-h-[580px] lg:overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TAB MUSIK ==================== -->
+    <section id="musicSection" class="hidden space-y-5">
+      <div class="bg-gradient-to-br from-[#191526] via-[#15131e] to-[#0b0a10] border border-purple-500/20 rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
+        <div class="flex items-center gap-4 w-full md:w-auto">
+          <img id="musicThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-purple-500/30 shadow-lg shrink-0" />
+          <div class="overflow-hidden">
+            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-purple-400 font-bold">Background Audio Mode</span>
+            <h2 id="currentMusicTitle" class="text-base sm:text-xl font-extrabold text-zinc-100 truncate mt-0.5">Pilih Lagu di Bawah</h2>
+            <p id="currentMusicArtist" class="text-xs sm:text-sm text-zinc-400 truncate">Tetap berputar saat layar HP dikunci</p>
+          </div>
+        </div>
+
+        <div class="w-full md:w-96 flex flex-col gap-2">
+          <audio id="mainAudioPlayer" controls class="w-full h-10 rounded-xl"></audio>
+          <div class="flex items-center justify-between text-[11px] text-zinc-400 px-1">
+            <span id="musicStatus">Siap memutar musik bebas iklan</span>
+            <div class="flex gap-2">
+              <button onclick="triggerDownload('mp3', 'audio')" class="text-purple-400 hover:underline font-semibold"><i class="fa-solid fa-download mr-1"></i>MP3</button>
+              <button onclick="triggerDownload('m4a', 'audio')" class="text-zinc-300 hover:underline font-semibold"><i class="fa-solid fa-download mr-1"></i>M4A</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Koleksi Musik & Audio</h3>
+        <div id="musicPlaylist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR (HP) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#12101a]/95 backdrop-blur-lg border-t border-zinc-800/90 flex items-center justify-around py-2 px-4">
+    <button id="tabHomeMobile" onclick="goHome()" class="flex flex-col items-center gap-1 text-purple-400 font-bold text-xs">
+      <i class="fa-solid fa-house text-base"></i>
+      <span>Beranda</span>
+    </button>
+    <button onclick="togglePiP()" class="flex flex-col items-center gap-1 text-zinc-400 hover:text-purple-300 text-xs">
+      <i class="fa-solid fa-up-right-from-square text-base"></i>
+      <span>PIP</span>
+    </button>
+    <button id="tabMusicMobile" onclick="switchTab('music')" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-xs">
+      <i class="fa-solid fa-music text-base"></i>
+      <span>Musik</span>
+    </button>
+  </nav>
+
+  <script>
+    const API_BASE = "/api";
+    const PIPED_NODES = [
+      "https://pipedapi.kavin.rocks",
+      "https://pipedapi.adminforge.de",
+      "https://api.piped.yt",
+      "https://pipedapi.drgns.space"
+    ];
+    const INVIDIOUS_NODES = [
+      "https://inv.nadeko.net",
+      "https://invidious.nerdvpn.de",
+      "https://yt.artemislena.eu"
+    ];
+
+    let currentVideos = [];
+    let activeVideoObj = null;
+    let backgroundPlayEnabled = true;
+    let hasSeparateAudio = false;
+    const STREAM_MEM_CACHE = {};
+
+    const videoPlayer = document.getElementById('mainVideoPlayer');
+    const fallbackIframe = document.getElementById('fallbackIframePlayer');
+    const syncAudio = document.getElementById('syncAudioPlayer');
+    const audioPlayer = document.getElementById('mainAudioPlayer');
+
+    // SINKRONISASI VIDEO HD + AUDIO TERPISAH
+    videoPlayer.addEventListener('play', () => {
+      if (hasSeparateAudio && syncAudio.src) {
+        syncAudio.currentTime = videoPlayer.currentTime;
+        syncAudio.play().catch(() => {});
+      }
+    });
+    videoPlayer.addEventListener('pause', () => {
+      if (hasSeparateAudio) syncAudio.pause();
+    });
+    videoPlayer.addEventListener('seeking', () => {
+      if (hasSeparateAudio && syncAudio.src) syncAudio.currentTime = videoPlayer.currentTime;
+    });
+    videoPlayer.addEventListener('waiting', () => {
+      if (hasSeparateAudio) syncAudio.pause();
+    });
+    videoPlayer.addEventListener('playing', () => {
+      if (hasSeparateAudio && syncAudio.src) {
+        if (Math.abs(syncAudio.currentTime - videoPlayer.currentTime) > 0.35) {
+          syncAudio.currentTime = videoPlayer.currentTime;
+        }
+        syncAudio.play().catch(() => {});
+      }
+    });
+    videoPlayer.addEventListener('volumechange', () => {
+      syncAudio.volume = videoPlayer.volume;
+      syncAudio.muted = videoPlayer.muted;
+    });
+    videoPlayer.addEventListener('ratechange', () => {
+      syncAudio.playbackRate = videoPlayer.playbackRate;
+    });
+
+    // 1. ANIMASI LOGO KIRI ATAS
+    let isCompact = false;
+    function toggleBrandAnimation(e) {
+      if (e) e.stopPropagation();
+      isCompact = !isCompact;
+      const brandTextBox = document.getElementById('brandTextBox');
+      const videoIconBox = document.getElementById('videoIconBox');
+      if (isCompact) {
+        brandTextBox.style.maxWidth = '0px';
+        brandTextBox.style.opacity = '0';
+        videoIconBox.classList.add('scale-110', 'rotate-12');
+      } else {
+        brandTextBox.style.maxWidth = '230px';
+        brandTextBox.style.opacity = '1';
+        videoIconBox.classList.remove('scale-110', 'rotate-12');
+        const titleEl = document.getElementById('brandTitle');
+        titleEl.classList.remove('brand-text-anim');
+        void titleEl.offsetWidth;
+        titleEl.classList.add('brand-text-anim');
+      }
+    }
+    document.getElementById('toggleBrandBtn').addEventListener('click', toggleBrandAnimation);
+
+    // 2. BACKGROUND PLAY
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && backgroundPlayEnabled) {
+        if (!videoPlayer.paused && videoPlayer.src) {
+          setTimeout(() => {
+            videoPlayer.play().catch(() => {});
+            if (hasSeparateAudio && syncAudio.src) syncAudio.play().catch(() => {});
+          }, 150);
+        }
+      }
+    });
+
+    function toggleBackgroundMode() {
+      backgroundPlayEnabled = !backgroundPlayEnabled;
+      const btn = document.getElementById('bgPlayBtn');
+      const txt = document.getElementById('bgPlayText');
+      if (backgroundPlayEnabled) {
+        txt.textContent = "Layar Mati: Aktif";
+        btn.className = "flex items-center gap-1.5 bg-purple-600/20 text-purple-300 border border-purple-500/40 px-3 py-1.5 rounded-xl text-xs font-semibold transition";
+      } else {
+        txt.textContent = "Layar Mati: Off";
+        btn.className = "flex items-center gap-1.5 bg-zinc-800/80 text-zinc-400 border border-zinc-700 px-3 py-1.5 rounded-xl text-xs font-semibold transition";
+      }
+    }
+
+    function updateMediaSession(video) {
+      if ('mediaSession' in navigator && video) {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: video.title,
+          artist: video.channel,
+          album: 'Ikhlasul Qolbi, S.T. StreamHub',
+          artwork: [{ src: video.thumb, sizes: '512x512', type: 'image/jpeg' }]
+        });
+        navigator.mediaSession.setActionHandler('play', () => {
+          const activePlayer = document.getElementById('musicSection').classList.contains('hidden') ? videoPlayer : audioPlayer;
+          activePlayer.play();
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          videoPlayer.pause();
+          syncAudio.pause();
+          audioPlayer.pause();
+        });
+      }
+    }
+
+    // 3. MODE PIP
+    async function togglePiP() {
+      try {
+        if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else if (document.pictureInPictureEnabled && videoPlayer.src) {
+          await videoPlayer.requestPictureInPicture();
+        }
+      } catch (err) {}
+    }
+
+    // 4. DROPDOWN KUALITAS DINAMIS
+    function formatQualityLabel(h) {
+      if (h >= 2160) return `${h}p (4K Ultra HD)`;
+      if (h >= 1440) return `${h}p (2K QHD)`;
+      if (h >= 1080) return `${h}p (Full HD)`;
+      if (h >= 720) return `${h}p (HD)`;
+      if (h >= 480) return `${h}p (SD)`;
+      return `${h}p (Hemat)`;
+    }
+
+    function updateQualityDropdown(availableQualities, activeHeight) {
+      if (!availableQualities || availableQualities.length === 0) return;
+      const select = document.getElementById('qualitySelect');
+      const filtered = availableQualities.filter(h => h >= 240);
+      select.innerHTML = filtered.map(h => `
+        <option value="${h}" ${h === activeHeight ? 'selected' : ''} class="bg-zinc-900">
+          ${formatQualityLabel(h)}
+        </option>
+      `).join('');
+    }
+
+    // 5. EKSTRAKTOR STREAM LANGSUNG DARI BROWSER PENGGUNA
+    async function resolveDirectStreams(videoId) {
+      if (STREAM_MEM_CACHE[videoId]) return STREAM_MEM_CACHE[videoId];
+
+      // Coba Piped API langsung dari browser pengguna
+      for (const node of PIPED_NODES) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch(`${node}/streams/${videoId}`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const j = await res.json();
+
+          const audios = (j.audioStreams || []).sort((a, b) => {
+            const aMp4 = (a.mimeType || "").includes("mp4") ? 1 : 0;
+            const bMp4 = (b.mimeType || "").includes("mp4") ? 1 : 0;
+            return (bMp4 - aMp4) || ((b.bitrate || 0) - (a.bitrate || 0));
+          });
+          const bestAudio = audios.length ? audios[0].url : null;
+
+          const videoByHeight = {};
+          for (const v of (j.videoStreams || [])) {
+            const h = v.height;
+            if (!h || !v.url) continue;
+            const isMp4 = (v.mimeType || "").includes("mp4") ? 1 : 0;
+            const score = isMp4 * 100000000 + (v.bitrate || 0);
+            if (!videoByHeight[h] || score > videoByHeight[h].score) {
+              videoByHeight[h] = {
+                height: h,
+                url: v.url,
+                hasAudio: !v.videoOnly,
+                score
+              };
+            }
+          }
+
+          const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
+          if (qualities.length > 0) {
+            const result = { bestAudio, videoByHeight, availableQualities: qualities };
+            STREAM_MEM_CACHE[videoId] = result;
+            return result;
+          }
+        } catch (e) {}
+      }
+
+      // Fallback ke Invidious API langsung dari browser pengguna
+      for (const node of INVIDIOUS_NODES) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch(`${node}/api/v1/videos/${videoId}`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const j = await res.json();
+
+          let bestAudio = null;
+          const videoByHeight = {};
+
+          for (const af of (j.adaptiveFormats || [])) {
+            const type = af.type || "";
+            if (type.includes("audio/mp4") && af.url && !bestAudio) {
+              bestAudio = af.url;
+            } else if (type.includes("video/mp4") && af.url) {
+              const h = parseInt((af.resolution || "").replace("p", ""), 10);
+              if (!isNaN(h)) {
+                videoByHeight[h] = {
+                  height: h,
+                  url: af.url,
+                  hasAudio: false,
+                  score: parseInt(af.bitrate || "0", 10)
+                };
+              }
+            }
+          }
+
+          for (const fmt of (j.formatStreams || [])) {
+            const h = parseInt((fmt.resolution || "").replace("p", ""), 10);
+            if (!isNaN(h) && fmt.url && !videoByHeight[h]) {
+              videoByHeight[h] = { height: h, url: fmt.url, hasAudio: true, score: 500000 };
+            }
+          }
+
+          const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
+          if (qualities.length > 0) {
+            const result = { bestAudio, videoByHeight, availableQualities: qualities };
+            STREAM_MEM_CACHE[videoId] = result;
+            return result;
+          }
+        } catch (e) {}
+      }
+
+      return null;
+    }
+
+    // 6. KATEGORI & PENCARIAN
+    function selectCategory(btnEl, query) {
+      document.querySelectorAll('.cat-chip').forEach(el => {
+        el.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition";
+      });
+      btnEl.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white transition";
+      loadYouTubeFeed(query);
+    }
+
+    function formatDurationSec(sec) {
+      if (!sec || sec <= 0) return "LIVE";
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = Math.floor(sec % 60);
+      return h > 0
+        ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+        : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    async function searchFromBrowserNodes(query) {
+      // 1. Coba Piped Search langsung dari browser pengguna (bebas blokir IP Vercel)
+      for (const node of PIPED_NODES) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4500);
+          const res = await fetch(`${node}/search?q=${encodeURIComponent(query)}&filter=videos`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const j = await res.json();
+          const items = (j.items || []).filter(i => i.url && i.url.includes('/watch?v='));
+          if (items.length > 0) {
+            return items.slice(0, 20).map(item => {
+              const vidId = item.url.split('v=')[1].slice(0, 11);
+              return {
+                id: vidId,
+                title: item.title || 'YouTube Video',
+                channel: item.uploaderName || 'YouTube Channel',
+                duration: formatDurationSec(item.duration),
+                thumb: `https://i.ytimg.com/vi/${vidId}/hqdefault.jpg`
+              };
+            });
+          }
+        } catch (e) {}
+      }
+
+      // 2. Coba Invidious Search langsung dari browser pengguna
+      for (const node of INVIDIOUS_NODES) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4500);
+          const res = await fetch(`${node}/api/v1/search?q=${encodeURIComponent(query)}&type=video`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const items = await res.json();
+          if (Array.isArray(items) && items.length > 0) {
+            return items.slice(0, 20).map(item => ({
+              id: item.videoId,
+              title: item.title || 'YouTube Video',
+              channel: item.author || 'YouTube Channel',
+              duration: formatDurationSec(item.lengthSeconds),
+              thumb: `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`
+            }));
+          }
+        } catch (e) {}
+      }
+
+      return [];
+    }
+
+    async function loadYouTubeFeed(query = "trending indonesia") {
+      const homeLoader = document.getElementById('homeLoader');
+      const homeGrid = document.getElementById('homeGrid');
+      homeLoader.classList.remove('hidden');
+      homeGrid.innerHTML = "";
+
+      try {
+        // Jalankan pencarian browser-side & backend secara paralel, ambil mana yang paling cepat berhasil
+        let videos = await searchFromBrowserNodes(query);
+        if (!videos || videos.length === 0) {
+          const res = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}`);
+          if (res.ok) {
+            const data = await res.json();
+            videos = data.videos || [];
+          }
+        }
+
+        currentVideos = videos;
+        if (currentVideos.length > 0) {
+          renderAllViews();
+        } else {
+          homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Tidak ada video ditemukan. Coba kata kunci lain atau muat ulang halaman.</div>`;
+        }
+      } catch (err) {
+        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Koneksi terganggu. Coba muat ulang halaman.</div>`;
+      } finally {
+        homeLoader.classList.add('hidden');
+      }
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('searchInput').value.trim();
+      if (q) {
+        if (document.getElementById('musicSection').classList.contains('hidden')) {
+          goHome(false);
+        }
+        loadYouTubeFeed(q);
+      }
+    }
+
+    // 7. RENDER GRID BERANDA, SIDEBAR WATCH, DAN TAB MUSIK
+    function renderAllViews() {
+      const homeGrid = document.getElementById('homeGrid');
+      const videoContainer = document.getElementById('videoPlaylist');
+      const musicContainer = document.getElementById('musicPlaylist');
+
+      homeGrid.innerHTML = currentVideos.map(v => `
+        <div onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="group cursor-pointer flex flex-col gap-2.5 bg-[#15131e]/60 hover:bg-[#15131e] border border-zinc-800/60 hover:border-purple-500/40 rounded-2xl p-2.5 transition">
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-900">
+            <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <div class="w-11 h-11 rounded-full bg-purple-600/90 text-white flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-play ml-0.5"></i>
+              </div>
+            </div>
+            <span class="absolute bottom-1.5 right-1.5 bg-black/85 text-[11px] px-2 py-0.5 rounded-md font-semibold text-zinc-100">${v.duration}</span>
+          </div>
+          <div class="px-1 pb-1">
+            <h3 class="text-sm font-bold text-zinc-100 group-hover:text-purple-300 line-clamp-2 leading-snug transition">${v.title}</h3>
+            <p class="text-xs text-zinc-400 mt-1.5 flex items-center gap-1.5 truncate">
+              <i class="fa-solid fa-circle-check text-purple-400/80 text-[10px]"></i>
+              <span>${v.channel}</span>
+            </p>
+          </div>
+        </div>
+      `).join('');
+
+      videoContainer.innerHTML = currentVideos.map(v => {
+        const isActive = activeVideoObj && v.id === activeVideoObj.id;
+        return `
+        <div onclick='playYouTubeVideo(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="flex gap-3 p-2 rounded-2xl cursor-pointer transition border ${isActive ? 'bg-[#1f1c2c] border-purple-500/60' : 'bg-[#15131e]/70 border-transparent hover:bg-[#1f1c2c]'}">
+          <div class="relative w-32 sm:w-36 h-20 rounded-xl overflow-hidden shrink-0 bg-zinc-900">
+            <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover" />
+            <span class="absolute bottom-1 right-1 bg-black/85 text-[10px] px-1.5 py-0.5 rounded-md font-semibold text-zinc-200">${v.duration}</span>
+          </div>
+          <div class="flex flex-col justify-center overflow-hidden">
+            <h3 class="text-xs sm:text-sm font-semibold line-clamp-2 leading-snug ${isActive ? 'text-purple-300' : 'text-zinc-100'}">${v.title}</h3>
+            <p class="text-[11px] text-zinc-400 truncate mt-1">${v.channel}</p>
+          </div>
+        </div>`;
+      }).join('');
+
+      musicContainer.innerHTML = currentVideos.map(v => `
+        <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="bg-[#15131e] hover:bg-[#1f1c2c] border border-zinc-800/80 hover:border-purple-500/40 p-3 rounded-2xl cursor-pointer transition flex items-center gap-3 group">
+          <div class="relative w-14 h-14 rounded-xl overflow-hidden shrink-0">
+            <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+              <i class="fa-solid fa-play text-purple-300"></i>
+            </div>
+          </div>
+          <div class="overflow-hidden flex-1">
+            <h4 class="font-bold text-xs sm:text-sm text-zinc-100 truncate group-hover:text-purple-300 transition">${v.title}</h4>
+            <p class="text-[11px] text-zinc-400 truncate mt-0.5">${v.channel} • ${v.duration}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 8. NAVIGASI BERANDA <-> WATCH <-> MUSIK
+    function goHome(stopPlayback = false) {
+      if (stopPlayback) {
+        videoPlayer.pause();
+        syncAudio.pause();
+      }
+      document.getElementById('homeSection').classList.remove('hidden');
+      document.getElementById('watchSection').classList.add('hidden');
+      document.getElementById('musicSection').classList.add('hidden');
+
+      document.getElementById('tabHomeDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white shadow-md shadow-purple-600/30 transition flex items-center gap-2";
+      document.getElementById('tabMusicDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-2";
+      document.getElementById('tabHomeMobile').className = "flex flex-col items-center gap-1 text-purple-400 font-bold text-xs";
+      document.getElementById('tabMusicMobile').className = "flex flex-col items-center gap-1 text-zinc-400 font-semibold text-xs";
+    }
+
+    function openWatchView(video) {
+      document.getElementById('homeSection').classList.add('hidden');
+      document.getElementById('musicSection').classList.add('hidden');
+      document.getElementById('watchSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      playYouTubeVideo(video);
+    }
+
+    function switchTab(tab) {
+      if (tab === 'music') {
+        document.getElementById('homeSection').classList.add('hidden');
+        document.getElementById('watchSection').classList.add('hidden');
+        document.getElementById('musicSection').classList.remove('hidden');
+
+        document.getElementById('tabMusicDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white shadow-md shadow-purple-600/30 transition flex items-center gap-2";
+        document.getElementById('tabHomeDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-2";
+        document.getElementById('tabMusicMobile').className = "flex flex-col items-center gap-1 text-purple-400 font-bold text-xs";
+        document.getElementById('tabHomeMobile').className = "flex flex-col items-center gap-1 text-zinc-400 font-semibold text-xs";
+      } else {
+        goHome();
+      }
+    }
+
+    // 9. PUTAR VIDEO & UBAH KUALITAS
+    async function playYouTubeVideo(video, preserveTime = 0, requestedQuality = null) {
+      activeVideoObj = video;
+      renderAllViews();
+      updateMediaSession(video);
+
+      const quality = parseInt(requestedQuality || document.getElementById('qualitySelect').value || "1080", 10);
+      const loader = document.getElementById('videoLoader');
+
+      loader.classList.remove('hidden');
+      document.getElementById('currentVideoTitle').textContent = video.title;
+      document.getElementById('currentVideoMeta').textContent = `${video.channel} • Memuat kualitas ${quality}p...`;
+
+      audioPlayer.pause();
+      syncAudio.pause();
+
+      const streamData = await resolveDirectStreams(video.id);
+
+      if (streamData && streamData.availableQualities.length > 0) {
+        fallbackIframe.classList.add('hidden');
+        fallbackIframe.src = "";
+        videoPlayer.classList.remove('hidden');
+
+        const avail = streamData.availableQualities;
+        const chosenH = avail.find(h => h <= quality) || avail[avail.length - 1];
+        const chosen = streamData.videoByHeight[chosenH];
+
+        updateQualityDropdown(avail, chosenH);
+
+        hasSeparateAudio = !chosen.hasAudio && Boolean(streamData.bestAudio);
+        videoPlayer.src = chosen.url;
+        if (hasSeparateAudio) {
+          syncAudio.src = streamData.bestAudio;
+          syncAudio.load();
+        } else {
+          syncAudio.removeAttribute('src');
+        }
+
+        videoPlayer.load();
+        if (preserveTime > 0) {
+          videoPlayer.currentTime = preserveTime;
+          if (hasSeparateAudio) syncAudio.currentTime = preserveTime;
+        }
+        try {
+          await videoPlayer.play();
+        } catch (e) {}
+
+        const resBadge = chosenH >= 2160 ? `${chosenH}p (4K)` : `${chosenH}p`;
+        document.getElementById('currentVideoMeta').textContent = `${video.channel} • Bebas Iklan • Resolusi Aktif: ${resBadge}`;
+      } else {
+        // Fallback otomatis ke YouTube No-Cookie Embed jika seluruh node stream sedang sibuk
+        videoPlayer.pause();
+        videoPlayer.classList.add('hidden');
+        fallbackIframe.classList.remove('hidden');
+        fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`;
+        document.getElementById('currentVideoMeta').textContent = `${video.channel} • Mode Pemutar Cadangan Bebas Iklan`;
+      }
+
+      loader.classList.add('hidden');
+    }
+
+    function changeQuality() {
+      if (!activeVideoObj) return;
+      const selectedQ = document.getElementById('qualitySelect').value;
+      playYouTubeVideo(activeVideoObj, videoPlayer.currentTime, selectedQ);
+    }
+
+    // 10. PUTAR MUSIK
+    async function playYouTubeMusic(video) {
+      activeVideoObj = video;
+      updateMediaSession(video);
+      videoPlayer.pause();
+      syncAudio.pause();
+
+      document.getElementById('currentMusicTitle').textContent = video.title;
+      document.getElementById('currentMusicArtist').textContent = video.channel;
+      document.getElementById('musicThumb').src = video.thumb;
+      document.getElementById('musicStatus').textContent = "Menyiapkan audio...";
+
+      const streamData = await resolveDirectStreams(video.id);
+      if (streamData && streamData.bestAudio) {
+        audioPlayer.src = streamData.bestAudio;
+        audioPlayer.play().catch(() => {});
+        document.getElementById('musicStatus').textContent = "Memutar audio (Layar mati aktif)";
+      } else {
+        document.getElementById('musicStatus').textContent = "Audio sedang tidak tersedia untuk lagu ini.";
+      }
+    }
+
+    // 11. DOWNLOAD MULTI-FORMAT
+    function toggleDownloadMenu() {
+      document.getElementById('downloadDropdown').classList.toggle('hidden');
+    }
+
+    async function triggerDownload(formatType, quality) {
+      document.getElementById('downloadDropdown').classList.add('hidden');
+      if (!activeVideoObj) return alert("Pilih video atau lagu terlebih dahulu.");
+
+      const streamData = await resolveDirectStreams(activeVideoObj.id);
+      if (!streamData) return alert("Tautan unduhan sedang sibuk, coba beberapa detik lagi.");
+
+      if (formatType === 'mp3' || formatType === 'm4a' || formatType === 'audio') {
+        if (streamData.bestAudio) window.open(streamData.bestAudio, '_blank');
+      } else {
+        const targetH = parseInt(quality, 10);
+        const avail = streamData.availableQualities;
+        const chosenH = avail.find(h => h <= targetH) || avail[avail.length - 1];
+        const chosen = streamData.videoByHeight[chosenH];
+        if (chosen && chosen.url) window.open(chosen.url, '_blank');
+      }
+    }
+
+    window.addEventListener('click', (e) => {
+      if (!e.target.closest('#downloadDropdown') && !e.target.closest('button[onclick="toggleDownloadMenu()"]')) {
+        document.getElementById('downloadDropdown').classList.add('hidden');
+      }
+    });
+
+    loadYouTubeFeed("trending indonesia");
+  </script>
+</body>
+</html>
+
