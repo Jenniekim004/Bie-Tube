@@ -493,7 +493,7 @@
             <i class="fa-solid fa-arrow-left" style="color: var(--accent)"></i>
             <span>Kembali ke Beranda</span>
           </button>
-          <span class="text-[11px] font-medium" style="color: var(--text-muted)">StreamHub Clean Player</span>
+          <button onclick="triggerManualMobilePip()" class="inline-flex items-center gap-1.5 text-xs font-bold glass-chip-active px-3 py-1.5 rounded-2xl shadow active:scale-95 transition"><i class="fa-solid fa-up-right-from-square"></i><span>Mode PiP HP</span></button>
         </div>
 
         <div id="playerContainer" class="relative bg-black rounded-3xl overflow-hidden shadow-2xl aspect-video border" style="border-color: var(--glass-border)">
@@ -582,7 +582,7 @@
                 <i class="fa-solid fa-compact-disc"></i> Cover
               </button>
             </div>
-            <button onclick="openCoverZoom()" title="Zoom Sampul Album" class="glass-chip px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1 hover:opacity-80">
+            <div class="flex items-center gap-1.5"><button onclick="triggerManualMobilePip()" title="Mode PiP / Latar Belakang HP" class="glass-chip-active px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1"><i class="fa-solid fa-window-restore"></i> PiP HP</button><button onclick="openCoverZoom()" title="Zoom Sampul Album" class="glass-chip px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1 hover:opacity-80">
               <i class="fa-solid fa-magnifying-glass-plus"></i> Zoom Cover
             </button>
           </div>
@@ -2046,17 +2046,88 @@
       }
     }
 
-    function playYouTubeVideo(video) {
+    /* Mobile Native Stream Resolver (Piped Streams API -> HTML5 <video>/<audio> agar PiP & Background Play HP aktif) */
+    async function resolveDirectMobileStreams(videoId) {
+      for (const host of PIPED_INSTANCES) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4500);
+          const res = await fetch(`${host}/streams/${videoId}`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const progressiveVideos = (data.videoStreams || [])
+            .filter(s => !s.videoOnly && s.url && (s.format === "MPEG_4" || s.mimeType?.includes("mp4")))
+            .sort((a, b) => parseInt(b.quality || "0") - parseInt(a.quality || "0"));
+          const audioStreams = (data.audioStreams || [])
+            .filter(s => s.url && (s.mimeType?.includes("mp4") || s.mimeType?.includes("m4a") || s.mimeType?.includes("webm")))
+            .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+
+          if (progressiveVideos.length > 0 || audioStreams.length > 0) {
+            return {
+              videoUrl: progressiveVideos[0]?.url || "",
+              audioUrl: audioStreams[0]?.url || "",
+              hlsUrl: data.hls || ""
+            };
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    let usingNativeMobileAudio = false;
+
+    async function triggerManualMobilePip() {
+      try {
+        if (!videoPlayer.classList.contains('hidden') && videoPlayer.src) {
+          if (document.pictureInPictureEnabled && !document.pictureInPictureElement) {
+            await videoPlayer.requestPictureInPicture();
+            return;
+          }
+          if (typeof videoPlayer.webkitSetPresentationMode === 'function') {
+            videoPlayer.webkitSetPresentationMode('picture-in-picture');
+            return;
+          }
+        }
+        ensurePipCanvasStreamReady();
+        if (activeVideoObj) pipCoverImgCache.src = activeVideoObj.thumb;
+        await pipBridgeVideo.play();
+        if (document.pictureInPictureEnabled && !document.pictureInPictureElement) {
+          await pipBridgeVideo.requestPictureInPicture();
+        } else if (typeof pipBridgeVideo.webkitSetPresentationMode === 'function') {
+          pipBridgeVideo.webkitSetPresentationMode('picture-in-picture');
+        } else {
+          alert("Browser HP Anda memblokir PiP otomatis. Aktifkan 'Situs Desktop' (Desktop Site) di menu titik tiga browser agar audio/video tetap jalan di latar belakang.");
+        }
+      } catch (err) {
+        alert("Ketuk putar video terlebih dahulu, lalu tekan tombol PiP HP lagi.");
+      }
+    }
+
+    async function playYouTubeVideo(video) {
       activeVideoObj = video;
       document.getElementById('currentVideoTitle').textContent = video.title;
       document.getElementById('currentVideoChannelName').textContent = video.channel || "YouTube Channel";
-      videoPlayer.classList.add('hidden');
-      document.getElementById('cleanFrameWrapper').classList.remove('hidden');
-      fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
+      syncAudio.pause();
       pipCoverImgCache.src = video.thumb;
       updateMediaSessionMetadata(video);
-      ensurePipCanvasStreamReady();
-      pipBridgeVideo.play().catch(() => {});
+
+      const streams = await resolveDirectMobileStreams(video.id);
+      if (streams && streams.videoUrl) {
+        fallbackIframe.src = "";
+        document.getElementById('cleanFrameWrapper').classList.add('hidden');
+        videoPlayer.classList.remove('hidden');
+        videoPlayer.src = streams.videoUrl;
+        videoPlayer.play().catch(() => {});
+      } else {
+        videoPlayer.pause();
+        videoPlayer.src = "";
+        videoPlayer.classList.add('hidden');
+        document.getElementById('cleanFrameWrapper').classList.remove('hidden');
+        fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
+        ensurePipCanvasStreamReady();
+        pipBridgeVideo.play().catch(() => {});
+      }
     }
 
     function toggleMusicMasterPlay() {
@@ -2067,7 +2138,7 @@
       }
       if (ytmPlayer && ytmPlayerReady && typeof ytmPlayer.getPlayerState === "function") {
         const state = ytmPlayer.getPlayerState();
-        if (state === YT.PlayerState.PLAYING) {
+        if (usingNativeMobileAudio) { if (!syncAudio.paused) { syncAudio.pause(); if (ytmPlayer && ytmPlayerReady) ytmPlayer.pauseVideo(); setMasterPlayIcon(false); } else { syncAudio.play(); if (ytmPlayer && ytmPlayerReady) ytmPlayer.playVideo(); setMasterPlayIcon(true); } return; } if (state === YT.PlayerState.PLAYING) {
           ytmPlayer.pauseVideo();
           setMasterPlayIcon(false);
         } else {
@@ -2111,6 +2182,22 @@
 
       fetchLyricsForSong(video.title, video.channel);
       ensureYtmPlayerCreated();
+
+      usingNativeMobileAudio = false;
+      syncAudio.pause();
+      resolveDirectMobileStreams(video.id).then(streams => {
+        if (streams && streams.audioUrl && activeVideoObj && activeVideoObj.id === video.id) {
+          usingNativeMobileAudio = true;
+          if (ytmPlayer && ytmPlayerReady && typeof ytmPlayer.mute === "function") ytmPlayer.mute();
+          syncAudio.src = streams.audioUrl;
+          syncAudio.play().then(() => {
+            setMasterPlayIcon(true);
+            document.getElementById('musicStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Background Audio HP Aktif`;
+          }).catch(() => {});
+        } else if (ytmPlayer && ytmPlayerReady && typeof ytmPlayer.unMute === "function") {
+          ytmPlayer.unMute();
+        }
+      });
 
       if (ytmPlayer && ytmPlayerReady && typeof ytmPlayer.loadVideoById === "function") {
         ytmPlayer.loadVideoById(video.id);
