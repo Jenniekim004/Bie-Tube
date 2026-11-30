@@ -376,6 +376,7 @@
             <iframe id="fallbackIframePlayer" class="w-full h-full bg-black border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
           <audio id="syncAudioPlayer" preload="auto" class="hidden"></audio>
+          <video id="pipBridgeVideo" muted playsinline class="w-px h-px opacity-0 pointer-events-none fixed bottom-0 right-0"></video>
           
           <div id="videoLoader" class="hidden absolute inset-0 bg-black/75 backdrop-blur-md flex flex-col items-center justify-center gap-2">
             <i class="fa-solid fa-circle-notch fa-spin text-3xl text-[#9b7ff5]"></i>
@@ -402,9 +403,7 @@
               </select>
             </div>
 
-            <button onclick="togglePiP()" class="flex items-center gap-1.5 glass-chip px-3.5 py-1.5 rounded-2xl text-xs font-semibold transition active:scale-95">
-              <i class="fa-solid fa-up-right-from-square" style="color: var(--accent)"></i> <span>Mode PIP</span>
-            </button>
+
 
             <div class="relative ml-auto">
               <button onclick="toggleDownloadMenu()" class="flex items-center gap-1.5 bg-gradient-to-r from-[#7c69ef] to-[#8f7cf3] hover:opacity-95 text-white px-4 py-1.5 rounded-2xl text-xs font-bold shadow-lg transition active:scale-95">
@@ -577,10 +576,7 @@
       <i class="fa-solid fa-house text-base"></i>
       <span>Beranda</span>
     </button>
-    <button onclick="togglePiP()" class="flex flex-col items-center gap-1 text-xs" style="color: var(--text-secondary)">
-      <i class="fa-solid fa-up-right-from-square text-base"></i>
-      <span>PIP</span>
-    </button>
+
     <button id="tabMusicMobile" onclick="switchTab('music')" class="flex flex-col items-center gap-1 font-semibold text-xs" style="color: var(--text-secondary)">
       <i class="fa-solid fa-music text-base"></i>
       <span>Musik</span>
@@ -1282,6 +1278,163 @@
       if (!activeVideoObj) return alert("Pilih lagu atau video terlebih dahulu.");
       window.open(`https://cobalt.tools/?u=${encodeURIComponent('https://www.youtube.com/watch?v=' + activeVideoObj.id)}`, '_blank');
     }
+
+    // ==================== 6. AUTO-PIP & BACKGROUND PLAYBACK ENGINE ====================
+    let pipCanvasStreamStarted = false;
+    let pipRenderInterval = null;
+    const pipBridgeCanvas = document.createElement('canvas');
+    pipBridgeCanvas.width = 480;
+    pipBridgeCanvas.height = 270;
+    const pipBridgeCtx = pipBridgeCanvas.getContext('2d');
+    const pipBridgeVideo = document.getElementById('pipBridgeVideo');
+    let pipCoverImgCache = new Image();
+    pipCoverImgCache.crossOrigin = "anonymous";
+
+    function updateMediaSessionMetadata(video) {
+      if (!video || !('mediaSession' in navigator)) return;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: video.title || 'StreamHub Media',
+          artist: video.channel || 'Ikhlasul Qolbi, S.T.',
+          album: 'Ad-Free Glass Media',
+          artwork: [
+            { src: video.thumb, sizes: '480x360', type: 'image/jpeg' },
+            { src: video.thumb.replace('/hqdefault.jpg', '/maxresdefault.jpg'), sizes: '1280x720', type: 'image/jpeg' }
+          ]
+        });
+        navigator.mediaSession.setActionHandler('play', () => {
+          if (isMusicTabActive && ytmPlayer && ytmPlayerReady) ytmPlayer.playVideo();
+          else if (!videoPlayer.classList.contains('hidden')) videoPlayer.play();
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          if (isMusicTabActive && ytmPlayer && ytmPlayerReady) ytmPlayer.pauseVideo();
+          else if (!videoPlayer.classList.contains('hidden')) videoPlayer.pause();
+        });
+        navigator.mediaSession.setActionHandler('previoustrack', () => playPrevSong());
+        navigator.mediaSession.setActionHandler('nexttrack', () => playNextSong());
+      } catch (e) {}
+    }
+
+    function ensurePipCanvasStreamReady() {
+      if (pipCanvasStreamStarted || !pipBridgeVideo) return;
+      pipCanvasStreamStarted = true;
+      const stream = pipBridgeCanvas.captureStream(12);
+      pipBridgeVideo.srcObject = stream;
+
+      pipRenderInterval = setInterval(() => {
+        pipBridgeCtx.fillStyle = '#12101c';
+        pipBridgeCtx.fillRect(0, 0, 480, 270);
+        if (pipCoverImgCache.complete && pipCoverImgCache.naturalWidth > 0) {
+          pipBridgeCtx.drawImage(pipCoverImgCache, 16, 25, 220, 220);
+        }
+        pipBridgeCtx.fillStyle = '#ffffff';
+        pipBridgeCtx.font = 'bold 18px sans-serif';
+        const titleText = (activeVideoObj && activeVideoObj.title) ? activeVideoObj.title.slice(0, 26) : 'StreamHub Player';
+        pipBridgeCtx.fillText(titleText, 252, 110);
+
+        pipBridgeCtx.fillStyle = '#9b7ff5';
+        pipBridgeCtx.font = '14px sans-serif';
+        const artistText = (activeVideoObj && activeVideoObj.channel) ? activeVideoObj.channel.slice(0, 28) : 'Background Active';
+        pipBridgeCtx.fillText(artistText, 252, 140);
+
+        const curStr = document.getElementById('musicCurrentTimeText')?.textContent || 'LIVE';
+        const totStr = document.getElementById('musicTotalTimeText')?.textContent || '';
+        pipBridgeCtx.fillStyle = '#a5a3b8';
+        pipBridgeCtx.font = '13px monospace';
+        pipBridgeCtx.fillText(totStr ? `${curStr} / ${totStr}` : curStr, 252, 175);
+      }, 250);
+    }
+
+    async function activateAutoPipWindow() {
+      if (!activeVideoObj) return;
+      const isYtmPlaying = isMusicTabActive && ytmPlayer && ytmPlayerReady && typeof ytmPlayer.getPlayerState === 'function' && ytmPlayer.getPlayerState() === YT.PlayerState.PLAYING;
+      const isWatchActive = !document.getElementById('watchSection').classList.contains('hidden');
+      if (!isYtmPlaying && !isWatchActive) return;
+
+      // 1. Prioritas: Document Picture-in-Picture API (Chrome/Edge Desktop - memindahkan pemutar asli ke jendela floating)
+      if ('documentPictureInPicture' in window && !window.documentPictureInPicture.window) {
+        try {
+          const pipWin = await window.documentPictureInPicture.requestWindow({ width: 420, height: 260 });
+          [...document.styleSheets].forEach((sheet) => {
+            try {
+              const style = document.createElement('style');
+              style.textContent = [...sheet.cssRules].map(r => r.cssText).join('');
+              pipWin.document.head.appendChild(style);
+            } catch (e) {}
+          });
+          pipWin.document.body.style.cssText = 'margin:0;background:#0c0b12;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;padding:12px;text-align:center;';
+          pipWin.document.body.innerHTML = `
+            <img src="${activeVideoObj.thumb}" style="width:92px;height:92px;border-radius:18px;object-fit:cover;margin-bottom:10px;box-shadow:0 8px 24px rgba(0,0,0,0.5);" />
+            <div style="font-weight:800;font-size:14px;max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${activeVideoObj.title}</div>
+            <div style="color:#9b7ff5;font-size:12px;margin-top:2px;">${activeVideoObj.channel}</div>
+            <div style="display:flex;gap:14px;margin-top:14px;">
+              <button id="pipPrev" style="background:rgba(255,255,255,0.12);border:0;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;">⏮</button>
+              <button id="pipPlay" style="background:#7c69ef;border:0;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;font-weight:bold;">⏯</button>
+              <button id="pipNext" style="background:rgba(255,255,255,0.12);border:0;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;">⏭</button>
+            </div>
+          `;
+          pipWin.document.getElementById('pipPrev').onclick = () => playPrevSong();
+          pipWin.document.getElementById('pipPlay').onclick = () => toggleMusicMasterPlay();
+          pipWin.document.getElementById('pipNext').onclick = () => playNextSong();
+          return;
+        } catch (err) {}
+      }
+
+      // 2. Fallback: Standard Video Picture-in-Picture via Canvas Stream
+      try {
+        ensurePipCanvasStreamReady();
+        pipCoverImgCache.src = activeVideoObj.thumb;
+        await pipBridgeVideo.play();
+        if (document.pictureInPictureEnabled && !document.pictureInPictureElement) {
+          await pipBridgeVideo.requestPictureInPicture();
+        }
+      } catch (e) {}
+    }
+
+    // Otomatis aktifkan PIP & jaga audio tetap jalan saat pindah tab / minimize / kunci layar
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (activeVideoObj) {
+          updateMediaSessionMetadata(activeVideoObj);
+          if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+        }
+        // Paksa lanjutkan pemutaran jika browser mencoba menjeda iframe saat tab tersembunyi
+        setTimeout(() => {
+          if (document.hidden && isMusicTabActive && ytmPlayer && ytmPlayerReady && typeof ytmPlayer.getPlayerState === 'function') {
+            if (ytmPlayer.getPlayerState() === YT.PlayerState.PAUSED && document.getElementById('ytmPlayPauseIcon').classList.contains('fa-pause')) {
+              ytmPlayer.playVideo();
+            }
+          }
+        }, 350);
+        activateAutoPipWindow();
+      } else {
+        if (document.pictureInPictureElement) {
+          document.exitPictureInPicture().catch(() => {});
+        }
+        if (window.documentPictureInPicture && window.documentPictureInPicture.window) {
+          window.documentPictureInPicture.window.close();
+        }
+      }
+    });
+
+    // Kaitkan updateMediaSessionMetadata setiap kali video atau musik diputar
+    const _origPlayYouTubeMusic = playYouTubeMusic;
+    playYouTubeMusic = function(video) {
+      _origPlayYouTubeMusic(video);
+      pipCoverImgCache.src = video.thumb;
+      updateMediaSessionMetadata(video);
+      ensurePipCanvasStreamReady();
+      pipBridgeVideo.play().catch(() => {});
+    };
+
+    const _origPlayYouTubeVideo = playYouTubeVideo;
+    playYouTubeVideo = function(video) {
+      _origPlayYouTubeVideo(video);
+      pipCoverImgCache.src = video.thumb;
+      updateMediaSessionMetadata(video);
+      ensurePipCanvasStreamReady();
+      pipBridgeVideo.play().catch(() => {});
+    };
 
     loadYouTubeFeed("trending indonesia");
   </script>
