@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -262,14 +262,21 @@
     const YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWfCfe1dTqtMXF2ieL8";
     const PIPED_NODES = [
       "https://pipedapi.kavin.rocks",
-      "https://pipedapi.adminforge.de",
-      "https://api.piped.yt",
-      "https://pipedapi.drgns.space"
+      "https://pipedapi.tokhmi.xyz",
+      "https://pipedapi.moomoo.me",
+      "https://pipedapi.syncpundit.io",
+      "https://api-piped.mha.fi",
+      "https://piped-api.garudalinux.org",
+      "https://pipedapi.leptons.xyz",
+      "https://pipedapi.nosebs.ru"
     ];
     const INVIDIOUS_NODES = [
       "https://inv.nadeko.net",
       "https://invidious.nerdvpn.de",
-      "https://yt.artemislena.eu"
+      "https://invidious.jing.rocks",
+      "https://invidious.privacyredirect.com",
+      "https://iv.ggtyler.dev",
+      "https://invidious.fdn.fr"
     ];
 
     let currentVideos = [];
@@ -402,86 +409,98 @@
       `).join('');
     }
 
+    async function fetchPipedNode(node, videoId) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 4500);
+      try {
+        const res = await fetch(`${node}/streams/${videoId}`, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) throw new Error("not ok");
+        const j = await res.json();
+
+        const audios = (j.audioStreams || []).sort((a, b) => {
+          const aMp4 = (a.mimeType || "").includes("mp4") ? 1 : 0;
+          const bMp4 = (b.mimeType || "").includes("mp4") ? 1 : 0;
+          return (bMp4 - aMp4) || ((b.bitrate || 0) - (a.bitrate || 0));
+        });
+        const bestAudio = audios.length ? audios[0].url : null;
+
+        const videoByHeight = {};
+        for (const v of (j.videoStreams || [])) {
+          const h = v.height;
+          if (!h || !v.url) continue;
+          const isMp4 = (v.mimeType || "").includes("mp4") ? 1 : 0;
+          const score = isMp4 * 100000000 + (v.bitrate || 0);
+          if (!videoByHeight[h] || score > videoByHeight[h].score) {
+            videoByHeight[h] = { height: h, url: v.url, hasAudio: !v.videoOnly, score };
+          }
+        }
+
+        const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
+        if (!qualities.length) throw new Error("empty");
+        return { bestAudio, videoByHeight, availableQualities: qualities };
+      } catch (e) {
+        clearTimeout(t);
+        throw e;
+      }
+    }
+
+    async function fetchInvidiousNode(node, videoId) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 4500);
+      try {
+        const res = await fetch(`${node}/api/v1/videos/${videoId}`, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (!res.ok) throw new Error("not ok");
+        const j = await res.json();
+
+        let bestAudio = null;
+        const videoByHeight = {};
+
+        for (const af of (j.adaptiveFormats || [])) {
+          const type = af.type || "";
+          if (type.includes("audio/mp4") && af.url && !bestAudio) {
+            bestAudio = af.url;
+          } else if (type.includes("video/mp4") && af.url) {
+            const h = parseInt((af.resolution || "").replace("p", ""), 10);
+            if (!isNaN(h)) {
+              videoByHeight[h] = { height: h, url: af.url, hasAudio: false, score: parseInt(af.bitrate || "0", 10) };
+            }
+          }
+        }
+
+        for (const fmt of (j.formatStreams || [])) {
+          const h = parseInt((fmt.resolution || "").replace("p", ""), 10);
+          if (!isNaN(h) && fmt.url && !videoByHeight[h]) {
+            videoByHeight[h] = { height: h, url: fmt.url, hasAudio: true, score: 500000 };
+          }
+        }
+
+        const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
+        if (!qualities.length) throw new Error("empty");
+        return { bestAudio, videoByHeight, availableQualities: qualities };
+      } catch (e) {
+        clearTimeout(t);
+        throw e;
+      }
+    }
+
     async function resolveDirectStreams(videoId) {
       if (STREAM_MEM_CACHE[videoId]) return STREAM_MEM_CACHE[videoId];
 
-      for (const node of PIPED_NODES) {
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 5000);
-          const res = await fetch(`${node}/streams/${videoId}`, { signal: ctrl.signal });
-          clearTimeout(t);
-          if (!res.ok) continue;
-          const j = await res.json();
+      // Balapan paralel semua node Piped + Invidious sekaligus (paling cepat langsung menang)
+      const tasks = [
+        ...PIPED_NODES.map(n => fetchPipedNode(n, videoId)),
+        ...INVIDIOUS_NODES.map(n => fetchInvidiousNode(n, videoId))
+      ];
 
-          const audios = (j.audioStreams || []).sort((a, b) => {
-            const aMp4 = (a.mimeType || "").includes("mp4") ? 1 : 0;
-            const bMp4 = (b.mimeType || "").includes("mp4") ? 1 : 0;
-            return (bMp4 - aMp4) || ((b.bitrate || 0) - (a.bitrate || 0));
-          });
-          const bestAudio = audios.length ? audios[0].url : null;
-
-          const videoByHeight = {};
-          for (const v of (j.videoStreams || [])) {
-            const h = v.height;
-            if (!h || !v.url) continue;
-            const isMp4 = (v.mimeType || "").includes("mp4") ? 1 : 0;
-            const score = isMp4 * 100000000 + (v.bitrate || 0);
-            if (!videoByHeight[h] || score > videoByHeight[h].score) {
-              videoByHeight[h] = { height: h, url: v.url, hasAudio: !v.videoOnly, score };
-            }
-          }
-
-          const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
-          if (qualities.length > 0) {
-            const result = { bestAudio, videoByHeight, availableQualities: qualities };
-            STREAM_MEM_CACHE[videoId] = result;
-            return result;
-          }
-        } catch (e) {}
+      try {
+        const winner = await Promise.any(tasks);
+        STREAM_MEM_CACHE[videoId] = winner;
+        return winner;
+      } catch (e) {
+        return null;
       }
-
-      for (const node of INVIDIOUS_NODES) {
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 5000);
-          const res = await fetch(`${node}/api/v1/videos/${videoId}`, { signal: ctrl.signal });
-          clearTimeout(t);
-          if (!res.ok) continue;
-          const j = await res.json();
-
-          let bestAudio = null;
-          const videoByHeight = {};
-
-          for (const af of (j.adaptiveFormats || [])) {
-            const type = af.type || "";
-            if (type.includes("audio/mp4") && af.url && !bestAudio) {
-              bestAudio = af.url;
-            } else if (type.includes("video/mp4") && af.url) {
-              const h = parseInt((af.resolution || "").replace("p", ""), 10);
-              if (!isNaN(h)) {
-                videoByHeight[h] = { height: h, url: af.url, hasAudio: false, score: parseInt(af.bitrate || "0", 10) };
-              }
-            }
-          }
-
-          for (const fmt of (j.formatStreams || [])) {
-            const h = parseInt((fmt.resolution || "").replace("p", ""), 10);
-            if (!isNaN(h) && fmt.url && !videoByHeight[h]) {
-              videoByHeight[h] = { height: h, url: fmt.url, hasAudio: true, score: 500000 };
-            }
-          }
-
-          const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
-          if (qualities.length > 0) {
-            const result = { bestAudio, videoByHeight, availableQualities: qualities };
-            STREAM_MEM_CACHE[videoId] = result;
-            return result;
-          }
-        } catch (e) {}
-      }
-
-      return null;
     }
 
     function parseIsoDur(iso) {
@@ -552,6 +571,7 @@
         currentVideos = videos;
         if (currentVideos.length > 0) {
           renderAllViews();
+          currentVideos.slice(0, 4).forEach(v => resolveDirectStreams(v.id).catch(() => {}));
         } else {
           homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Tidak ada video ditemukan untuk kata kunci tersebut.</div>`;
         }
