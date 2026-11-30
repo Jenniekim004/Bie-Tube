@@ -14,102 +14,108 @@
   <style>
     :root {
       --bg-base: #eef2f9;
-      --bg-grad-1: rgba(196, 181, 253, 0.42);
-      --bg-grad-2: rgba(165, 214, 247, 0.45);
-      --bg-grad-3: rgba(216, 224, 240, 0.5);
-      --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-strong: rgba(255, 255, 255, 0.80);
-      --glass-hover: rgba(255, 255, 255, 0.90);
-      --glass-border: rgba(255, 255, 255, 0.88);
-      --glass-shadow: 0 12px 34px rgba(59, 82, 118, 0.08);
+      --bg-grad-1: rgba(196, 181, 253, 0.45);
+      --bg-grad-2: rgba(165, 214, 247, 0.48);
+      --bg-grad-3: rgba(216, 224, 240, 0.52);
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-hover: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --glass-shadow: 0 14px 38px rgba(59, 82, 118, 0.10), 0 4px 12px rgba(109, 99, 232, 0.06);
+      --glass-shadow-hover: 0 22px 48px rgba(109, 99, 232, 0.18), 0 8px 20px rgba(45, 55, 85, 0.10);
       --text-primary: #1b2434;
       --text-secondary: #515e75;
       --text-muted: #76849c;
       --accent: #6d63e8;
-      --accent-soft: rgba(109, 99, 232, 0.13);
-      --accent-border: rgba(109, 99, 232, 0.30);
-      --chip-bg: rgba(255, 255, 255, 0.58);
-      --input-bg: rgba(255, 255, 255, 0.72);
+      --accent-soft: rgba(109, 99, 232, 0.14);
+      --accent-border: rgba(109, 99, 232, 0.34);
+      --chip-bg: rgba(255, 255, 255, 0.60);
+      --input-bg: rgba(255, 255, 255, 0.76);
+      --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body[data-theme="morning"] {
       --bg-base: #edf3fa;
-      --bg-grad-1: rgba(167, 211, 248, 0.52);
-      --bg-grad-2: rgba(203, 191, 252, 0.45);
-      --bg-grad-3: rgba(186, 230, 221, 0.42);
-      --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-strong: rgba(255, 255, 255, 0.80);
-      --glass-hover: rgba(255, 255, 255, 0.90);
-      --glass-border: rgba(255, 255, 255, 0.90);
-      --glass-shadow: 0 12px 34px rgba(59, 82, 118, 0.08);
+      --bg-grad-1: rgba(167, 211, 248, 0.55);
+      --bg-grad-2: rgba(203, 191, 252, 0.48);
+      --bg-grad-3: rgba(186, 230, 221, 0.45);
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-hover: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 14px 38px rgba(59, 82, 118, 0.10), 0 4px 12px rgba(109, 99, 232, 0.06);
+      --glass-shadow-hover: 0 22px 48px rgba(109, 99, 232, 0.18), 0 8px 20px rgba(45, 55, 85, 0.10);
       --text-primary: #1b2434;
       --text-secondary: #515e75;
       --text-muted: #76849c;
       --accent: #6d63e8;
-      --accent-soft: rgba(109, 99, 232, 0.13);
-      --accent-border: rgba(109, 99, 232, 0.30);
-      --chip-bg: rgba(255, 255, 255, 0.58);
-      --input-bg: rgba(255, 255, 255, 0.72);
+      --accent-soft: rgba(109, 99, 232, 0.14);
+      --accent-border: rgba(109, 99, 232, 0.34);
+      --chip-bg: rgba(255, 255, 255, 0.60);
+      --input-bg: rgba(255, 255, 255, 0.76);
     }
 
     body[data-theme="noon"] {
       --bg-base: #f2f4f8;
-      --bg-grad-1: rgba(186, 206, 245, 0.48);
-      --bg-grad-2: rgba(212, 224, 217, 0.48);
-      --bg-grad-3: rgba(226, 214, 248, 0.45);
-      --glass-bg: rgba(255, 255, 255, 0.65);
-      --glass-bg-strong: rgba(255, 255, 255, 0.84);
-      --glass-hover: rgba(255, 255, 255, 0.92);
-      --glass-border: rgba(255, 255, 255, 0.92);
-      --glass-shadow: 0 12px 34px rgba(64, 76, 98, 0.07);
+      --bg-grad-1: rgba(186, 206, 245, 0.52);
+      --bg-grad-2: rgba(212, 224, 217, 0.52);
+      --bg-grad-3: rgba(226, 214, 248, 0.48);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-hover: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --glass-shadow: 0 14px 38px rgba(64, 76, 98, 0.09), 0 4px 12px rgba(104, 117, 229, 0.06);
+      --glass-shadow-hover: 0 22px 48px rgba(104, 117, 229, 0.17), 0 8px 20px rgba(45, 55, 85, 0.09);
       --text-primary: #1d2330;
       --text-secondary: #535d70;
       --text-muted: #798499;
       --accent: #6875e5;
-      --accent-soft: rgba(104, 117, 229, 0.13);
-      --accent-border: rgba(104, 117, 229, 0.30);
-      --chip-bg: rgba(255, 255, 255, 0.62);
-      --input-bg: rgba(255, 255, 255, 0.76);
+      --accent-soft: rgba(104, 117, 229, 0.14);
+      --accent-border: rgba(104, 117, 229, 0.34);
+      --chip-bg: rgba(255, 255, 255, 0.64);
+      --input-bg: rgba(255, 255, 255, 0.78);
     }
 
     body[data-theme="afternoon"] {
       --bg-base: #f3eef6;
-      --bg-grad-1: rgba(235, 198, 214, 0.48);
-      --bg-grad-2: rgba(203, 189, 245, 0.48);
-      --bg-grad-3: rgba(242, 216, 194, 0.42);
-      --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-strong: rgba(255, 255, 255, 0.80);
-      --glass-hover: rgba(255, 255, 255, 0.90);
-      --glass-border: rgba(255, 255, 255, 0.88);
-      --glass-shadow: 0 12px 34px rgba(88, 66, 98, 0.08);
+      --bg-grad-1: rgba(235, 198, 214, 0.52);
+      --bg-grad-2: rgba(203, 189, 245, 0.52);
+      --bg-grad-3: rgba(242, 216, 194, 0.45);
+      --glass-bg: rgba(255, 255, 255, 0.64);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-hover: rgba(255, 255, 255, 0.94);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --glass-shadow: 0 14px 38px rgba(88, 66, 98, 0.10), 0 4px 12px rgba(130, 101, 220, 0.06);
+      --glass-shadow-hover: 0 22px 48px rgba(130, 101, 220, 0.18), 0 8px 20px rgba(88, 66, 98, 0.10);
       --text-primary: #251f30;
       --text-secondary: #5f556e;
       --text-muted: #847894;
       --accent: #8265dc;
-      --accent-soft: rgba(130, 101, 220, 0.14);
-      --accent-border: rgba(130, 101, 220, 0.32);
-      --chip-bg: rgba(255, 255, 255, 0.56);
-      --input-bg: rgba(255, 255, 255, 0.72);
+      --accent-soft: rgba(130, 101, 220, 0.15);
+      --accent-border: rgba(130, 101, 220, 0.34);
+      --chip-bg: rgba(255, 255, 255, 0.58);
+      --input-bg: rgba(255, 255, 255, 0.76);
     }
 
     body[data-theme="night"] {
       --bg-base: #0c0b12;
-      --bg-grad-1: rgba(109, 74, 196, 0.24);
-      --bg-grad-2: rgba(56, 72, 128, 0.22);
-      --bg-grad-3: rgba(88, 62, 138, 0.18);
-      --glass-bg: rgba(24, 22, 34, 0.62);
-      --glass-bg-strong: rgba(20, 18, 29, 0.82);
-      --glass-hover: rgba(34, 31, 48, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+      --bg-grad-1: rgba(124, 92, 214, 0.28);
+      --bg-grad-2: rgba(56, 72, 128, 0.25);
+      --bg-grad-3: rgba(98, 68, 152, 0.22);
+      --glass-bg: rgba(24, 22, 34, 0.66);
+      --glass-bg-strong: rgba(20, 18, 29, 0.86);
+      --glass-hover: rgba(36, 33, 52, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.52), 0 4px 16px rgba(124, 105, 239, 0.12);
+      --glass-shadow-hover: 0 24px 54px rgba(0, 0, 0, 0.65), 0 8px 26px rgba(155, 127, 245, 0.24);
       --text-primary: #f1f0f6;
       --text-secondary: #a5a3b8;
       --text-muted: #76748a;
       --accent: #9b7ff5;
-      --accent-soft: rgba(155, 127, 245, 0.16);
-      --accent-border: rgba(155, 127, 245, 0.34);
-      --chip-bg: rgba(28, 26, 40, 0.65);
-      --input-bg: rgba(22, 20, 32, 0.72);
+      --accent-soft: rgba(155, 127, 245, 0.18);
+      --accent-border: rgba(155, 127, 245, 0.38);
+      --chip-bg: rgba(28, 26, 40, 0.68);
+      --input-bg: rgba(22, 20, 32, 0.76);
     }
 
     body {
@@ -131,7 +137,7 @@
       position: absolute;
       border-radius: 9999px;
       filter: blur(85px);
-      opacity: 0.9;
+      opacity: 0.92;
       transition: background 1.2s ease;
     }
     .orb-1 {
@@ -154,72 +160,122 @@
     }
     @keyframes floatOrbOne {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(5vw, 8vh, 0) scale(1.07); }
+      100% { transform: translate3d(5vw, 8vh, 0) scale(1.08); }
     }
     @keyframes floatOrbTwo {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-6vw, -5vh, 0) scale(1.05); }
+      100% { transform: translate3d(-6vw, -5vh, 0) scale(1.06); }
     }
     @keyframes floatOrbThree {
       0% { transform: translate3d(0, 0, 0) scale(0.95); }
-      100% { transform: translate3d(-4vw, 6vh, 0) scale(1.08); }
+      100% { transform: translate3d(-4vw, 6vh, 0) scale(1.09); }
     }
 
     .glass-nav {
       background: var(--glass-bg-strong);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
       border-bottom: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
     }
     .glass-panel {
       background: var(--glass-bg);
-      backdrop-filter: blur(20px) saturate(155%);
-      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
+      transition: box-shadow 0.4s var(--ease-liquid), border-color 0.35s ease;
     }
     .glass-card {
       position: relative;
       overflow: hidden;
       background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
+      transition: transform 0.42s var(--ease-liquid), background 0.35s ease, border-color 0.35s ease, box-shadow 0.42s var(--ease-liquid);
     }
     .glass-card:hover {
       background: var(--glass-hover);
       border-color: var(--accent-border);
-      transform: translateY(-3px);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-5px) scale(1.01);
     }
+    /* Liquid Glass Light Sheen on Hover */
+    .glass-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+      transform: translateX(-100%);
+      transition: transform 0.75s var(--ease-liquid);
+      pointer-events: none;
+    }
+    .glass-card:hover::after {
+      transform: translateX(100%);
+    }
+
     .glass-input {
       background: var(--input-bg);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
+      box-shadow: 0 6px 20px rgba(59, 82, 118, 0.06);
       color: var(--text-primary);
+      transition: all 0.3s var(--ease-liquid);
     }
     .glass-input:focus-within {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      box-shadow: 0 0 0 4px var(--accent-soft), 0 10px 26px rgba(109, 99, 232, 0.14);
     }
     .glass-chip {
       background: var(--chip-bg);
       backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 14px rgba(59, 82, 118, 0.05);
       color: var(--text-secondary);
-      transition: all 0.25s ease;
+      transition: all 0.3s var(--ease-liquid);
     }
     .glass-chip:hover {
       background: var(--glass-hover);
       color: var(--text-primary);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(109, 99, 232, 0.12);
     }
     .glass-chip-active {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), #8b7cf6);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 6px 18px var(--accent-soft);
+      box-shadow: 0 8px 22px rgba(109, 99, 232, 0.32);
+    }
+
+    /* Smooth Staggered Card & Modal Entrance Animations */
+    @keyframes glassCardRise {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-glass-in {
+      animation: glassCardRise 0.55s var(--ease-liquid) both;
+    }
+
+    @keyframes modalZoomIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.94) translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-modal-in {
+      animation: modalZoomIn 0.42s var(--ease-liquid) both;
     }
 
     @keyframes coverBreathe {
@@ -229,21 +285,26 @@
     .cover-playing { animation: coverBreathe 4.2s ease-in-out infinite; }
 
     .lyric-line {
-      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      opacity: 0.48;
+      transition: all 0.36s var(--ease-liquid);
+      opacity: 0.46;
       transform: scale(0.98);
       transform-origin: left center;
       cursor: pointer;
-      padding: 6px 10px;
-      border-radius: 12px;
+      padding: 7px 12px;
+      border-radius: 14px;
     }
-    .lyric-line:hover { opacity: 0.88; background: var(--accent-soft); }
+    .lyric-line:hover {
+      opacity: 0.9;
+      background: var(--accent-soft);
+      transform: translateX(4px);
+    }
     .lyric-line-active {
       opacity: 1 !important;
-      transform: scale(1.03) !important;
+      transform: scale(1.03) translateX(6px) !important;
       color: var(--accent) !important;
       font-weight: 800;
       background: var(--accent-soft);
+      box-shadow: 0 6px 20px rgba(109, 99, 232, 0.12);
     }
 
     .music-seek-track {
@@ -300,7 +361,7 @@
         <i class="fa-solid fa-bars text-base sm:text-lg"></i>
       </button>
       <div id="brandWrapper" onclick="goHome()" title="Kembali ke Beranda" class="flex items-center gap-2.5 cursor-pointer select-none">
-        <div id="videoIconBox" class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#7c69ef] via-[#8f7cf3] to-[#6366f1] flex items-center justify-center shadow-md">
+        <div id="videoIconBox" class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#7c69ef] via-[#8f7cf3] to-[#6366f1] flex items-center justify-center shadow-lg">
           <i class="fa-solid fa-play text-white text-xs sm:text-sm ml-0.5"></i>
         </div>
         <div id="brandTextBox" class="overflow-hidden transition-all duration-500 max-w-[230px]">
@@ -344,31 +405,28 @@
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-5">
 
-    <!-- 1. HALAMAN BERANDA -->
+    <!-- 1. HALAMAN BERANDA (ACAK OTOMATIS) -->
     <section id="homeSection" class="space-y-4">
       <div class="flex items-center justify-between gap-2">
         <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button onclick="selectCategory(this, 'trending indonesia', '0')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition">Semua</button>
+          <button onclick="selectCategory(this, 'acak', '0')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition flex items-center gap-1.5">
+            <i class="fa-solid fa-shuffle text-[11px]"></i> <span>Acak Untukmu</span>
+          </button>
           <button onclick="selectCategory(this, 'musik indonesia terbaru', '10')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Musik</button>
           <button onclick="selectCategory(this, 'podcast indonesia terbaru', '22')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Podcast</button>
           <button onclick="selectCategory(this, 'teknologi & AI terbaru', '28')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Teknologi</button>
           <button onclick="selectCategory(this, 'video 4k ultra hd', '24')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Hiburan & 4K</button>
           <button onclick="selectCategory(this, 'berita indonesia hari ini', '25')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Berita</button>
         </div>
-      </div>
 
-      <!-- Banner Status Mode Hemat Kuota jika aktif -->
-      <div id="quotaNoticeBanner" class="hidden glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-amber-500"></i>
-          <span id="quotaNoticeText" style="color: var(--text-secondary)">Mode Hemat Kuota Aktif: Menampilkan tayangan kurasi & chart populer tanpa batas harian.</span>
-        </div>
-        <button onclick="openApiKeyModal()" class="shrink-0 px-3 py-1 rounded-xl font-bold glass-chip-active text-[11px]">Ganti API Key</button>
+        <button onclick="shuffleCurrentHomeFeed()" title="Acak ulang daftar beranda" class="shrink-0 glass-chip px-3 py-1.5 rounded-2xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition cursor-pointer" style="color: var(--accent)">
+          <i class="fa-solid fa-dice"></i> <span class="hidden sm:inline">Acak Lagi</span>
+        </button>
       </div>
 
       <div id="homeLoader" class="hidden py-16 flex flex-col items-center justify-center gap-3" style="color: var(--text-secondary)">
         <i class="fa-solid fa-circle-notch fa-spin text-3xl" style="color: var(--accent)"></i>
-        <span class="text-xs font-medium">Menyiapkan rekomendasi video...</span>
+        <span class="text-xs font-medium">Mengacak tayangan terbaik untukmu...</span>
       </div>
 
       <div id="homeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
@@ -440,7 +498,7 @@
       </div>
     </section>
 
-    <!-- 3. TAB MUSIK (SPOTIFY CANVAS + SEEKBAR + LIRIK SINKRON) -->
+    <!-- 3. TAB MUSIK (SPOTIFY CANVAS + SEEKBAR + LIRIK ZOOM FULL LAYAR) -->
     <section id="musicSection" class="hidden space-y-5">
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button onclick="selectMusicMood(this, 'lagu pop indonesia hits terbaru')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition">Pop Hits</button>
@@ -464,7 +522,7 @@
               </button>
             </div>
             <button onclick="openCoverZoom()" title="Zoom Sampul Album" class="glass-chip px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1 hover:opacity-80">
-              <i class="fa-solid fa-expand"></i> Zoom
+              <i class="fa-solid fa-magnifying-glass-plus"></i> Zoom Cover
             </button>
           </div>
 
@@ -523,7 +581,7 @@
           </div>
         </div>
 
-        <!-- PANEL KANAN: TAB BERIKUTNYA & LIRIK SINKRON -->
+        <!-- PANEL KANAN: TAB BERIKUTNYA & LIRIK SINKRON (DENGAN TOMBOL ZOOM FULL LAYAR) -->
         <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-5 flex flex-col h-[550px]">
           <div class="flex items-center gap-2 border-b pb-3 mb-3" style="border-color: var(--glass-border)">
             <button id="subTabQueueBtn" onclick="switchMusicSubTab('queue')" class="flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip-active transition">
@@ -531,6 +589,10 @@
             </button>
             <button id="subTabLyricsBtn" onclick="switchMusicSubTab('lyrics')" class="flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip transition">
               <i class="fa-solid fa-align-left mr-1.5"></i> Lirik Sinkron
+            </button>
+            <!-- Tombol Zoom Full Layar langsung di header tab lirik agar mudah ditekan kapan saja -->
+            <button onclick="openFullLyricsModal()" title="Perbesar Lirik Full Layar" class="px-3.5 py-2 rounded-2xl text-xs font-bold glass-chip-active transition flex items-center gap-1.5 shrink-0 shadow-md hover:scale-105 active:scale-95">
+              <i class="fa-solid fa-expand"></i> <span>Zoom</span>
             </button>
           </div>
 
@@ -545,8 +607,8 @@
                 <button onclick="refreshCurrentLyrics()" class="glass-chip px-2.5 py-1 rounded-xl text-[11px] font-semibold hover:opacity-80" style="color: var(--text-secondary)">
                   <i class="fa-solid fa-rotate-right mr-1"></i>Muat Ulang
                 </button>
-                <button onclick="openFullLyricsModal()" class="glass-chip-active px-3 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 hover:opacity-95 transition">
-                  <i class="fa-solid fa-expand"></i> Full Lirik
+                <button onclick="openFullLyricsModal()" class="glass-chip-active px-3 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1.5 hover:opacity-95 transition shadow-md">
+                  <i class="fa-solid fa-expand"></i> Zoom Full Layar
                 </button>
               </div>
             </div>
@@ -562,7 +624,7 @@
 
   <!-- MODAL PENGATURAN YOUTUBE API KEY -->
   <div id="apiKeyModal" onclick="closeApiKeyModal()" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-lg flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="max-w-md w-full glass-panel rounded-3xl p-5 sm:p-6 space-y-4" style="background: var(--glass-bg-strong)">
+    <div onclick="event.stopPropagation()" class="animate-modal-in max-w-md w-full glass-panel rounded-3xl p-5 sm:p-6 space-y-4" style="background: var(--glass-bg-strong)">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold flex items-center gap-2" style="color: var(--text-primary)">
           <i class="fa-solid fa-key" style="color: var(--accent)"></i> YouTube Data API v3 Key
@@ -570,7 +632,7 @@
         <button onclick="closeApiKeyModal()" class="w-8 h-8 rounded-full glass-chip flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
       </div>
       <p class="text-xs leading-relaxed" style="color: var(--text-secondary)">
-        Kuota API gratis Google dibatasi <b>10.000 unit/hari</b> per API Key (reset setiap pukul 15.00 WIB). Tempel API Key baru dari Google Cloud Console di bawah jika ingin memperbarui kuota pencarian:
+        Aplikasi ini sudah dilengkapi <b>Mesin Pencari Publik Tanpa Kuota</b>. Jika Anda ingin menambahkan API Key cadangan dari Google Cloud Console, tempel di bawah:
       </p>
       <input id="customApiKeyInput" type="text" placeholder="AIzaSy..." class="w-full glass-input rounded-2xl px-3.5 py-2.5 text-xs font-mono focus:outline-none" />
       <div class="flex items-center justify-end gap-2 pt-1">
@@ -582,7 +644,7 @@
 
   <!-- MODAL ZOOM SAMPUL LAGU -->
   <div id="coverZoomModal" onclick="closeCoverZoom()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xl flex flex-col items-center justify-center p-5">
-    <div onclick="event.stopPropagation()" class="relative max-w-md w-full glass-panel rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center space-y-4">
+    <div onclick="event.stopPropagation()" class="animate-modal-in relative max-w-md w-full glass-panel rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center space-y-4">
       <button onclick="closeCoverZoom()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition z-10">
         <i class="fa-solid fa-xmark text-sm"></i>
       </button>
@@ -594,21 +656,21 @@
     </div>
   </div>
 
-  <!-- MODAL FULLSCREEN LYRICS -->
-  <div id="fullLyricsModal" class="hidden fixed inset-0 z-50 flex flex-col justify-between overflow-hidden" style="background: var(--bg-base)">
-    <img id="fullLyricsBgImg" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover blur-3xl opacity-35 scale-125 pointer-events-none transition-all duration-700" />
-    <div class="absolute inset-0 pointer-events-none" style="background: var(--glass-bg); backdrop-filter: blur(28px);"></div>
+  <!-- MODAL FULLSCREEN LYRICS (AKTIF SAAT TEKAN TOMBOL ZOOM) -->
+  <div id="fullLyricsModal" class="hidden fixed inset-0 z-50 flex flex-col justify-between overflow-hidden animate-modal-in" style="background: var(--bg-base)">
+    <img id="fullLyricsBgImg" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover blur-3xl opacity-40 scale-125 pointer-events-none transition-all duration-700" />
+    <div class="absolute inset-0 pointer-events-none" style="background: var(--glass-bg); backdrop-filter: blur(32px);"></div>
 
-    <div class="relative z-10 flex items-center justify-between px-4 sm:px-8 py-4 border-b" style="border-color: var(--glass-border)">
+    <div class="relative z-10 flex items-center justify-between px-4 sm:px-8 py-4 border-b glass-nav" style="border-color: var(--glass-border)">
       <div class="flex items-center gap-3 min-w-0">
-        <img id="fullLyricsThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="w-11 h-11 rounded-2xl object-cover shadow-md border shrink-0" style="border-color: var(--glass-border)" />
+        <img id="fullLyricsThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="w-11 h-11 rounded-2xl object-cover shadow-lg border shrink-0" style="border-color: var(--glass-border)" />
         <div class="min-w-0">
           <h3 id="fullLyricsTitle" class="text-sm sm:text-base font-extrabold truncate" style="color: var(--text-primary)">Judul Lagu</h3>
           <p id="fullLyricsArtist" class="text-xs font-medium truncate" style="color: var(--accent)">Artis</p>
         </div>
       </div>
-      <button onclick="closeFullLyricsModal()" class="glass-chip px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 hover:opacity-85 transition shrink-0">
-        <i class="fa-solid fa-compress"></i> <span>Kecilkan</span>
+      <button onclick="closeFullLyricsModal()" class="glass-chip px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 hover:opacity-85 transition shrink-0 shadow-md">
+        <i class="fa-solid fa-compress" style="color: var(--accent)"></i> <span>Perkecil Layar</span>
       </button>
     </div>
 
@@ -695,7 +757,16 @@
     updateClockAndTheme();
     setInterval(updateClockAndTheme, 15000);
 
-    // ==================== 2. YOUTUBE API, CACHE & ANTI-QUOTA ENGINE ====================
+    // ==================== 2. FISHER-YATES RANDOMIZER & ZERO-QUOTA ENGINE ====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     const DEFAULT_YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWfCfe1dTqtMXF2ieL8";
     function getActiveApiKey() {
       return localStorage.getItem("streamhub_custom_yt_key") || DEFAULT_YT_API_KEY;
@@ -712,39 +783,56 @@
       const val = document.getElementById('customApiKeyInput').value.trim();
       if (val) localStorage.setItem("streamhub_custom_yt_key", val);
       closeApiKeyModal();
-      document.getElementById('quotaNoticeBanner').classList.add('hidden');
-      loadYouTubeFeed("trending indonesia", "0");
+      loadYouTubeFeed("acak", "0");
     }
     function resetCustomApiKey() {
       localStorage.removeItem("streamhub_custom_yt_key");
       document.getElementById('customApiKeyInput').value = "";
       closeApiKeyModal();
-      loadYouTubeFeed("trending indonesia", "0");
+      loadYouTubeFeed("acak", "0");
     }
 
-    /* Kurasi Video & Musik Cadangan (Selalu jalan 100% walaupun kuota API Google 0) */
-    const CURATED_FALLBACK_VIDEOS = [
+    /* Kumpulan Kurasi Video & Musik Beragam untuk Beranda Acak */
+    const CURATED_MIXED_POOL = [
+      { id: "kPa7bsKwL-c", title: "Lady Gaga, Bruno Mars - Die With A Smile (Official Music Video)", channel: "Lady Gaga", duration: "04:12", thumb: "https://i.ytimg.com/vi/kPa7bsKwL-c/hqdefault.jpg" },
+      { id: "ekr2nIex040", title: "ROSÉ & Bruno Mars - APT. (Official Music Video)", channel: "ROSÉ", duration: "02:53", thumb: "https://i.ytimg.com/vi/ekr2nIex040/hqdefault.jpg" },
       { id: "jfKfPfyJRdk", title: "lofi hip hop radio - beats to relax/study to", channel: "Lofi Girl", duration: "LIVE", thumb: "https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" },
-      { id: "4xDzrJKXOOY", title: "synthwave radio - beats to chill/game to", channel: "Lofi Girl", duration: "LIVE", thumb: "https://i.ytimg.com/vi/4xDzrJKXOOY/hqdefault.jpg" },
       { id: "LXb3EKWsInQ", title: "COSTA RICA IN 4K 60fps HDR (Ultra HD)", channel: "Jacob + Katie Schwarz", duration: "05:14", thumb: "https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg" },
+      { id: "4xDzrJKXOOY", title: "synthwave radio - beats to chill/game to", channel: "Lofi Girl", duration: "LIVE", thumb: "https://i.ytimg.com/vi/4xDzrJKXOOY/hqdefault.jpg" },
+      { id: "JGwWNGJdvx8", title: "Ed Sheeran - Shape of You (Official Music Video)", channel: "Ed Sheeran", duration: "04:24", thumb: "https://i.ytimg.com/vi/JGwWNGJdvx8/hqdefault.jpg" },
       { id: "aqz-KE-bpKQ", title: "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film", channel: "Blender", duration: "10:35", thumb: "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" },
       { id: "ysz5S6PUM-U", title: "Relaxing Piano Music & Rain Sounds for Sleep and Study", channel: "Soothing Relaxation", duration: "03:02:15", thumb: "https://i.ytimg.com/vi/ysz5S6PUM-U/hqdefault.jpg" },
-      { id: "rUxyKA_-grg", title: "Coffee Shop Radio // 24/7 lofi hip-hop beats", channel: "STEEZYASFUCK", duration: "LIVE", thumb: "https://i.ytimg.com/vi/rUxyKA_-grg/hqdefault.jpg" },
       { id: "21X5lGlDOfg", title: "NASA Live: Official Stream of NASA TV", channel: "NASA", duration: "LIVE", thumb: "https://i.ytimg.com/vi/21X5lGlDOfg/hqdefault.jpg" },
-      { id: "5qap5aO4i9A", title: "Chillhop Radio - jazzy & lofi hip hop beats", channel: "Chillhop Music", duration: "LIVE", thumb: "https://i.ytimg.com/vi/5qap5aO4i9A/hqdefault.jpg" }
+      { id: "7wtfhZwyrcc", title: "Imagine Dragons - Believer (Official Music Video)", channel: "Imagine Dragons", duration: "03:37", thumb: "https://i.ytimg.com/vi/7wtfhZwyrcc/hqdefault.jpg" },
+      { id: "rUxyKA_-grg", title: "Coffee Shop Radio // 24/7 lofi hip-hop beats", channel: "STEEZYASFUCK", duration: "LIVE", thumb: "https://i.ytimg.com/vi/rUxyKA_-grg/hqdefault.jpg" },
+      { id: "OPf0YbXqDm0", title: "Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars", channel: "Mark Ronson", duration: "04:31", thumb: "https://i.ytimg.com/vi/OPf0YbXqDm0/hqdefault.jpg" },
+      { id: "09R8_2nJtjg", title: "Maroon 5 - Sugar (Official Music Video)", channel: "Maroon 5", duration: "05:02", thumb: "https://i.ytimg.com/vi/09R8_2nJtjg/hqdefault.jpg" },
+      { id: "RgKAFK5djSk", title: "Wiz Khalifa - See You Again ft. Charlie Puth [Official Video]", channel: "Wiz Khalifa", duration: "03:58", thumb: "https://i.ytimg.com/vi/RgKAFK5djSk/hqdefault.jpg" },
+      { id: "5qap5aO4i9A", title: "Chillhop Radio - jazzy & lofi hip hop beats", channel: "Chillhop Music", duration: "LIVE", thumb: "https://i.ytimg.com/vi/5qap5aO4i9A/hqdefault.jpg" },
+      { id: "dQw4w9WgXcQ", title: "Rick Astley - Never Gonna Give You Up (Official Music Video)", channel: "Rick Astley", duration: "03:33", thumb: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" }
     ];
 
     const CURATED_FALLBACK_MUSIC = [
       { id: "kPa7bsKwL-c", title: "Die With A Smile", channel: "Lady Gaga & Bruno Mars", duration: "04:12", thumb: "https://i.ytimg.com/vi/kPa7bsKwL-c/hqdefault.jpg" },
       { id: "ekr2nIex040", title: "APT.", channel: "ROSÉ & Bruno Mars", duration: "02:53", thumb: "https://i.ytimg.com/vi/ekr2nIex040/hqdefault.jpg" },
-      { id: "dQw4w9WgXcQ", title: "Never Gonna Give You Up", channel: "Rick Astley", duration: "03:33", thumb: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" },
       { id: "JGwWNGJdvx8", title: "Shape of You", channel: "Ed Sheeran", duration: "04:24", thumb: "https://i.ytimg.com/vi/JGwWNGJdvx8/hqdefault.jpg" },
-      { id: "kJQP7kiw5Fk", title: "Despacito", channel: "Luis Fonsi ft. Daddy Yankee", duration: "04:42", thumb: "https://i.ytimg.com/vi/kJQP7kiw5Fk/hqdefault.jpg" },
+      { id: "7wtfhZwyrcc", title: "Believer", channel: "Imagine Dragons", duration: "03:37", thumb: "https://i.ytimg.com/vi/7wtfhZwyrcc/hqdefault.jpg" },
       { id: "OPf0YbXqDm0", title: "Uptown Funk", channel: "Mark Ronson ft. Bruno Mars", duration: "04:31", thumb: "https://i.ytimg.com/vi/OPf0YbXqDm0/hqdefault.jpg" },
       { id: "09R8_2nJtjg", title: "Sugar", channel: "Maroon 5", duration: "05:02", thumb: "https://i.ytimg.com/vi/09R8_2nJtjg/hqdefault.jpg" },
       { id: "RgKAFK5djSk", title: "See You Again", channel: "Wiz Khalifa ft. Charlie Puth", duration: "03:58", thumb: "https://i.ytimg.com/vi/RgKAFK5djSk/hqdefault.jpg" },
       { id: "fRh_vgS2dFE", title: "Sorry", channel: "Justin Bieber", duration: "03:26", thumb: "https://i.ytimg.com/vi/fRh_vgS2dFE/hqdefault.jpg" },
-      { id: "7wtfhZwyrcc", title: "Believer", channel: "Imagine Dragons", duration: "03:37", thumb: "https://i.ytimg.com/vi/7wtfhZwyrcc/hqdefault.jpg" }
+      { id: "kJQP7kiw5Fk", title: "Despacito", channel: "Luis Fonsi ft. Daddy Yankee", duration: "04:42", thumb: "https://i.ytimg.com/vi/kJQP7kiw5Fk/hqdefault.jpg" },
+      { id: "dQw4w9WgXcQ", title: "Never Gonna Give You Up", channel: "Rick Astley", duration: "03:33", thumb: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" }
+    ];
+
+    const RANDOM_HOME_TOPICS = [
+      "musik hits indonesia terbaru",
+      "teknologi AI masa depan",
+      "cinematic travel 4k hdr",
+      "podcast inspiratif indonesia",
+      "kpop mv terbaru viral",
+      "lofi chill beats relax",
+      "review gadget terbaru"
     ];
 
     function getCachedFeed(key) {
@@ -1048,7 +1136,7 @@
 
       if (fullBox) {
         fullBox.innerHTML = parsedLyricsLines.map((line, idx) => `
-          <div id="full-lyric-line-${idx}" onclick="seekToLyricLine(${idx})" class="lyric-line flex items-baseline justify-between gap-4 py-2 px-4 rounded-2xl">
+          <div id="full-lyric-line-${idx}" onclick="seekToLyricLine(${idx})" class="lyric-line flex items-baseline justify-between gap-4 py-2.5 px-4 rounded-2xl">
             <span>${line.text}</span>
             <span class="text-xs sm:text-sm font-mono opacity-50 shrink-0">${formatTimeMMSS(line.time)}</span>
           </div>
@@ -1167,7 +1255,7 @@
       if (activeVideoObj) fetchLyricsForSong(activeVideoObj.title, activeVideoObj.channel);
     }
 
-    // ==================== 4. YOUTUBE DATA V3 (HEMAT KUOTA 1 UNIT & FALLBACK) ====================
+    // ==================== 4. YOUTUBE SEARCH (ZERO-QUOTA + API + RANDOMIZER) ====================
     function parseIsoDur(iso) {
       if (!iso || iso === "P0D") return "LIVE";
       const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
@@ -1207,8 +1295,7 @@
         .trim() || rawChannel;
     }
 
-    /* Endpoint videos?chart=mostPopular hanya memakan 1 unit kuota (100x lebih hemat dari search) */
-    /* Zero-Quota Public Search Engine (Piped API + iTunes Fallback, 0 unit Google API) */
+    /* Zero-Quota Public Search Engine (Piped API Mirrors - 0 unit kuota Google) */
     async function searchZeroQuotaPublic(query, musicOnly = false) {
       const pipedInstances = [
         "https://pipedapi.kavin.rocks",
@@ -1219,7 +1306,7 @@
       for (const host of pipedInstances) {
         try {
           const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 4500);
+          const t = setTimeout(() => ctrl.abort(), 4200);
           const res = await fetch(`${host}/search?q=${encodeURIComponent(query)}&filter=${filter}`, { signal: ctrl.signal });
           clearTimeout(t);
           if (!res.ok) continue;
@@ -1264,28 +1351,33 @@
     }
 
     async function searchYouTubeDirectV3(query, musicOnly = false, categoryId = "0") {
-      const cacheKey = `${musicOnly ? 'm' : 'v'}_${categoryId}_${query.toLowerCase()}`;
+      const isRandomMode = query.toLowerCase() === "acak";
+      const effectiveQuery = isRandomMode
+        ? RANDOM_HOME_TOPICS[Math.floor(Math.random() * RANDOM_HOME_TOPICS.length)]
+        : query;
+
+      const cacheKey = `${musicOnly ? 'm' : 'v'}_${categoryId}_${effectiveQuery.toLowerCase()}`;
       const cached = getCachedFeed(cacheKey);
-      if (cached) return cached;
+      if (cached) return isRandomMode ? shuffleArray(cached) : cached;
 
       const apiKey = getActiveApiKey();
-      const isDefaultBrowse = ["trending indonesia", "musik indonesia terbaru", "podcast indonesia terbaru", "teknologi & AI terbaru", "video 4k ultra hd", "berita indonesia hari ini", "lagu pop indonesia hits terbaru"].includes(query.toLowerCase());
 
-      // Jika browsing kategori default, langsung gunakan endpoint 1-unit (mostPopular) agar hemat kuota 100x lipat
-      if (isDefaultBrowse) {
+      // 1. Coba endpoint 1-unit mostPopular jika mode kategori/acak
+      if (isRandomMode || ["musik indonesia terbaru", "podcast indonesia terbaru", "teknologi & AI terbaru", "video 4k ultra hd", "berita indonesia hari ini", "lagu pop indonesia hits terbaru"].includes(effectiveQuery.toLowerCase())) {
         try {
           const popularItems = await fetchMostPopularLowQuota(categoryId, musicOnly);
           if (popularItems.length > 0) {
-            setCachedFeed(cacheKey, popularItems);
-            return popularItems;
+            const mixed = isRandomMode ? shuffleArray([...popularItems, ...CURATED_MIXED_POOL.slice(0, 6)]) : popularItems;
+            setCachedFeed(cacheKey, mixed);
+            return mixed;
           }
         } catch (e) {}
       }
 
-      // Untuk pencarian kustom user, coba endpoint search (100 unit)
+      // 2. Coba pencarian YouTube API v3
       try {
         const catParam = musicOnly ? "&videoCategoryId=10" : "";
-        const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=16&regionCode=ID${catParam}&q=${encodeURIComponent(query)}&key=${apiKey}`;
+        const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=16&regionCode=ID${catParam}&q=${encodeURIComponent(effectiveQuery)}&key=${apiKey}`;
         const sRes = await fetch(sUrl);
         const sData = await sRes.json();
         if (!sRes.ok) throw new Error((sData.error && sData.error.message) || "Quota exceeded");
@@ -1316,35 +1408,39 @@
           };
         });
         if (mapped.length > 0) {
-          setCachedFeed(cacheKey, mapped);
-          return mapped;
+          const finalOut = isRandomMode ? shuffleArray(mapped) : mapped;
+          setCachedFeed(cacheKey, finalOut);
+          return finalOut;
         }
-      } catch (err) {
-        // Coba mesin pencari publik Zero-Quota terlebih dahulu agar pencarian tetap akurat 100%
-      const zeroQuotaResults = await searchZeroQuotaPublic(query, musicOnly);
+      } catch (err) {}
+
+      // 3. Coba Zero-Quota Public Search (Piped API)
+      const zeroQuotaResults = await searchZeroQuotaPublic(effectiveQuery, musicOnly);
       if (zeroQuotaResults.length > 0) {
-        setCachedFeed(cacheKey, zeroQuotaResults);
-        return zeroQuotaResults;
-      }
-      // Fallback otomatis saat kuota search habis: tampilkan banner hemat kuota + chart populer / kurasi
-        document.getElementById('quotaNoticeBanner').classList.remove('hidden');
-        try {
-          const fallbackPop = await fetchMostPopularLowQuota(categoryId, musicOnly);
-          if (fallbackPop.length > 0) return fallbackPop;
-        } catch (e2) {}
+        const finalZero = isRandomMode ? shuffleArray(zeroQuotaResults) : zeroQuotaResults;
+        setCachedFeed(cacheKey, finalZero);
+        return finalZero;
       }
 
-      // Fallback terakhir jika seluruh kuota API Key habis (0 unit tersisa)
-      document.getElementById('quotaNoticeBanner').classList.remove('hidden');
-      return musicOnly ? CURATED_FALLBACK_MUSIC : CURATED_FALLBACK_VIDEOS;
+      // 4. Fallback Kurasi Acak (Selalu berhasil tampil & diacak)
+      return musicOnly ? shuffleArray(CURATED_FALLBACK_MUSIC) : shuffleArray(CURATED_MIXED_POOL);
     }
 
     function selectCategory(btnEl, query, categoryId = "0") {
       document.querySelectorAll('.cat-chip').forEach(el => {
-        el.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition";
+        el.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition flex items-center gap-1.5";
       });
-      btnEl.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition";
+      btnEl.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition flex items-center gap-1.5";
       loadYouTubeFeed(query, categoryId);
+    }
+
+    function shuffleCurrentHomeFeed() {
+      if (currentVideos.length > 0) {
+        currentVideos = shuffleArray(currentVideos);
+        renderAllViews();
+      } else {
+        loadYouTubeFeed("acak", "0");
+      }
     }
 
     function selectMusicMood(btnEl, query) {
@@ -1355,7 +1451,7 @@
       loadMusicOnlyFeed(query);
     }
 
-    async function loadYouTubeFeed(query = "trending indonesia", categoryId = "0") {
+    async function loadYouTubeFeed(query = "acak", categoryId = "0") {
       const homeLoader = document.getElementById('homeLoader');
       const homeGrid = document.getElementById('homeGrid');
       homeLoader.classList.remove('hidden');
@@ -1378,7 +1474,6 @@
       const q = document.getElementById('searchInput').value.trim();
       if (!q) return;
 
-      // Jika pengguna menempelkan link YouTube langsung, langsung putar tanpa memakai kuota API!
       const directId = extractYouTubeVideoIdFromUrl(q);
       if (directId) {
         const directItem = {
@@ -1401,11 +1496,11 @@
       const homeGrid = document.getElementById('homeGrid');
       const videoContainer = document.getElementById('videoPlaylist');
 
-      homeGrid.innerHTML = currentVideos.map(v => `
-        <div onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="group cursor-pointer flex flex-col gap-2.5 glass-card rounded-3xl p-2.5">
-          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black/20">
+      homeGrid.innerHTML = currentVideos.map((v, idx) => `
+        <div style="animation-delay: ${Math.min(idx * 45, 450)}ms;" onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="animate-glass-in group cursor-pointer flex flex-col gap-2.5 glass-card rounded-3xl p-2.5">
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black/20 shadow-inner">
             <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute bottom-2 right-2 bg-black/65 backdrop-blur-md text-[11px] px-2 py-0.5 rounded-lg font-semibold text-white">${v.duration}</span>
+            <span class="absolute bottom-2 right-2 bg-black/65 backdrop-blur-md text-[11px] px-2 py-0.5 rounded-lg font-semibold text-white shadow">${v.duration}</span>
           </div>
           <div class="px-1.5 pb-1">
             <h3 class="text-sm font-bold line-clamp-2 leading-snug" style="color: var(--text-primary)">${v.title}</h3>
@@ -1414,8 +1509,8 @@
         </div>
       `).join('');
 
-      videoContainer.innerHTML = currentVideos.map(v => `
-        <div onclick='playYouTubeVideo(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="flex gap-3 p-2 rounded-2xl cursor-pointer transition glass-card">
+      videoContainer.innerHTML = currentVideos.map((v, idx) => `
+        <div style="animation-delay: ${Math.min(idx * 35, 350)}ms;" onclick='playYouTubeVideo(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="animate-glass-in flex gap-3 p-2 rounded-2xl cursor-pointer transition glass-card">
           <div class="relative w-32 sm:w-36 h-20 rounded-xl overflow-hidden shrink-0 bg-black/20">
             <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover" />
             <span class="absolute bottom-1 right-1 bg-black/70 text-[10px] px-1.5 py-0.5 rounded-md font-semibold text-white">${v.duration}</span>
@@ -1433,11 +1528,11 @@
     function renderMusicPlaylist() {
       const musicContainer = document.getElementById('musicPlaylist');
       const list = currentMusicList.length > 0 ? currentMusicList : CURATED_FALLBACK_MUSIC;
-      musicContainer.innerHTML = list.map(v => {
+      musicContainer.innerHTML = list.map((v, idx) => {
         const isPlaying = activeVideoObj && activeVideoObj.id === v.id;
         return `
-        <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' style="${isPlaying ? 'border-color: var(--accent); background: var(--glass-hover);' : ''}" class="glass-card p-2.5 rounded-2xl cursor-pointer flex items-center gap-3 group">
-          <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0">
+        <div style="animation-delay: ${Math.min(idx * 35, 350)}ms; ${isPlaying ? 'border-color: var(--accent); background: var(--glass-hover); box-shadow: var(--glass-shadow-hover);' : ''}" onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="animate-glass-in glass-card p-2.5 rounded-2xl cursor-pointer flex items-center gap-3 group">
+          <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 shadow">
             <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-black/40 flex items-center justify-center ${isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition">
               <i class="fa-solid ${isPlaying ? 'fa-volume-high text-[#9b7ff5]' : 'fa-play text-white'} text-xs"></i>
@@ -1720,7 +1815,8 @@
       }
     });
 
-    loadYouTubeFeed("trending indonesia", "0");
+    // Muat beranda secara acak sejak pertama kali dibuka
+    loadYouTubeFeed("acak", "0");
   </script>
 </body>
 </html>
