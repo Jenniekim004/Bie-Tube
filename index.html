@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -7,84 +7,355 @@
   <link rel="manifest" href="/manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Ikhlasul Qolbi, S.T. â€” StreamHub</title>
+  <title>Ikhlasul Qolbi, S.T. — StreamHub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
+    /* ==================== ADAPTIVE TIME-OF-DAY CALM GLASS PALETTE ==================== */
     :root {
-      --bg-dark: #0b0a10;
-      --surface: #15131e;
-      --surface-hover: #1f1c2c;
-      --accent-purple: #8b5cf6;
-      --accent-violet: #a855f7;
+      --bg-base: #eef2f9;
+      --bg-grad-1: rgba(196, 181, 253, 0.42);
+      --bg-grad-2: rgba(165, 214, 247, 0.45);
+      --bg-grad-3: rgba(216, 224, 240, 0.5);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-hover: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 10px 32px rgba(71, 85, 105, 0.08);
+      --text-primary: #1e2433;
+      --text-secondary: #5a647a;
+      --text-muted: #7c879e;
+      --accent: #7c69ef;
+      --accent-soft: rgba(124, 105, 239, 0.14);
+      --accent-border: rgba(124, 105, 239, 0.32);
+      --chip-bg: rgba(255, 255, 255, 0.55);
+      --input-bg: rgba(255, 255, 255, 0.68);
     }
+
+    /* PAGI (05:00 - 10:59): Cerah Lembut Sky Mist & Lavender Pastel */
+    body[data-theme="morning"] {
+      --bg-base: #edf3fa;
+      --bg-grad-1: rgba(167, 211, 248, 0.52);
+      --bg-grad-2: rgba(203, 191, 252, 0.45);
+      --bg-grad-3: rgba(186, 230, 221, 0.42);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.80);
+      --glass-hover: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.90);
+      --glass-shadow: 0 12px 34px rgba(59, 82, 118, 0.08);
+      --text-primary: #1b2434;
+      --text-secondary: #515e75;
+      --text-muted: #76849c;
+      --accent: #6d63e8;
+      --accent-soft: rgba(109, 99, 232, 0.13);
+      --accent-border: rgba(109, 99, 232, 0.30);
+      --chip-bg: rgba(255, 255, 255, 0.58);
+      --input-bg: rgba(255, 255, 255, 0.72);
+    }
+
+    /* SIANG (11:00 - 14:59): Cerah Teduh Warm Ivory & Calm Periwinkle */
+    body[data-theme="noon"] {
+      --bg-base: #f2f4f8;
+      --bg-grad-1: rgba(186, 206, 245, 0.48);
+      --bg-grad-2: rgba(212, 224, 217, 0.48);
+      --bg-grad-3: rgba(226, 214, 248, 0.45);
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --glass-bg-strong: rgba(255, 255, 255, 0.84);
+      --glass-hover: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 12px 34px rgba(64, 76, 98, 0.07);
+      --text-primary: #1d2330;
+      --text-secondary: #535d70;
+      --text-muted: #798499;
+      --accent: #6875e5;
+      --accent-soft: rgba(104, 117, 229, 0.13);
+      --accent-border: rgba(104, 117, 229, 0.30);
+      --chip-bg: rgba(255, 255, 255, 0.62);
+      --input-bg: rgba(255, 255, 255, 0.76);
+    }
+
+    /* SORE (15:00 - 17:59): Kalem Sunset Mist & Soft Mauve */
+    body[data-theme="afternoon"] {
+      --bg-base: #f3eef6;
+      --bg-grad-1: rgba(235, 198, 214, 0.48);
+      --bg-grad-2: rgba(203, 189, 245, 0.48);
+      --bg-grad-3: rgba(242, 216, 194, 0.42);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.80);
+      --glass-hover: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 12px 34px rgba(88, 66, 98, 0.08);
+      --text-primary: #251f30;
+      --text-secondary: #5f556e;
+      --text-muted: #847894;
+      --accent: #8265dc;
+      --accent-soft: rgba(130, 101, 220, 0.14);
+      --accent-border: rgba(130, 101, 220, 0.32);
+      --chip-bg: rgba(255, 255, 255, 0.56);
+      --input-bg: rgba(255, 255, 255, 0.72);
+    }
+
+    /* MALAM (18:00 - 04:59): Gelap Kalem Obsidian, Charcoal & Muted Amethyst */
+    body[data-theme="night"] {
+      --bg-base: #0c0b12;
+      --bg-grad-1: rgba(109, 74, 196, 0.24);
+      --bg-grad-2: rgba(56, 72, 128, 0.22);
+      --bg-grad-3: rgba(88, 62, 138, 0.18);
+      --glass-bg: rgba(24, 22, 34, 0.62);
+      --glass-bg-strong: rgba(20, 18, 29, 0.82);
+      --glass-hover: rgba(34, 31, 48, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.42);
+      --text-primary: #f1f0f6;
+      --text-secondary: #a5a3b8;
+      --text-muted: #76748a;
+      --accent: #9b7ff5;
+      --accent-soft: rgba(155, 127, 245, 0.16);
+      --accent-border: rgba(155, 127, 245, 0.34);
+      --chip-bg: rgba(28, 26, 40, 0.65);
+      --input-bg: rgba(22, 20, 32, 0.72);
+    }
+
     body {
-      background-color: var(--bg-dark);
-      color: #f4f4f6;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.9s ease, color 0.6s ease;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
+
+    /* ==================== AMBIENT FLOATING ORBS ANIMATION ==================== */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.9;
+      transition: background 1.2s ease;
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: -10%;
+      left: -8%;
+      background: var(--bg-grad-1);
+      animation: floatOrbOne 18s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 520px;
+      max-height: 520px;
+      bottom: -12%;
+      right: -6%;
+      background: var(--bg-grad-2);
+      animation: floatOrbTwo 22s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 34vw;
+      height: 34vw;
+      max-width: 440px;
+      max-height: 440px;
+      top: 38%;
+      left: 34%;
+      background: var(--bg-grad-3);
+      animation: floatOrbThree 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrbOne {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(6vw, 5vh, 0) scale(1.08); }
+      100% { transform: translate3d(2vw, 10vh, 0) scale(0.96); }
+    }
+    @keyframes floatOrbTwo {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-7vw, -6vh, 0) scale(1.06); }
+      100% { transform: translate3d(-3vw, -2vh, 0) scale(0.95); }
+    }
+    @keyframes floatOrbThree {
+      0% { transform: translate3d(0, 0, 0) scale(0.95); }
+      100% { transform: translate3d(-5vw, 6vh, 0) scale(1.1); }
+    }
+
+    /* ==================== GLASSMORPHISM SURFACES ==================== */
+    .glass-nav {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: background 0.7s ease, border-color 0.7s ease;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: background 0.4s ease, border-color 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.75s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .glass-card:hover::before {
+      left: 150%;
+    }
+    .glass-card:hover {
+      background: var(--glass-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-4px);
+    }
+
+    .glass-input {
+      background: var(--input-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.5s ease;
+    }
+    .glass-input:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .glass-chip {
+      background: var(--chip-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      transition: all 0.28s ease;
+    }
+    .glass-chip:hover {
+      background: var(--glass-hover);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+    .glass-chip-active {
+      background: var(--accent);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+
+    @keyframes cardRiseIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-card-in {
+      opacity: 0;
+      animation: cardRiseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0b0a10; }
-    ::-webkit-scrollbar-thumb { background: #2e2942; border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(130, 130, 160, 0.28); border-radius: 99px; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @keyframes logoReveal {
-      0% { opacity: 0; transform: translateX(-10px) scale(0.95); letter-spacing: 0.15em; }
+      0% { opacity: 0; transform: translateX(-10px) scale(0.95); letter-spacing: 0.12em; }
       100% { opacity: 1; transform: translateX(0) scale(1); letter-spacing: normal; }
     }
-    @keyframes pulsePurple {
-      0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); }
-      50% { transform: scale(1.08) rotate(-5deg); box-shadow: 0 0 24px rgba(168, 85, 247, 0.7); }
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 6px 18px rgba(124, 105, 239, 0.32); }
+      50% { transform: scale(1.06) rotate(-4deg); box-shadow: 0 8px 24px rgba(155, 127, 245, 0.48); }
     }
-    .brand-icon { animation: pulsePurple 3s infinite ease-in-out; }
+    .brand-icon { animation: pulseGentle 4s infinite ease-in-out; }
     .brand-text-anim {
-      animation: logoReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      background: linear-gradient(90deg, #ffffff, #c084fc, #8b5cf6, #e4e4e7);
+      animation: logoReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: linear-gradient(90deg, var(--text-primary), var(--accent), var(--text-primary));
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased pb-20 md:pb-8">
+<body data-theme="morning" class="min-h-screen flex flex-col font-sans antialiased pb-20 md:pb-8">
 
-  <!-- TOP NAVBAR -->
-  <header class="sticky top-0 z-50 bg-[#0b0a10]/90 backdrop-blur-lg border-b border-zinc-800/80 px-3 sm:px-5 py-3 flex items-center justify-between gap-2 sm:gap-4">
+  <!-- ANIMATED AMBIENT AURORA BACKGROUND -->
+  <div class="ambient-canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- TOP GLASS NAVBAR -->
+  <header class="sticky top-0 z-50 glass-nav px-3 sm:px-5 py-3 flex items-center justify-between gap-2 sm:gap-4">
     <div class="flex items-center gap-2.5 shrink-0">
-      <button id="toggleBrandBtn" aria-label="Toggle Brand" class="p-2 rounded-full hover:bg-zinc-800/80 active:scale-95 transition text-zinc-300">
+      <button id="toggleBrandBtn" aria-label="Toggle Brand" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition" style="color: var(--text-secondary)">
         <i class="fa-solid fa-bars text-base sm:text-lg"></i>
       </button>
       <div id="brandWrapper" onclick="goHome()" title="Kembali ke Beranda" class="flex items-center gap-2.5 cursor-pointer select-none">
-        <div id="videoIconBox" class="brand-icon w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 via-violet-600 to-indigo-700 flex items-center justify-center transition-all duration-500">
+        <div id="videoIconBox" class="brand-icon w-9 h-9 rounded-2xl bg-gradient-to-br from-[#7c69ef] via-[#8f7cf3] to-[#6366f1] flex items-center justify-center transition-all duration-500">
           <i class="fa-solid fa-play text-white text-xs sm:text-sm ml-0.5"></i>
         </div>
         <div id="brandTextBox" class="overflow-hidden transition-all duration-500 max-w-[230px]">
           <span id="brandTitle" class="brand-text-anim font-extrabold text-base sm:text-lg tracking-tight block whitespace-nowrap">
             Ikhlasul Qolbi, S.T.
           </span>
-          <span class="text-[9px] sm:text-[10px] text-purple-300/70 uppercase tracking-widest block -mt-1">Ad-Free Media</span>
+          <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest block -mt-1" style="color: var(--accent)">Ad-Free Glass Media</span>
         </div>
       </div>
     </div>
 
-    <!-- Search Bar -->
-    <form onsubmit="handleSearch(event)" class="flex-1 max-w-lg flex bg-[#15131e] border border-zinc-700/80 rounded-full overflow-hidden focus-within:border-purple-500 transition">
-      <input id="searchInput" type="text" placeholder="Telusuri YouTube tanpa iklan..." class="w-full bg-transparent px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none" />
-      <button type="submit" class="px-3.5 sm:px-5 bg-zinc-800/90 hover:bg-purple-600/30 text-zinc-300 hover:text-purple-300 transition border-l border-zinc-700/80">
+    <!-- Glass Search Bar -->
+    <form onsubmit="handleSearch(event)" class="flex-1 max-w-lg flex glass-input rounded-full overflow-hidden">
+      <input id="searchInput" type="text" placeholder="Telusuri video atau musik tanpa iklan..." class="w-full bg-transparent px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none" style="color: var(--text-primary)" />
+      <button type="submit" class="px-3.5 sm:px-5 hover:opacity-80 transition border-l" style="border-color: var(--glass-border); color: var(--accent)">
         <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
       </button>
     </form>
 
-    <!-- Desktop Tabs -->
-    <nav class="hidden md:flex items-center gap-1.5 bg-[#15131e] p-1 rounded-full border border-zinc-800">
-      <button id="tabHomeDesktop" onclick="goHome()" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white shadow-md shadow-purple-600/30 transition flex items-center gap-2">
-        <i class="fa-solid fa-house"></i> <span>Beranda</span>
+    <!-- Time Clock Pill & Desktop Tabs -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="timeThemePill" onclick="cycleTimeTheme()" title="Klik untuk ganti nuansa waktu secara manual" class="glass-chip px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer">
+        <i id="timeThemeIcon" class="fa-solid fa-sun text-amber-400"></i>
+        <span id="timeThemeLabel" class="hidden sm:inline">Pagi Cerah</span>
+        <span id="liveClockText" class="font-mono opacity-80">08:00</span>
       </button>
-      <button id="tabMusicDesktop" onclick="switchTab('music')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-2">
-        <i class="fa-solid fa-music"></i> <span>Musik</span>
-      </button>
-    </nav>
+
+      <nav class="hidden md:flex items-center gap-1 glass-chip p-1 rounded-full">
+        <button id="tabHomeDesktop" onclick="goHome()" class="px-4 py-1.5 rounded-full text-xs font-semibold glass-chip-active transition flex items-center gap-2">
+          <i class="fa-solid fa-house"></i> <span>Beranda</span>
+        </button>
+        <button id="tabMusicDesktop" onclick="switchTab('music')" class="px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2" style="color: var(--text-secondary)">
+          <i class="fa-solid fa-music"></i> <span>Musik</span>
+        </button>
+      </nav>
+    </div>
   </header>
 
   <!-- MAIN CONTENT -->
@@ -93,17 +364,17 @@
     <!-- 1. HALAMAN BERANDA -->
     <section id="homeSection" class="space-y-4">
       <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="selectCategory(this, 'trending indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white transition">Semua</button>
-        <button onclick="selectCategory(this, 'musik indonesia terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Musik</button>
-        <button onclick="selectCategory(this, 'podcast indonesia terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Podcast</button>
-        <button onclick="selectCategory(this, 'teknologi & AI terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Teknologi</button>
-        <button onclick="selectCategory(this, 'video 4k ultra hd')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">4K Ultra HD</button>
-        <button onclick="selectCategory(this, 'live streaming berita indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition">Live</button>
+        <button onclick="selectCategory(this, 'trending indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition">Semua</button>
+        <button onclick="selectCategory(this, 'musik indonesia terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Musik</button>
+        <button onclick="selectCategory(this, 'podcast indonesia terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Podcast</button>
+        <button onclick="selectCategory(this, 'teknologi & AI terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Teknologi</button>
+        <button onclick="selectCategory(this, 'video 4k ultra hd')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">4K Ultra HD</button>
+        <button onclick="selectCategory(this, 'live streaming berita indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Live</button>
       </div>
 
-      <div id="homeLoader" class="hidden py-16 flex flex-col items-center justify-center gap-3 text-zinc-400">
-        <i class="fa-solid fa-circle-notch fa-spin text-3xl text-purple-500"></i>
-        <span class="text-xs">Memuat video YouTube...</span>
+      <div id="homeLoader" class="hidden py-16 flex flex-col items-center justify-center gap-3" style="color: var(--text-secondary)">
+        <i class="fa-solid fa-circle-notch fa-spin text-3xl" style="color: var(--accent)"></i>
+        <span class="text-xs font-medium">Menyiapkan rekomendasi video...</span>
       </div>
 
       <div id="homeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
@@ -113,89 +384,89 @@
     <section id="watchSection" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
       <div class="lg:col-span-2 space-y-3 sm:space-y-4">
         <div class="flex items-center justify-between">
-          <button onclick="goHome()" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-300 hover:text-purple-300 bg-[#15131e] hover:bg-[#1f1c2c] border border-zinc-800 px-3.5 py-1.5 rounded-xl transition active:scale-95">
-            <i class="fa-solid fa-arrow-left text-purple-400"></i>
+          <button onclick="goHome()" class="inline-flex items-center gap-2 text-xs font-semibold glass-chip px-3.5 py-1.5 rounded-2xl transition active:scale-95">
+            <i class="fa-solid fa-arrow-left" style="color: var(--accent)"></i>
             <span>Kembali ke Beranda</span>
           </button>
-          <span class="text-[11px] text-zinc-500">Mode Pemutar Bebas Iklan</span>
+          <span class="text-[11px] font-medium" style="color: var(--text-muted)">StreamHub Clean Player</span>
         </div>
 
-        <div id="playerContainer" class="relative bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl aspect-video">
+        <div id="playerContainer" class="relative bg-black rounded-3xl overflow-hidden shadow-2xl aspect-video border" style="border-color: var(--glass-border)">
           <video id="mainVideoPlayer" class="w-full h-full bg-black object-contain" controls autoplay playsinline webkit-playsinline></video>
           <div id="cleanFrameWrapper" class="hidden relative w-full h-full overflow-hidden bg-black">
             <iframe id="fallbackIframePlayer" class="w-full h-[calc(100%+140px)] -mt-[70px] bg-black border-0 pointer-events-auto" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
           </div>
           <audio id="syncAudioPlayer" preload="auto" class="hidden"></audio>
           
-          <div id="videoLoader" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2">
-            <i class="fa-solid fa-circle-notch fa-spin text-3xl text-purple-500"></i>
-            <span class="text-xs text-zinc-300">Memuat stream resolusi tinggi tanpa iklan...</span>
+          <div id="videoLoader" class="hidden absolute inset-0 bg-black/75 backdrop-blur-md flex flex-col items-center justify-center gap-2">
+            <i class="fa-solid fa-circle-notch fa-spin text-3xl text-[#9b7ff5]"></i>
+            <span class="text-xs text-zinc-200">Memuat stream resolusi tinggi tanpa iklan...</span>
           </div>
 
-          <div class="absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-md text-purple-300 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-purple-500/30 flex items-center gap-1.5 pointer-events-none">
-            <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span> Bebas Iklan
+          <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1 rounded-full border border-white/15 flex items-center gap-1.5 pointer-events-none">
+            <span class="w-2 h-2 rounded-full bg-[#9b7ff5] animate-ping"></span> Bebas Iklan
           </div>
         </div>
 
-        <div class="bg-[#15131e] border border-zinc-800/90 rounded-2xl p-3.5 sm:p-4 space-y-3.5">
+        <div class="glass-panel rounded-3xl p-4 sm:p-5 space-y-3.5">
           <div>
-            <h1 id="currentVideoTitle" class="text-base sm:text-lg font-bold text-zinc-100 leading-snug">Judul Video</h1>
-            <p id="currentVideoMeta" class="text-xs text-zinc-400 mt-1">Channel â€¢ Resolusi</p>
+            <h1 id="currentVideoTitle" class="text-base sm:text-lg font-bold leading-snug" style="color: var(--text-primary)">Judul Video</h1>
+            <p id="currentVideoMeta" class="text-xs mt-1" style="color: var(--text-secondary)">Channel • Resolusi</p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800/80">
-            <div class="flex items-center gap-1.5 bg-[#0b0a10] px-2.5 py-1.5 rounded-xl border border-zinc-800">
-              <i class="fa-solid fa-sliders text-purple-400 text-xs"></i>
-              <select id="qualitySelect" onchange="changeQuality()" class="bg-transparent text-zinc-200 text-xs font-semibold focus:outline-none cursor-pointer">
-                <option value="2160" class="bg-zinc-900">2160p (4K)</option>
-                <option value="1440" class="bg-zinc-900">1440p (2K)</option>
-                <option value="1080" selected class="bg-zinc-900">1080p HD</option>
-                <option value="720" class="bg-zinc-900">720p HD</option>
-                <option value="480" class="bg-zinc-900">480p SD</option>
-                <option value="360" class="bg-zinc-900">360p Hemat</option>
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t" style="border-color: var(--glass-border)">
+            <div class="flex items-center gap-1.5 glass-chip px-3 py-1.5 rounded-2xl">
+              <i class="fa-solid fa-sliders text-xs" style="color: var(--accent)"></i>
+              <select id="qualitySelect" onchange="changeQuality()" class="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer" style="color: var(--text-primary)">
+                <option value="2160" class="text-zinc-900">2160p (4K)</option>
+                <option value="1440" class="text-zinc-900">1440p (2K)</option>
+                <option value="1080" selected class="text-zinc-900">1080p HD</option>
+                <option value="720" class="text-zinc-900">720p HD</option>
+                <option value="480" class="text-zinc-900">480p SD</option>
+                <option value="360" class="text-zinc-900">360p Hemat</option>
               </select>
             </div>
 
-            <button onclick="togglePiP()" class="flex items-center gap-1.5 bg-zinc-800/90 hover:bg-purple-600/30 text-zinc-200 hover:text-purple-300 border border-zinc-700/80 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95">
-              <i class="fa-solid fa-up-right-from-square text-purple-400"></i> <span>Mode PIP</span>
+            <button onclick="togglePiP()" class="flex items-center gap-1.5 glass-chip px-3.5 py-1.5 rounded-2xl text-xs font-semibold transition active:scale-95">
+              <i class="fa-solid fa-up-right-from-square" style="color: var(--accent)"></i> <span>Mode PIP</span>
             </button>
 
-            <button id="bgPlayBtn" onclick="toggleBackgroundMode()" class="flex items-center gap-1.5 bg-purple-600/20 text-purple-300 border border-purple-500/40 px-3 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95">
+            <button id="bgPlayBtn" onclick="toggleBackgroundMode()" class="flex items-center gap-1.5 glass-chip px-3.5 py-1.5 rounded-2xl text-xs font-semibold transition active:scale-95" style="border-color: var(--accent-border); color: var(--accent)">
               <i class="fa-solid fa-mobile-screen-button"></i> <span id="bgPlayText">Layar Mati: Aktif</span>
             </button>
 
             <div class="relative ml-auto">
-              <button onclick="toggleDownloadMenu()" class="flex items-center gap-1.5 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-lg shadow-purple-600/25 transition active:scale-95">
+              <button onclick="toggleDownloadMenu()" class="flex items-center gap-1.5 bg-gradient-to-r from-[#7c69ef] to-[#8f7cf3] hover:opacity-95 text-white px-4 py-1.5 rounded-2xl text-xs font-bold shadow-lg transition active:scale-95">
                 <i class="fa-solid fa-download"></i> <span>Download</span>
               </button>
 
-              <div id="downloadDropdown" class="hidden absolute right-0 mt-2 w-56 bg-[#1a1726] border border-zinc-700 rounded-2xl shadow-2xl p-2 z-40 space-y-1">
-                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Format Video</div>
-                <button onclick="triggerDownload('mp4', '2160')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
-                  <span><i class="fa-solid fa-film text-purple-400 mr-2"></i>Video Ultra HD</span>
-                  <span class="text-[10px] bg-purple-900/60 px-1.5 py-0.5 rounded text-purple-300 font-bold">4K</span>
+              <div id="downloadDropdown" class="hidden absolute right-0 mt-2 w-56 glass-panel rounded-2xl shadow-2xl p-2 z-40 space-y-1" style="background: var(--glass-bg-strong)">
+                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted)">Format Video</div>
+                <button onclick="triggerDownload('mp4', '2160')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
+                  <span><i class="fa-solid fa-film mr-2" style="color: var(--accent)"></i>Video Ultra HD</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded font-bold" style="background: var(--accent-soft); color: var(--accent)">4K</span>
                 </button>
-                <button onclick="triggerDownload('mp4', '1080')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
-                  <span><i class="fa-solid fa-film text-purple-400 mr-2"></i>Video Full HD</span>
-                  <span class="text-[10px] bg-zinc-800 px-1.5 py-0.5 rounded text-purple-300">1080p</span>
+                <button onclick="triggerDownload('mp4', '1080')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
+                  <span><i class="fa-solid fa-film mr-2" style="color: var(--accent)"></i>Video Full HD</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent)">1080p</span>
                 </button>
-                <button onclick="triggerDownload('mp4', '720')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
-                  <span><i class="fa-solid fa-film text-purple-400 mr-2"></i>Video HD</span>
-                  <span class="text-[10px] bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-300">720p</span>
+                <button onclick="triggerDownload('mp4', '720')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
+                  <span><i class="fa-solid fa-film mr-2" style="color: var(--accent)"></i>Video HD</span>
+                  <span class="text-[10px] opacity-75">720p</span>
                 </button>
-                <button onclick="triggerDownload('mp4', '360')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
-                  <span><i class="fa-solid fa-film text-purple-400 mr-2"></i>Video Hemat</span>
-                  <span class="text-[10px] bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-400">360p</span>
+                <button onclick="triggerDownload('mp4', '360')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
+                  <span><i class="fa-solid fa-film mr-2" style="color: var(--accent)"></i>Video Hemat</span>
+                  <span class="text-[10px] opacity-75">360p</span>
                 </button>
-                <div class="border-t border-zinc-800 my-1"></div>
-                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Format Musik / Audio</div>
-                <button onclick="triggerDownload('mp3', 'audio')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
-                  <span><i class="fa-solid fa-music text-violet-400 mr-2"></i>Musik MP3</span>
-                  <span class="text-[10px] bg-purple-900/50 text-purple-300 px-1.5 py-0.5 rounded">Audio</span>
+                <div class="border-t my-1" style="border-color: var(--glass-border)"></div>
+                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted)">Format Musik / Audio</div>
+                <button onclick="triggerDownload('mp3', 'audio')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
+                  <span><i class="fa-solid fa-music mr-2" style="color: var(--accent)"></i>Musik MP3</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent)">Audio</span>
                 </button>
-                <button onclick="triggerDownload('m4a', 'audio')" class="w-full text-left px-3 py-2 text-xs text-zinc-200 hover:bg-purple-600/30 rounded-xl flex items-center justify-between">
-                  <span><i class="fa-solid fa-headphones text-violet-400 mr-2"></i>Musik M4A</span>
-                  <span class="text-[10px] bg-zinc-800 text-zinc-300 px-1.5 py-0.5 rounded">HQ</span>
+                <button onclick="triggerDownload('m4a', 'audio')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
+                  <span><i class="fa-solid fa-headphones mr-2" style="color: var(--accent)"></i>Musik M4A</span>
+                  <span class="text-[10px] opacity-75">HQ</span>
                 </button>
               </div>
             </div>
@@ -204,9 +475,9 @@
       </div>
 
       <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Video Berikutnya</h2>
-          <span class="text-[11px] text-purple-400">Tap untuk putar</span>
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary)">Video Berikutnya</h2>
+          <span class="text-[11px] font-medium" style="color: var(--accent)">Tap untuk putar</span>
         </div>
         <div id="videoPlaylist" class="space-y-2.5 lg:max-h-[580px] lg:overflow-y-auto pr-1"></div>
       </div>
@@ -214,53 +485,101 @@
 
     <!-- 3. TAB MUSIK -->
     <section id="musicSection" class="hidden space-y-5">
-      <div class="bg-gradient-to-br from-[#191526] via-[#15131e] to-[#0b0a10] border border-purple-500/20 rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
+      <div class="glass-panel rounded-3xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5">
         <div class="flex items-center gap-4 w-full md:w-auto">
-          <img id="musicThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-purple-500/30 shadow-lg shrink-0" />
+          <img id="musicThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shadow-lg shrink-0 border" style="border-color: var(--glass-border)" />
           <div class="overflow-hidden">
-            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-purple-400 font-bold">Background Audio Mode</span>
-            <h2 id="currentMusicTitle" class="text-base sm:text-xl font-extrabold text-zinc-100 truncate mt-0.5">Pilih Lagu di Bawah</h2>
-            <p id="currentMusicArtist" class="text-xs sm:text-sm text-zinc-400 truncate">Tetap berputar saat layar HP dikunci</p>
+            <span class="text-[10px] sm:text-xs uppercase tracking-widest font-bold" style="color: var(--accent)">Background Audio Mode</span>
+            <h2 id="currentMusicTitle" class="text-base sm:text-xl font-extrabold truncate mt-0.5" style="color: var(--text-primary)">Pilih Lagu di Bawah</h2>
+            <p id="currentMusicArtist" class="text-xs sm:text-sm truncate" style="color: var(--text-secondary)">Tetap berputar saat layar HP dikunci</p>
           </div>
         </div>
 
         <div class="w-full md:w-96 flex flex-col gap-2">
           <audio id="mainAudioPlayer" controls class="w-full h-10 rounded-xl"></audio>
-          <div class="flex items-center justify-between text-[11px] text-zinc-400 px-1">
+          <div class="flex items-center justify-between text-[11px] px-1" style="color: var(--text-secondary)">
             <span id="musicStatus">Siap memutar musik bebas iklan</span>
-            <div class="flex gap-2">
-              <button onclick="triggerDownload('mp3', 'audio')" class="text-purple-400 hover:underline font-semibold"><i class="fa-solid fa-download mr-1"></i>MP3</button>
-              <button onclick="triggerDownload('m4a', 'audio')" class="text-zinc-300 hover:underline font-semibold"><i class="fa-solid fa-download mr-1"></i>M4A</button>
+            <div class="flex gap-3">
+              <button onclick="triggerDownload('mp3', 'audio')" class="hover:underline font-semibold" style="color: var(--accent)"><i class="fa-solid fa-download mr-1"></i>MP3</button>
+              <button onclick="triggerDownload('m4a', 'audio')" class="hover:underline font-semibold" style="color: var(--text-primary)"><i class="fa-solid fa-download mr-1"></i>M4A</button>
             </div>
           </div>
         </div>
       </div>
 
       <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Koleksi Musik & Audio</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wider mb-3 px-1" style="color: var(--text-secondary)">Koleksi Musik & Audio</h3>
         <div id="musicPlaylist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- BOTTOM NAVIGATION BAR (HP) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#12101a]/95 backdrop-blur-lg border-t border-zinc-800/90 flex items-center justify-around py-2 px-4">
-    <button id="tabHomeMobile" onclick="goHome()" class="flex flex-col items-center gap-1 text-purple-400 font-bold text-xs">
+  <!-- BOTTOM GLASS NAVIGATION BAR (HP) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 glass-nav border-t flex items-center justify-around py-2 px-4" style="border-color: var(--glass-border)">
+    <button id="tabHomeMobile" onclick="goHome()" class="flex flex-col items-center gap-1 font-bold text-xs" style="color: var(--accent)">
       <i class="fa-solid fa-house text-base"></i>
       <span>Beranda</span>
     </button>
-    <button onclick="togglePiP()" class="flex flex-col items-center gap-1 text-zinc-400 hover:text-purple-300 text-xs">
+    <button onclick="togglePiP()" class="flex flex-col items-center gap-1 text-xs" style="color: var(--text-secondary)">
       <i class="fa-solid fa-up-right-from-square text-base"></i>
       <span>PIP</span>
     </button>
-    <button id="tabMusicMobile" onclick="switchTab('music')" class="flex flex-col items-center gap-1 text-zinc-400 font-semibold text-xs">
+    <button id="tabMusicMobile" onclick="switchTab('music')" class="flex flex-col items-center gap-1 font-semibold text-xs" style="color: var(--text-secondary)">
       <i class="fa-solid fa-music text-base"></i>
       <span>Musik</span>
     </button>
   </nav>
 
   <script>
+    // ==================== 1. AUTO TIME-OF-DAY THEME ENGINE ====================
+    const THEMES = [
+      { id: 'morning', label: 'Pagi Cerah', icon: 'fa-sun', iconColor: 'text-amber-400', metaColor: '#edf3fa' },
+      { id: 'noon', label: 'Siang Teduh', icon: 'fa-cloud-sun', iconColor: 'text-sky-500', metaColor: '#f2f4f8' },
+      { id: 'afternoon', label: 'Sore Kalem', icon: 'fa-sunset', iconColor: 'text-rose-400', metaColor: '#f3eef6' },
+      { id: 'night', label: 'Malam Tenang', icon: 'fa-moon', iconColor: 'text-purple-300', metaColor: '#0c0b12' }
+    ];
+    let manualThemeOverride = null;
+
+    function detectThemeByHour(hour) {
+      if (hour >= 5 && hour < 11) return THEMES[0];
+      if (hour >= 11 && hour < 15) return THEMES[1];
+      if (hour >= 15 && hour < 18) return THEMES[2];
+      return THEMES[3];
+    }
+
+    function applyThemeObj(themeObj) {
+      document.body.setAttribute('data-theme', themeObj.id);
+      document.getElementById('timeThemeLabel').textContent = themeObj.label;
+      const iconEl = document.getElementById('timeThemeIcon');
+      iconEl.className = `fa-solid ${themeObj.icon} ${themeObj.iconColor}`;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', themeObj.metaColor);
+    }
+
+    function updateClockAndTheme() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('liveClockText').textContent = `${hh}:${mm}`;
+
+      if (!manualThemeOverride) {
+        applyThemeObj(detectThemeByHour(now.getHours()));
+      }
+    }
+
+    function cycleTimeTheme() {
+      const currentId = document.body.getAttribute('data-theme');
+      const idx = THEMES.findIndex(t => t.id === currentId);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      manualThemeOverride = next.id;
+      applyThemeObj(next);
+    }
+
+    updateClockAndTheme();
+    setInterval(updateClockAndTheme, 15000);
+
+    // ==================== 2. STREAMING & YOUTUBE API V3 ENGINE ====================
     const YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWfCfe1dTqtMXF2ieL8";
     const PIPED_NODES = [
       "https://pipedapi.kavin.rocks",
@@ -354,10 +673,12 @@
       const txt = document.getElementById('bgPlayText');
       if (backgroundPlayEnabled) {
         txt.textContent = "Layar Mati: Aktif";
-        btn.className = "flex items-center gap-1.5 bg-purple-600/20 text-purple-300 border border-purple-500/40 px-3 py-1.5 rounded-xl text-xs font-semibold transition";
+        btn.style.borderColor = "var(--accent-border)";
+        btn.style.color = "var(--accent)";
       } else {
         txt.textContent = "Layar Mati: Off";
-        btn.className = "flex items-center gap-1.5 bg-zinc-800/80 text-zinc-400 border border-zinc-700 px-3 py-1.5 rounded-xl text-xs font-semibold transition";
+        btn.style.borderColor = "var(--glass-border)";
+        btn.style.color = "var(--text-secondary)";
       }
     }
 
@@ -405,7 +726,7 @@
       const select = document.getElementById('qualitySelect');
       const filtered = availableQualities.filter(h => h >= 240);
       select.innerHTML = filtered.map(h => `
-        <option value="${h}" ${h === activeHeight ? 'selected' : ''} class="bg-zinc-900">
+        <option value="${h}" ${h === activeHeight ? 'selected' : ''} class="text-zinc-900">
           ${formatQualityLabel(h)}
         </option>
       `).join('');
@@ -490,7 +811,6 @@
     async function resolveDirectStreams(videoId) {
       if (STREAM_MEM_CACHE[videoId]) return STREAM_MEM_CACHE[videoId];
 
-      // 0. Prioritas utama: Serverless Backend /api/streams (HTML5 MP4 murni tanpa logo YT)
       try {
         const apiRes = await fetch(`/api/streams/${videoId}`);
         if (apiRes.ok) {
@@ -502,7 +822,6 @@
         }
       } catch (e) {}
 
-      // Balapan paralel semua node Piped + Invidious sekaligus (paling cepat langsung menang)
       const tasks = [
         ...PIPED_NODES.map(n => fetchPipedNode(n, videoId)),
         ...INVIDIOUS_NODES.map(n => fetchInvidiousNode(n, videoId))
@@ -568,9 +887,9 @@
 
     function selectCategory(btnEl, query) {
       document.querySelectorAll('.cat-chip').forEach(el => {
-        el.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#15131e] hover:bg-[#1f1c2c] text-zinc-300 border border-zinc-800 transition";
+        el.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition";
       });
-      btnEl.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-600 text-white transition";
+      btnEl.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition";
       loadYouTubeFeed(query);
     }
 
@@ -587,10 +906,10 @@
           renderAllViews();
           currentVideos.slice(0, 4).forEach(v => resolveDirectStreams(v.id).catch(() => {}));
         } else {
-          homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-zinc-400">Tidak ada video ditemukan untuk kata kunci tersebut.</div>`;
+          homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm" style="color: var(--text-secondary)">Tidak ada video ditemukan untuk kata kunci tersebut.</div>`;
         }
       } catch (err) {
-        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-red-400">Error API: ${err.message}</div>`;
+        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-rose-500">Error API: ${err.message}</div>`;
       } finally {
         homeLoader.classList.add('hidden');
       }
@@ -612,21 +931,21 @@
       const videoContainer = document.getElementById('videoPlaylist');
       const musicContainer = document.getElementById('musicPlaylist');
 
-      homeGrid.innerHTML = currentVideos.map(v => `
-        <div onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="group cursor-pointer flex flex-col gap-2.5 bg-[#15131e]/60 hover:bg-[#15131e] border border-zinc-800/60 hover:border-purple-500/40 rounded-2xl p-2.5 transition">
-          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-zinc-900">
-            <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-            <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-              <div class="w-11 h-11 rounded-full bg-purple-600/90 text-white flex items-center justify-center shadow-lg">
+      homeGrid.innerHTML = currentVideos.map((v, idx) => `
+        <div onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' style="animation-delay: ${Math.min(idx * 45, 500)}ms" class="animate-card-in group cursor-pointer flex flex-col gap-2.5 glass-card rounded-3xl p-2.5">
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black/20">
+            <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <div class="w-11 h-11 rounded-full bg-white/90 text-[#7c69ef] flex items-center justify-center shadow-xl backdrop-blur-md">
                 <i class="fa-solid fa-play ml-0.5"></i>
               </div>
             </div>
-            <span class="absolute bottom-1.5 right-1.5 bg-black/85 text-[11px] px-2 py-0.5 rounded-md font-semibold text-zinc-100">${v.duration}</span>
+            <span class="absolute bottom-2 right-2 bg-black/65 backdrop-blur-md text-[11px] px-2 py-0.5 rounded-lg font-semibold text-white border border-white/15">${v.duration}</span>
           </div>
-          <div class="px-1 pb-1">
-            <h3 class="text-sm font-bold text-zinc-100 group-hover:text-purple-300 line-clamp-2 leading-snug transition">${v.title}</h3>
-            <p class="text-xs text-zinc-400 mt-1.5 flex items-center gap-1.5 truncate">
-              <i class="fa-solid fa-circle-check text-purple-400/80 text-[10px]"></i>
+          <div class="px-1.5 pb-1">
+            <h3 class="text-sm font-bold line-clamp-2 leading-snug transition" style="color: var(--text-primary)">${v.title}</h3>
+            <p class="text-xs mt-1.5 flex items-center gap-1.5 truncate" style="color: var(--text-secondary)">
+              <i class="fa-solid fa-circle-check text-[10px]" style="color: var(--accent)"></i>
               <span>${v.channel}</span>
             </p>
           </div>
@@ -636,29 +955,29 @@
       videoContainer.innerHTML = currentVideos.map(v => {
         const isActive = activeVideoObj && v.id === activeVideoObj.id;
         return `
-        <div onclick='playYouTubeVideo(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="flex gap-3 p-2 rounded-2xl cursor-pointer transition border ${isActive ? 'bg-[#1f1c2c] border-purple-500/60' : 'bg-[#15131e]/70 border-transparent hover:bg-[#1f1c2c]'}">
-          <div class="relative w-32 sm:w-36 h-20 rounded-xl overflow-hidden shrink-0 bg-zinc-900">
+        <div onclick='playYouTubeVideo(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="flex gap-3 p-2 rounded-2xl cursor-pointer transition glass-card" style="${isActive ? 'border-color: var(--accent); background: var(--glass-hover);' : ''}">
+          <div class="relative w-32 sm:w-36 h-20 rounded-xl overflow-hidden shrink-0 bg-black/20">
             <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover" />
-            <span class="absolute bottom-1 right-1 bg-black/85 text-[10px] px-1.5 py-0.5 rounded-md font-semibold text-zinc-200">${v.duration}</span>
+            <span class="absolute bottom-1 right-1 bg-black/70 backdrop-blur-sm text-[10px] px-1.5 py-0.5 rounded-md font-semibold text-white">${v.duration}</span>
           </div>
           <div class="flex flex-col justify-center overflow-hidden">
-            <h3 class="text-xs sm:text-sm font-semibold line-clamp-2 leading-snug ${isActive ? 'text-purple-300' : 'text-zinc-100'}">${v.title}</h3>
-            <p class="text-[11px] text-zinc-400 truncate mt-1">${v.channel}</p>
+            <h3 class="text-xs sm:text-sm font-semibold line-clamp-2 leading-snug" style="color: ${isActive ? 'var(--accent)' : 'var(--text-primary)'}">${v.title}</h3>
+            <p class="text-[11px] truncate mt-1" style="color: var(--text-secondary)">${v.channel}</p>
           </div>
         </div>`;
       }).join('');
 
-      musicContainer.innerHTML = currentVideos.map(v => `
-        <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="bg-[#15131e] hover:bg-[#1f1c2c] border border-zinc-800/80 hover:border-purple-500/40 p-3 rounded-2xl cursor-pointer transition flex items-center gap-3 group">
+      musicContainer.innerHTML = currentVideos.map((v, idx) => `
+        <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' style="animation-delay: ${Math.min(idx * 40, 450)}ms" class="animate-card-in glass-card p-3 rounded-2xl cursor-pointer flex items-center gap-3 group">
           <div class="relative w-14 h-14 rounded-xl overflow-hidden shrink-0">
             <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-              <i class="fa-solid fa-play text-purple-300"></i>
+            <div class="absolute inset-0 bg-black/35 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+              <i class="fa-solid fa-play text-white"></i>
             </div>
           </div>
           <div class="overflow-hidden flex-1">
-            <h4 class="font-bold text-xs sm:text-sm text-zinc-100 truncate group-hover:text-purple-300 transition">${v.title}</h4>
-            <p class="text-[11px] text-zinc-400 truncate mt-0.5">${v.channel} â€¢ ${v.duration}</p>
+            <h4 class="font-bold text-xs sm:text-sm truncate transition" style="color: var(--text-primary)">${v.title}</h4>
+            <p class="text-[11px] truncate mt-0.5" style="color: var(--text-secondary)">${v.channel} • ${v.duration}</p>
           </div>
         </div>
       `).join('');
@@ -673,10 +992,11 @@
       document.getElementById('watchSection').classList.add('hidden');
       document.getElementById('musicSection').classList.add('hidden');
 
-      document.getElementById('tabHomeDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white shadow-md shadow-purple-600/30 transition flex items-center gap-2";
-      document.getElementById('tabMusicDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-2";
-      document.getElementById('tabHomeMobile').className = "flex flex-col items-center gap-1 text-purple-400 font-bold text-xs";
-      document.getElementById('tabMusicMobile').className = "flex flex-col items-center gap-1 text-zinc-400 font-semibold text-xs";
+      document.getElementById('tabHomeDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold glass-chip-active transition flex items-center gap-2";
+      document.getElementById('tabMusicDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2";
+      document.getElementById('tabMusicDesktop').style.color = "var(--text-secondary)";
+      document.getElementById('tabHomeMobile').style.color = "var(--accent)";
+      document.getElementById('tabMusicMobile').style.color = "var(--text-secondary)";
     }
 
     function openWatchView(video) {
@@ -693,10 +1013,11 @@
         document.getElementById('watchSection').classList.add('hidden');
         document.getElementById('musicSection').classList.remove('hidden');
 
-        document.getElementById('tabMusicDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-purple-600 text-white shadow-md shadow-purple-600/30 transition flex items-center gap-2";
-        document.getElementById('tabHomeDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-2";
-        document.getElementById('tabMusicMobile').className = "flex flex-col items-center gap-1 text-purple-400 font-bold text-xs";
-        document.getElementById('tabHomeMobile').className = "flex flex-col items-center gap-1 text-zinc-400 font-semibold text-xs";
+        document.getElementById('tabMusicDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold glass-chip-active transition flex items-center gap-2";
+        document.getElementById('tabHomeDesktop').className = "px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-2";
+        document.getElementById('tabHomeDesktop').style.color = "var(--text-secondary)";
+        document.getElementById('tabMusicMobile').style.color = "var(--accent)";
+        document.getElementById('tabHomeMobile').style.color = "var(--text-secondary)";
       } else {
         goHome();
       }
@@ -709,17 +1030,17 @@
 
       const quality = parseInt(requestedQuality || document.getElementById('qualitySelect').value || "1080", 10);
       const loader = document.getElementById('videoLoader');
+      const cleanWrapper = document.getElementById('cleanFrameWrapper');
 
       loader.classList.remove('hidden');
       document.getElementById('currentVideoTitle').textContent = video.title;
-      document.getElementById('currentVideoMeta').textContent = `${video.channel} â€¢ Memuat kualitas ${quality}p...`;
+      document.getElementById('currentVideoMeta').textContent = `${video.channel} • Memuat kualitas ${quality}p...`;
 
       audioPlayer.pause();
       syncAudio.pause();
 
       const streamData = await resolveDirectStreams(video.id);
 
-      const cleanWrapper = document.getElementById('cleanFrameWrapper');
       if (streamData && streamData.availableQualities.length > 0) {
         cleanWrapper.classList.add('hidden');
         fallbackIframe.src = "";
@@ -748,13 +1069,13 @@
         try { await videoPlayer.play(); } catch (e) {}
 
         const resBadge = chosenH >= 2160 ? `${chosenH}p (4K)` : `${chosenH}p`;
-        document.getElementById('currentVideoMeta').textContent = `${video.channel} â€¢ Bebas Iklan â€¢ Resolusi Aktif: ${resBadge}`;
+        document.getElementById('currentVideoMeta').textContent = `${video.channel} • Bebas Iklan • Resolusi Aktif: ${resBadge}`;
       } else {
         videoPlayer.pause();
         videoPlayer.classList.add('hidden');
-        fallbackIframe.classList.remove('hidden');
-        fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`;
-        document.getElementById('currentVideoMeta').textContent = `${video.channel} â€¢ Mode Pemutar Cadangan Bebas Iklan`;
+        cleanWrapper.classList.remove('hidden');
+        fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
+        document.getElementById('currentVideoMeta').textContent = `${video.channel} • StreamHub Clean Player`;
       }
 
       loader.classList.add('hidden');
