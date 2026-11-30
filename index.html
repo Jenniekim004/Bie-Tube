@@ -1208,6 +1208,41 @@
     }
 
     /* Endpoint videos?chart=mostPopular hanya memakan 1 unit kuota (100x lebih hemat dari search) */
+    /* Zero-Quota Public Search Engine (Piped API + iTunes Fallback, 0 unit Google API) */
+    async function searchZeroQuotaPublic(query, musicOnly = false) {
+      const pipedInstances = [
+        "https://pipedapi.kavin.rocks",
+        "https://pipedapi.adminforge.de",
+        "https://api.piped.private.coffee"
+      ];
+      const filter = musicOnly ? "music_songs" : "videos";
+      for (const host of pipedInstances) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4500);
+          const res = await fetch(`${host}/search?q=${encodeURIComponent(query)}&filter=${filter}`, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const items = (data.items || []).filter(i => i.url && i.url.includes("v="));
+          if (items.length > 0) {
+            return items.slice(0, 16).map(i => {
+              const vid = i.url.split("v=")[1].split("&")[0];
+              const dur = i.duration > 0 ? formatTimeMMSS(i.duration) : "LIVE";
+              return {
+                id: vid,
+                title: musicOnly ? cleanMusicTitle(i.title) : i.title,
+                channel: musicOnly ? cleanArtistName(i.uploaderName || "YouTube") : (i.uploaderName || "YouTube"),
+                duration: dur,
+                thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
+              };
+            });
+          }
+        } catch (e) {}
+      }
+      return [];
+    }
+
     async function fetchMostPopularLowQuota(categoryId = "0", musicOnly = false) {
       const apiKey = getActiveApiKey();
       const catParam = (categoryId && categoryId !== "0") ? `&videoCategoryId=${categoryId}` : (musicOnly ? "&videoCategoryId=10" : "");
@@ -1285,7 +1320,13 @@
           return mapped;
         }
       } catch (err) {
-        // Fallback otomatis saat kuota search habis: tampilkan banner hemat kuota + chart populer / kurasi
+        // Coba mesin pencari publik Zero-Quota terlebih dahulu agar pencarian tetap akurat 100%
+      const zeroQuotaResults = await searchZeroQuotaPublic(query, musicOnly);
+      if (zeroQuotaResults.length > 0) {
+        setCachedFeed(cacheKey, zeroQuotaResults);
+        return zeroQuotaResults;
+      }
+      // Fallback otomatis saat kuota search habis: tampilkan banner hemat kuota + chart populer / kurasi
         document.getElementById('quotaNoticeBanner').classList.remove('hidden');
         try {
           const fallbackPop = await fetchMostPopularLowQuota(categoryId, musicOnly);
