@@ -497,6 +497,17 @@
 
         <div class="w-full md:w-96 flex flex-col gap-2">
           <audio id="mainAudioPlayer" controls class="w-full h-10 rounded-xl"></audio>
+          <div id="musicFallbackBox" class="hidden flex items-center justify-between glass-chip px-3.5 py-2 rounded-2xl">
+            <button id="musicFallbackToggleBtn" onclick="toggleMusicFallbackPlay()" class="flex items-center gap-2 text-xs font-bold" style="color: var(--accent)">
+              <i id="musicFallbackIcon" class="fa-solid fa-pause"></i>
+              <span id="musicFallbackBtnText">Jeda Lagu</span>
+            </button>
+            <div class="flex items-center gap-1.5 text-[11px]" style="color: var(--text-secondary)">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>Streaming Audio Aktif</span>
+            </div>
+            <iframe id="musicFallbackFrame" class="w-0 h-0 opacity-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>
+          </div>
           <div class="flex items-center justify-between text-[11px] px-1" style="color: var(--text-secondary)">
             <span id="musicStatus">Siap memutar musik bebas iklan</span>
             <div class="flex gap-3">
@@ -1087,11 +1098,47 @@
       playYouTubeVideo(activeVideoObj, videoPlayer.currentTime, selectedQ);
     }
 
+    let musicFallbackPlaying = false;
+
+    function activateMusicFallback(video) {
+      const fbBox = document.getElementById('musicFallbackBox');
+      const fbFrame = document.getElementById('musicFallbackFrame');
+      audioPlayer.pause();
+      audioPlayer.classList.add('hidden');
+      fbBox.classList.remove('hidden');
+      fbFrame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`;
+      musicFallbackPlaying = true;
+      document.getElementById('musicFallbackIcon').className = "fa-solid fa-pause";
+      document.getElementById('musicFallbackBtnText').textContent = "Jeda Lagu";
+      document.getElementById('musicStatus').textContent = "Memutar audio bebas iklan";
+    }
+
+    function toggleMusicFallbackPlay() {
+      const fbFrame = document.getElementById('musicFallbackFrame');
+      if (!activeVideoObj) return;
+      if (musicFallbackPlaying) {
+        fbFrame.src = "";
+        musicFallbackPlaying = false;
+        document.getElementById('musicFallbackIcon').className = "fa-solid fa-play";
+        document.getElementById('musicFallbackBtnText').textContent = "Putar Ulang";
+        document.getElementById('musicStatus').textContent = "Dijeda";
+      } else {
+        fbFrame.src = `https://www.youtube-nocookie.com/embed/${activeVideoObj.id}?autoplay=1&rel=0&playsinline=1`;
+        musicFallbackPlaying = true;
+        document.getElementById('musicFallbackIcon').className = "fa-solid fa-pause";
+        document.getElementById('musicFallbackBtnText').textContent = "Jeda Lagu";
+        document.getElementById('musicStatus').textContent = "Memutar audio bebas iklan";
+      }
+    }
+
     async function playYouTubeMusic(video) {
       activeVideoObj = video;
       updateMediaSession(video);
       videoPlayer.pause();
       syncAudio.pause();
+
+      const fbBox = document.getElementById('musicFallbackBox');
+      const fbFrame = document.getElementById('musicFallbackFrame');
 
       document.getElementById('currentMusicTitle').textContent = video.title;
       document.getElementById('currentMusicArtist').textContent = video.channel;
@@ -1099,12 +1146,32 @@
       document.getElementById('musicStatus').textContent = "Menyiapkan audio...";
 
       const streamData = await resolveDirectStreams(video.id);
-      if (streamData && streamData.bestAudio) {
-        audioPlayer.src = streamData.bestAudio;
-        audioPlayer.play().catch(() => {});
-        document.getElementById('musicStatus').textContent = "Memutar audio (Layar mati aktif)";
+      let candidateAudio = null;
+
+      if (streamData) {
+        if (streamData.bestAudio) {
+          candidateAudio = streamData.bestAudio;
+        } else if (streamData.availableQualities && streamData.availableQualities.length > 0) {
+          const lowestQ = streamData.availableQualities[streamData.availableQualities.length - 1];
+          const lowObj = streamData.videoByHeight[lowestQ];
+          if (lowObj && lowObj.url) candidateAudio = lowObj.url;
+        }
+      }
+
+      if (candidateAudio) {
+        fbBox.classList.add('hidden');
+        fbFrame.src = "";
+        audioPlayer.classList.remove('hidden');
+        audioPlayer.onerror = () => activateMusicFallback(video);
+        audioPlayer.src = candidateAudio;
+        try {
+          await audioPlayer.play();
+          document.getElementById('musicStatus').textContent = "Memutar audio (Layar mati aktif)";
+        } catch (e) {
+          activateMusicFallback(video);
+        }
       } else {
-        document.getElementById('musicStatus').textContent = "Audio sedang tidak tersedia untuk lagu ini.";
+        activateMusicFallback(video);
       }
     }
 
@@ -1117,17 +1184,19 @@
       if (!activeVideoObj) return alert("Pilih video atau lagu terlebih dahulu.");
 
       const streamData = await resolveDirectStreams(activeVideoObj.id);
-      if (!streamData) return alert("Tautan unduhan sedang sibuk, coba beberapa detik lagi.");
-
-      if (formatType === 'mp3' || formatType === 'm4a' || formatType === 'audio') {
-        if (streamData.bestAudio) window.open(streamData.bestAudio, '_blank');
-      } else {
-        const targetH = parseInt(quality, 10);
-        const avail = streamData.availableQualities;
-        const chosenH = avail.find(h => h <= targetH) || avail[avail.length - 1];
-        const chosen = streamData.videoByHeight[chosenH];
-        if (chosen && chosen.url) window.open(chosen.url, '_blank');
+      if (streamData) {
+        if (formatType === 'mp3' || formatType === 'm4a' || formatType === 'audio') {
+          const audioUrl = streamData.bestAudio || (streamData.availableQualities.length ? streamData.videoByHeight[streamData.availableQualities[0]].url : null);
+          if (audioUrl) return window.open(audioUrl, '_blank');
+        } else {
+          const targetH = parseInt(quality, 10);
+          const avail = streamData.availableQualities;
+          const chosenH = avail.find(h => h <= targetH) || avail[avail.length - 1];
+          const chosen = streamData.videoByHeight[chosenH];
+          if (chosen && chosen.url) return window.open(chosen.url, '_blank');
+        }
       }
+      window.open(`https://cobalt.tools/?u=${encodeURIComponent('https://www.youtube.com/watch?v=' + activeVideoObj.id)}`, '_blank');
     }
 
     window.addEventListener('click', (e) => {
