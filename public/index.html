@@ -293,6 +293,82 @@
       0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 6px 18px rgba(124, 105, 239, 0.32); }
       50% { transform: scale(1.06) rotate(-4deg); box-shadow: 0 8px 24px rgba(155, 127, 245, 0.48); }
     }
+
+    /* Animasi Sampul Lagu Ala Spotify saat diputar */
+    @keyframes coverBreathe {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.045) rotate(1.2deg); }
+    }
+    @keyframes coverGlowPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1.08); }
+      50% { opacity: 0.78; transform: scale(1.22); }
+    }
+    .cover-playing {
+      animation: coverBreathe 4.2s ease-in-out infinite;
+    }
+    .cover-glow-playing {
+      animation: coverGlowPulse 4.2s ease-in-out infinite;
+    }
+
+    /* Baris Lirik Sinkron Interaktif */
+    .lyric-line {
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.48;
+      transform: scale(0.98);
+      transform-origin: left center;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+    .lyric-line:hover {
+      opacity: 0.85;
+      background: var(--accent-soft);
+    }
+    .lyric-line-active {
+      opacity: 1 !important;
+      transform: scale(1.04) !important;
+      color: var(--accent) !important;
+      font-weight: 800;
+      background: var(--accent-soft);
+      box-shadow: 0 4px 16px rgba(124, 105, 239, 0.12);
+    }
+
+    /* Custom Seekbar / Garis Waktu Lagu */
+    .music-seek-track {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(130, 135, 160, 0.25);
+      cursor: pointer;
+      transition: height 0.2s ease;
+    }
+    .music-seek-track:hover {
+      height: 9px;
+    }
+    .music-seek-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #a88bfa);
+      width: 0%;
+      position: relative;
+      transition: width 0.15s linear;
+    }
+    .music-seek-thumb {
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%) scale(0);
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+    .music-seek-track:hover .music-seek-thumb {
+      transform: translateY(-50%) scale(1);
+    }
     .brand-icon { animation: pulseGentle 4s infinite ease-in-out; }
     .brand-text-anim {
       animation: logoReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -498,39 +574,53 @@
       <!-- Layout Utama YT Music: Kiri (Album Art & Kontrol), Kanan (Up Next & Lirik) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         
-        <!-- PANEL KIRI: NOW PLAYING CARD -->
+        <!-- PANEL KIRI: NOW PLAYING CARD ALA SPOTIFY / YT MUSIC -->
         <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center space-y-4 relative overflow-hidden">
-          <!-- Ambient Glow Belakang Cover -->
-          <div class="relative group mt-1">
-            <img id="musicThumbBg" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="absolute inset-0 w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover blur-2xl opacity-55 scale-110 transition-all duration-700" />
-            <img id="musicThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover shadow-2xl border transition-transform duration-500 group-hover:scale-[1.02]" style="border-color: var(--glass-border)" />
-            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full border border-white/15 flex items-center gap-1.5">
-              <i class="fa-solid fa-headphones text-[#9b7ff5]"></i> YT Music Mode
+          <!-- Sampul Album Bergerak & Bisa Di-Zoom -->
+          <div onclick="openCoverZoom()" title="Klik untuk memperbesar sampul lagu" class="relative group mt-1 cursor-zoom-in">
+            <img id="musicThumbBg" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="absolute inset-0 w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover blur-2xl opacity-50 scale-110 transition-all duration-700" />
+            <img id="musicThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover shadow-2xl border transition-transform duration-500 group-hover:scale-[1.03]" style="border-color: var(--glass-border)" />
+            <span class="absolute top-2.5 right-2.5 bg-black/55 backdrop-blur-md text-white w-7 h-7 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition border border-white/15">
+              <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
+            </span>
+            <span class="absolute bottom-2.5 left-2.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full border border-white/15 flex items-center gap-1.5">
+              <i class="fa-solid fa-headphones text-[#9b7ff5]"></i> Spotify / YTM Mode
             </span>
           </div>
 
-          <div class="w-full space-y-1 pt-1">
+          <div class="w-full space-y-1 pt-0.5">
             <h2 id="currentMusicTitle" class="text-lg sm:text-xl font-extrabold line-clamp-2 leading-snug" style="color: var(--text-primary)">Pilih Lagu untuk Diputar</h2>
             <p id="currentMusicArtist" class="text-xs sm:text-sm font-medium truncate" style="color: var(--accent)">Ikhlasul Qolbi, S.T. Music</p>
           </div>
 
-          <!-- Audio Element & Hidden Fallback -->
-          <div class="w-full space-y-2.5">
-            <audio id="mainAudioPlayer" controls class="w-full h-10 rounded-2xl"></audio>
-            <iframe id="musicFallbackFrame" class="w-0 h-0 opacity-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>
-
-            <!-- Tombol Transport Ala YT Music -->
-            <div class="flex items-center justify-center gap-4 pt-1">
-              <button onclick="playPrevSong()" title="Lagu Sebelumnya" class="w-10 h-10 rounded-full glass-chip flex items-center justify-center hover:scale-105 active:scale-95 transition">
-                <i class="fa-solid fa-backward-step text-sm" style="color: var(--text-primary)"></i>
-              </button>
-              <button id="ytmPlayPauseBtn" onclick="toggleMusicMasterPlay()" title="Putar / Jeda" class="w-14 h-14 rounded-full bg-gradient-to-br from-[#7c69ef] to-[#9b7ff5] text-white shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition">
-                <i id="ytmPlayPauseIcon" class="fa-solid fa-play text-lg ml-0.5"></i>
-              </button>
-              <button onclick="playNextSong()" title="Lagu Berikutnya" class="w-10 h-10 rounded-full glass-chip flex items-center justify-center hover:scale-105 active:scale-95 transition">
-                <i class="fa-solid fa-forward-step text-sm" style="color: var(--text-primary)"></i>
-              </button>
+          <!-- GARIS PROGRESS INTERAKTIF (SEEKBAR) & PENUNJUK MENIT -->
+          <div class="w-full space-y-1.5 pt-1">
+            <div id="musicSeekTrack" onclick="handleSeekbarClick(event)" class="music-seek-track w-full">
+              <div id="musicSeekFill" class="music-seek-fill">
+                <div class="music-seek-thumb"></div>
+              </div>
             </div>
+            <div class="flex items-center justify-between text-[11px] font-mono font-semibold" style="color: var(--text-secondary)">
+              <span id="musicCurrentTimeText">00:00</span>
+              <span id="musicTotalTimeText">00:00</span>
+            </div>
+          </div>
+
+          <!-- Hidden Audio & Fallback Frame -->
+          <audio id="mainAudioPlayer" class="hidden"></audio>
+          <iframe id="musicFallbackFrame" class="w-0 h-0 opacity-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>
+
+          <!-- Tombol Transport -->
+          <div class="flex items-center justify-center gap-5">
+            <button onclick="playPrevSong()" title="Lagu Sebelumnya" class="w-10 h-10 rounded-full glass-chip flex items-center justify-center hover:scale-105 active:scale-95 transition">
+              <i class="fa-solid fa-backward-step text-sm" style="color: var(--text-primary)"></i>
+            </button>
+            <button id="ytmPlayPauseBtn" onclick="toggleMusicMasterPlay()" title="Putar / Jeda" class="w-14 h-14 rounded-full bg-gradient-to-br from-[#7c69ef] to-[#9b7ff5] text-white shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition">
+              <i id="ytmPlayPauseIcon" class="fa-solid fa-play text-lg ml-0.5"></i>
+            </button>
+            <button onclick="playNextSong()" title="Lagu Berikutnya" class="w-10 h-10 rounded-full glass-chip flex items-center justify-center hover:scale-105 active:scale-95 transition">
+              <i class="fa-solid fa-forward-step text-sm" style="color: var(--text-primary)"></i>
+            </button>
           </div>
 
           <!-- Status & Download Audio -->
@@ -545,14 +635,14 @@
           </div>
         </div>
 
-        <!-- PANEL KANAN: TAB BERIKUTNYA & LIRIK -->
-        <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-5 flex flex-col h-[540px]">
+        <!-- PANEL KANAN: TAB BERIKUTNYA & LIRIK SINKRON INTERAKTIF -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-5 flex flex-col h-[550px]">
           <div class="flex items-center gap-2 border-b pb-3 mb-3" style="border-color: var(--glass-border)">
             <button id="subTabQueueBtn" onclick="switchMusicSubTab('queue')" class="flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip-active transition">
               <i class="fa-solid fa-list-ul mr-1.5"></i> Berikutnya
             </button>
             <button id="subTabLyricsBtn" onclick="switchMusicSubTab('lyrics')" class="flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip transition">
-              <i class="fa-solid fa-align-left mr-1.5"></i> Lirik Lagu
+              <i class="fa-solid fa-align-left mr-1.5"></i> Lirik Sinkron
             </button>
           </div>
 
@@ -561,14 +651,14 @@
             <div id="musicPlaylist" class="space-y-2"></div>
           </div>
 
-          <!-- Sub-Tab 2: Lirik Lagu -->
-          <div id="musicLyricsPane" class="hidden flex-1 overflow-y-auto pr-2 space-y-3">
-            <div class="flex items-center justify-between">
-              <span id="lyricsSourceBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-xl" style="background: var(--accent-soft); color: var(--accent)">Lirik Otomatis</span>
-              <button onclick="refreshCurrentLyrics()" class="text-[11px] hover:underline" style="color: var(--text-secondary)"><i class="fa-solid fa-rotate-right mr-1"></i>Muat Ulang Lirik</button>
+          <!-- Sub-Tab 2: Lirik Sinkron Bergerak & Bisa Diklik -->
+          <div id="musicLyricsPane" class="hidden flex-1 flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between pb-2 shrink-0">
+              <span id="lyricsSourceBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-xl" style="background: var(--accent-soft); color: var(--accent)">Lirik Sinkron</span>
+              <button onclick="refreshCurrentLyrics()" class="text-[11px] hover:underline" style="color: var(--text-secondary)"><i class="fa-solid fa-rotate-right mr-1"></i>Muat Ulang</button>
             </div>
-            <div id="lyricsContentBox" class="text-sm sm:text-base leading-relaxed font-medium whitespace-pre-line py-2" style="color: var(--text-primary)">
-              Pilih lagu terlebih dahulu untuk menampilkan lirik di sini.
+            <div id="lyricsContentBox" class="flex-1 overflow-y-auto pr-2 space-y-1.5 py-4 text-base sm:text-lg leading-relaxed scroll-smooth" style="color: var(--text-primary)">
+              Pilih lagu terlebih dahulu untuk menampilkan lirik interaktif di sini.
             </div>
           </div>
         </div>
@@ -577,6 +667,20 @@
     </section>
 
   </main>
+
+  <!-- MODAL ZOOM SAMPUL LAGU ALA SPOTIFY -->
+  <div id="coverZoomModal" onclick="closeCoverZoom()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xl flex flex-col items-center justify-center p-5 transition-opacity">
+    <div onclick="event.stopPropagation()" class="relative max-w-md w-full glass-panel rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center space-y-4">
+      <button onclick="closeCoverZoom()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition z-10">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+      <img id="zoomedCoverImg" src="" class="w-full aspect-square rounded-2xl object-cover shadow-2xl border" style="border-color: var(--glass-border)" />
+      <div class="space-y-1">
+        <h3 id="zoomedCoverTitle" class="text-base sm:text-lg font-extrabold" style="color: var(--text-primary)">Judul Lagu</h3>
+        <p id="zoomedCoverArtist" class="text-xs sm:text-sm font-medium" style="color: var(--accent)">Artis</p>
+      </div>
+    </div>
+  </div>
 
   <!-- BOTTOM GLASS NAVIGATION BAR (HP) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 glass-nav border-t flex items-center justify-around py-2 px-4" style="border-color: var(--glass-border)">
