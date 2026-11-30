@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0b14" />
+  <meta name="theme-color" content="#edf3fa" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,28 +12,26 @@
   <script src="https://www.youtube.com/iframe_api"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
-    /* ==================== ADAPTIVE TIME-OF-DAY CALM GLASS PALETTE ==================== */
     :root {
       --bg-base: #eef2f9;
       --bg-grad-1: rgba(196, 181, 253, 0.42);
       --bg-grad-2: rgba(165, 214, 247, 0.45);
       --bg-grad-3: rgba(216, 224, 240, 0.5);
       --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-strong: rgba(255, 255, 255, 0.78);
-      --glass-hover: rgba(255, 255, 255, 0.86);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-shadow: 0 10px 32px rgba(71, 85, 105, 0.08);
-      --text-primary: #1e2433;
-      --text-secondary: #5a647a;
-      --text-muted: #7c879e;
-      --accent: #7c69ef;
-      --accent-soft: rgba(124, 105, 239, 0.14);
-      --accent-border: rgba(124, 105, 239, 0.32);
-      --chip-bg: rgba(255, 255, 255, 0.55);
-      --input-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.80);
+      --glass-hover: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 12px 34px rgba(59, 82, 118, 0.08);
+      --text-primary: #1b2434;
+      --text-secondary: #515e75;
+      --text-muted: #76849c;
+      --accent: #6d63e8;
+      --accent-soft: rgba(109, 99, 232, 0.13);
+      --accent-border: rgba(109, 99, 232, 0.30);
+      --chip-bg: rgba(255, 255, 255, 0.58);
+      --input-bg: rgba(255, 255, 255, 0.72);
     }
 
-    /* PAGI (05:00 - 10:59): Cerah Lembut Sky Mist & Lavender Pastel */
     body[data-theme="morning"] {
       --bg-base: #edf3fa;
       --bg-grad-1: rgba(167, 211, 248, 0.52);
@@ -54,7 +52,6 @@
       --input-bg: rgba(255, 255, 255, 0.72);
     }
 
-    /* SIANG (11:00 - 14:59): Cerah Teduh Warm Ivory & Calm Periwinkle */
     body[data-theme="noon"] {
       --bg-base: #f2f4f8;
       --bg-grad-1: rgba(186, 206, 245, 0.48);
@@ -75,7 +72,6 @@
       --input-bg: rgba(255, 255, 255, 0.76);
     }
 
-    /* SORE (15:00 - 17:59): Kalem Sunset Mist & Soft Mauve */
     body[data-theme="afternoon"] {
       --bg-base: #f3eef6;
       --bg-grad-1: rgba(235, 198, 214, 0.48);
@@ -96,7 +92,6 @@
       --input-bg: rgba(255, 255, 255, 0.72);
     }
 
-    /* MALAM (18:00 - 04:59): Gelap Kalem Obsidian, Charcoal & Muted Amethyst */
     body[data-theme="night"] {
       --bg-base: #0c0b12;
       --bg-grad-1: rgba(109, 74, 196, 0.24);
@@ -125,7 +120,6 @@
       overflow-x: hidden;
     }
 
-    /* ==================== AMBIENT FLOATING ORBS ANIMATION ==================== */
     .ambient-canvas {
       position: fixed;
       inset: 0;
@@ -139,73 +133,52 @@
       filter: blur(85px);
       opacity: 0.9;
       transition: background 1.2s ease;
-      will-change: transform;
     }
     .orb-1 {
-      width: 44vw;
-      height: 44vw;
-      max-width: 560px;
-      max-height: 560px;
-      top: -10%;
-      left: -8%;
+      width: 44vw; height: 44vw; max-width: 560px; max-height: 560px;
+      top: -10%; left: -8%;
       background: var(--bg-grad-1);
       animation: floatOrbOne 18s ease-in-out infinite alternate;
     }
     .orb-2 {
-      width: 40vw;
-      height: 40vw;
-      max-width: 520px;
-      max-height: 520px;
-      bottom: -12%;
-      right: -6%;
+      width: 40vw; height: 40vw; max-width: 520px; max-height: 520px;
+      bottom: -12%; right: -6%;
       background: var(--bg-grad-2);
       animation: floatOrbTwo 22s ease-in-out infinite alternate;
     }
     .orb-3 {
-      width: 34vw;
-      height: 34vw;
-      max-width: 440px;
-      max-height: 440px;
-      top: 38%;
-      left: 34%;
+      width: 34vw; height: 34vw; max-width: 440px; max-height: 440px;
+      top: 38%; left: 34%;
       background: var(--bg-grad-3);
       animation: floatOrbThree 26s ease-in-out infinite alternate;
     }
-
     @keyframes floatOrbOne {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(6vw, 5vh, 0) scale(1.08); }
-      100% { transform: translate3d(2vw, 10vh, 0) scale(0.96); }
+      100% { transform: translate3d(5vw, 8vh, 0) scale(1.07); }
     }
     @keyframes floatOrbTwo {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(-7vw, -6vh, 0) scale(1.06); }
-      100% { transform: translate3d(-3vw, -2vh, 0) scale(0.95); }
+      100% { transform: translate3d(-6vw, -5vh, 0) scale(1.05); }
     }
     @keyframes floatOrbThree {
       0% { transform: translate3d(0, 0, 0) scale(0.95); }
-      100% { transform: translate3d(-5vw, 6vh, 0) scale(1.1); }
+      100% { transform: translate3d(-4vw, 6vh, 0) scale(1.08); }
     }
 
-    /* ==================== GLASSMORPHISM SURFACES ==================== */
     .glass-nav {
       background: var(--glass-bg-strong);
       backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
       border-bottom: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      transition: background 0.7s ease, border-color 0.7s ease;
     }
-
     .glass-panel {
       background: var(--glass-bg);
       backdrop-filter: blur(20px) saturate(155%);
       -webkit-backdrop-filter: blur(20px) saturate(155%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      transition: background 0.4s ease, border-color 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
-
     .glass-card {
       position: relative;
       overflow: hidden;
@@ -214,55 +187,33 @@
       -webkit-backdrop-filter: blur(18px) saturate(150%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .glass-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 70%;
-      height: 100%;
-      background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.24), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.75s ease;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .glass-card:hover::before {
-      left: 150%;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
     }
     .glass-card:hover {
       background: var(--glass-hover);
       border-color: var(--accent-border);
-      transform: translateY(-4px);
+      transform: translateY(-3px);
     }
-
     .glass-input {
       background: var(--input-bg);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       color: var(--text-primary);
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.5s ease;
     }
     .glass-input:focus-within {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
-
     .glass-chip {
       background: var(--chip-bg);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--glass-border);
       color: var(--text-secondary);
-      transition: all 0.28s ease;
+      transition: all 0.25s ease;
     }
     .glass-chip:hover {
       background: var(--glass-hover);
       color: var(--text-primary);
-      transform: translateY(-1px);
     }
     .glass-chip-active {
       background: var(--accent);
@@ -271,49 +222,14 @@
       box-shadow: 0 6px 18px var(--accent-soft);
     }
 
-    @keyframes cardRiseIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-card-in {
-      opacity: 0;
-      animation: cardRiseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(130, 130, 160, 0.28); border-radius: 99px; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @keyframes logoReveal {
-      0% { opacity: 0; transform: translateX(-10px) scale(0.95); letter-spacing: 0.12em; }
-      100% { opacity: 1; transform: translateX(0) scale(1); letter-spacing: normal; }
-    }
-    @keyframes pulseGentle {
-      0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 6px 18px rgba(124, 105, 239, 0.32); }
-      50% { transform: scale(1.06) rotate(-4deg); box-shadow: 0 8px 24px rgba(155, 127, 245, 0.48); }
-    }
-
-    /* Animasi Sampul Lagu Ala Spotify saat diputar */
     @keyframes coverBreathe {
       0%, 100% { transform: scale(1) rotate(0deg); }
       50% { transform: scale(1.045) rotate(1.2deg); }
     }
-    @keyframes coverGlowPulse {
-      0%, 100% { opacity: 0.45; transform: scale(1.08); }
-      50% { opacity: 0.78; transform: scale(1.22); }
-    }
-    .cover-playing {
-      animation: coverBreathe 4.2s ease-in-out infinite;
-    }
-    .cover-glow-playing {
-      animation: coverGlowPulse 4.2s ease-in-out infinite;
-    }
+    .cover-playing { animation: coverBreathe 4.2s ease-in-out infinite; }
 
-    /* Baris Lirik Sinkron Interaktif */
     .lyric-line {
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       opacity: 0.48;
       transform: scale(0.98);
       transform-origin: left center;
@@ -321,31 +237,24 @@
       padding: 6px 10px;
       border-radius: 12px;
     }
-    .lyric-line:hover {
-      opacity: 0.85;
-      background: var(--accent-soft);
-    }
+    .lyric-line:hover { opacity: 0.88; background: var(--accent-soft); }
     .lyric-line-active {
       opacity: 1 !important;
-      transform: scale(1.04) !important;
+      transform: scale(1.03) !important;
       color: var(--accent) !important;
       font-weight: 800;
       background: var(--accent-soft);
-      box-shadow: 0 4px 16px rgba(124, 105, 239, 0.12);
     }
 
-    /* Custom Seekbar / Garis Waktu Lagu */
     .music-seek-track {
       position: relative;
       height: 6px;
       border-radius: 999px;
-      background: rgba(130, 135, 160, 0.25);
+      background: rgba(130, 135, 160, 0.26);
       cursor: pointer;
       transition: height 0.2s ease;
     }
-    .music-seek-track:hover {
-      height: 9px;
-    }
+    .music-seek-track:hover { height: 9px; }
     .music-seek-fill {
       height: 100%;
       border-radius: 999px;
@@ -367,22 +276,17 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
       transition: transform 0.2s ease;
     }
-    .music-seek-track:hover .music-seek-thumb {
-      transform: translateY(-50%) scale(1);
-    }
-    .brand-icon { animation: pulseGentle 4s infinite ease-in-out; }
-    .brand-text-anim {
-      animation: logoReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      background: linear-gradient(90deg, var(--text-primary), var(--accent), var(--text-primary));
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .music-seek-track:hover .music-seek-thumb { transform: translateY(-50%) scale(1); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(130, 130, 160, 0.28); border-radius: 99px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body data-theme="morning" class="min-h-screen flex flex-col font-sans antialiased pb-20 md:pb-8">
 
-  <!-- ANIMATED AMBIENT AURORA BACKGROUND -->
   <div class="ambient-canvas">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -392,15 +296,15 @@
   <!-- TOP GLASS NAVBAR -->
   <header class="sticky top-0 z-50 glass-nav px-3 sm:px-5 py-3 flex items-center justify-between gap-2 sm:gap-4">
     <div class="flex items-center gap-2.5 shrink-0">
-      <button id="toggleBrandBtn" aria-label="Toggle Brand" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition" style="color: var(--text-secondary)">
+      <button id="toggleBrandBtn" aria-label="Toggle Brand" class="p-2 rounded-full hover:bg-black/5 active:scale-95 transition" style="color: var(--text-secondary)">
         <i class="fa-solid fa-bars text-base sm:text-lg"></i>
       </button>
       <div id="brandWrapper" onclick="goHome()" title="Kembali ke Beranda" class="flex items-center gap-2.5 cursor-pointer select-none">
-        <div id="videoIconBox" class="brand-icon w-9 h-9 rounded-2xl bg-gradient-to-br from-[#7c69ef] via-[#8f7cf3] to-[#6366f1] flex items-center justify-center transition-all duration-500">
+        <div id="videoIconBox" class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#7c69ef] via-[#8f7cf3] to-[#6366f1] flex items-center justify-center shadow-md">
           <i class="fa-solid fa-play text-white text-xs sm:text-sm ml-0.5"></i>
         </div>
         <div id="brandTextBox" class="overflow-hidden transition-all duration-500 max-w-[230px]">
-          <span id="brandTitle" class="brand-text-anim font-extrabold text-base sm:text-lg tracking-tight block whitespace-nowrap">
+          <span id="brandTitle" class="font-extrabold text-base sm:text-lg tracking-tight block whitespace-nowrap" style="color: var(--text-primary)">
             Ikhlasul Qolbi, S.T.
           </span>
           <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest block -mt-1" style="color: var(--accent)">Ad-Free Glass Media</span>
@@ -408,7 +312,6 @@
       </div>
     </div>
 
-    <!-- Glass Search Bar -->
     <form onsubmit="handleSearch(event)" class="flex-1 max-w-lg flex glass-input rounded-full overflow-hidden">
       <input id="searchInput" type="text" placeholder="Telusuri video atau musik tanpa iklan..." class="w-full bg-transparent px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none" style="color: var(--text-primary)" />
       <button type="submit" class="px-3.5 sm:px-5 hover:opacity-80 transition border-l" style="border-color: var(--glass-border); color: var(--accent)">
@@ -416,9 +319,8 @@
       </button>
     </form>
 
-    <!-- Time Clock Pill & Desktop Tabs -->
     <div class="flex items-center gap-2 shrink-0">
-      <button id="timeThemePill" onclick="cycleTimeTheme()" title="Klik untuk ganti nuansa waktu secara manual" class="glass-chip px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer">
+      <button id="timeThemePill" onclick="cycleTimeTheme()" title="Klik untuk ganti nuansa waktu" class="glass-chip px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer">
         <i id="timeThemeIcon" class="fa-solid fa-sun text-amber-400"></i>
         <span id="timeThemeLabel" class="hidden sm:inline">Pagi Cerah</span>
         <span id="liveClockText" class="font-mono opacity-80">08:00</span>
@@ -471,17 +373,13 @@
         <div id="playerContainer" class="relative bg-black rounded-3xl overflow-hidden shadow-2xl aspect-video border" style="border-color: var(--glass-border)">
           <video id="mainVideoPlayer" class="w-full h-full bg-black object-contain" controls autoplay playsinline webkit-playsinline></video>
           <div id="cleanFrameWrapper" class="hidden relative w-full h-full overflow-hidden bg-black">
-            <iframe id="fallbackIframePlayer" class="w-full h-[calc(100%+140px)] -mt-[70px] bg-black border-0 pointer-events-auto" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <iframe id="fallbackIframePlayer" class="w-full h-full bg-black border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
           <audio id="syncAudioPlayer" preload="auto" class="hidden"></audio>
           
           <div id="videoLoader" class="hidden absolute inset-0 bg-black/75 backdrop-blur-md flex flex-col items-center justify-center gap-2">
             <i class="fa-solid fa-circle-notch fa-spin text-3xl text-[#9b7ff5]"></i>
             <span class="text-xs text-zinc-200">Memuat stream resolusi tinggi tanpa iklan...</span>
-          </div>
-
-          <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1 rounded-full border border-white/15 flex items-center gap-1.5 pointer-events-none">
-            <span class="w-2 h-2 rounded-full bg-[#9b7ff5] animate-ping"></span> Bebas Iklan
           </div>
         </div>
 
@@ -508,42 +406,23 @@
               <i class="fa-solid fa-up-right-from-square" style="color: var(--accent)"></i> <span>Mode PIP</span>
             </button>
 
-            <button id="bgPlayBtn" onclick="toggleBackgroundMode()" class="flex items-center gap-1.5 glass-chip px-3.5 py-1.5 rounded-2xl text-xs font-semibold transition active:scale-95" style="border-color: var(--accent-border); color: var(--accent)">
-              <i class="fa-solid fa-mobile-screen-button"></i> <span id="bgPlayText">Layar Mati: Aktif</span>
-            </button>
-
             <div class="relative ml-auto">
               <button onclick="toggleDownloadMenu()" class="flex items-center gap-1.5 bg-gradient-to-r from-[#7c69ef] to-[#8f7cf3] hover:opacity-95 text-white px-4 py-1.5 rounded-2xl text-xs font-bold shadow-lg transition active:scale-95">
                 <i class="fa-solid fa-download"></i> <span>Download</span>
               </button>
 
               <div id="downloadDropdown" class="hidden absolute right-0 mt-2 w-56 glass-panel rounded-2xl shadow-2xl p-2 z-40 space-y-1" style="background: var(--glass-bg-strong)">
-                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted)">Format Video</div>
-                <button onclick="triggerDownload('mp4', '2160')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
-                  <span><i class="fa-solid fa-film mr-2" style="color: var(--accent)"></i>Video Ultra HD</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded font-bold" style="background: var(--accent-soft); color: var(--accent)">4K</span>
-                </button>
-                <button onclick="triggerDownload('mp4', '1080')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
+                <button onclick="triggerDownload('mp4', '1080')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
                   <span><i class="fa-solid fa-film mr-2" style="color: var(--accent)"></i>Video Full HD</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent)">1080p</span>
+                  <span class="text-[10px] font-bold" style="color: var(--accent)">1080p</span>
                 </button>
-                <button onclick="triggerDownload('mp4', '720')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
+                <button onclick="triggerDownload('mp4', '720')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
                   <span><i class="fa-solid fa-film mr-2" style="color: var(--accent)"></i>Video HD</span>
                   <span class="text-[10px] opacity-75">720p</span>
                 </button>
-                <button onclick="triggerDownload('mp4', '360')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
-                  <span><i class="fa-solid fa-film mr-2" style="color: var(--accent)"></i>Video Hemat</span>
-                  <span class="text-[10px] opacity-75">360p</span>
-                </button>
-                <div class="border-t my-1" style="border-color: var(--glass-border)"></div>
-                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-muted)">Format Musik / Audio</div>
-                <button onclick="triggerDownload('mp3', 'audio')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
+                <button onclick="triggerDownload('mp3', 'audio')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
                   <span><i class="fa-solid fa-music mr-2" style="color: var(--accent)"></i>Musik MP3</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent)">Audio</span>
-                </button>
-                <button onclick="triggerDownload('m4a', 'audio')" class="w-full text-left px-3 py-2 text-xs hover:bg-black/5 dark:hover:bg-white/10 rounded-xl flex items-center justify-between" style="color: var(--text-primary)">
-                  <span><i class="fa-solid fa-headphones mr-2" style="color: var(--accent)"></i>Musik M4A</span>
-                  <span class="text-[10px] opacity-75">HQ</span>
+                  <span class="text-[10px] font-bold" style="color: var(--accent)">Audio</span>
                 </button>
               </div>
             </div>
@@ -560,9 +439,8 @@
       </div>
     </section>
 
-    <!-- 3. TAB MUSIK (YT MUSIC GLASS EXPERIENCE + LIRIK) -->
+    <!-- 3. TAB MUSIK (SPOTIFY CANVAS + YT MUSIC + LIRIK SINKRON) -->
     <section id="musicSection" class="hidden space-y-5">
-      <!-- Chip Genre Khusus Musik -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button onclick="selectMusicMood(this, 'lagu pop indonesia hits terbaru')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition">Pop Hits</button>
         <button onclick="selectMusicMood(this, 'kpop hits official audio')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">K-Pop</button>
@@ -572,12 +450,9 @@
         <button onclick="selectMusicMood(this, 'lagu galau indonesia terpopuler')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Galau</button>
       </div>
 
-      <!-- Layout Utama YT Music: Kiri (Album Art & Kontrol), Kanan (Up Next & Lirik) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        
-        <!-- PANEL KIRI: NOW PLAYING CARD ALA SPOTIFY CANVAS & YT MUSIC -->
+        <!-- PANEL KIRI -->
         <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center space-y-4 relative overflow-hidden">
-          <!-- Switcher Mode: Canvas Bergerak vs Cover Album -->
           <div class="w-full flex items-center justify-between">
             <div class="inline-flex p-0.5 rounded-full glass-chip text-[10px] font-bold">
               <button id="btnCanvasMode" onclick="setMusicVisualMode('canvas')" class="px-2.5 py-1 rounded-full glass-chip-active transition flex items-center gap-1">
@@ -592,20 +467,18 @@
             </button>
           </div>
 
-          <!-- KOTAK VISUAL SPOTIFY CANVAS / SAMPUL ALBUM -->
+          <!-- KOTAK SPOTIFY CANVAS / SAMPUL ALBUM -->
           <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-3xl overflow-hidden shadow-2xl border bg-black group" style="border-color: var(--glass-border)">
-            <!-- Ambient Glow Belakang -->
             <img id="musicThumbBg" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-55 scale-125 pointer-events-none" />
 
-            <!-- Layer 1: Spotify Canvas Motion (Video Clip + Animated Wave Canvas) -->
+            <!-- Layer 1: Spotify Canvas (Video Clip + Audio Visualizer Wave) -->
             <div id="spotifyCanvasLayer" class="relative w-full h-full overflow-hidden">
-              <!-- Player YouTube API Nyata (100% Anti-Blokir Autoplay & Suara Langsung Keluar) -->
               <div id="ytmApiPlayerHost" class="w-full h-[145%] -mt-[14%] scale-125 pointer-events-none"></div>
-              <canvas id="audioWaveCanvas" width="260" height="54" class="absolute bottom-0 inset-x-0 w-full h-12 pointer-events-none opacity-85"></canvas>
+              <canvas id="audioWaveCanvas" width="260" height="54" class="absolute bottom-0 inset-x-0 w-full h-12 pointer-events-none opacity-90"></canvas>
             </div>
 
-            <!-- Layer 2: Cover Album Mode (Saat mode Cover dipilih) -->
-            <img id="musicThumb" onclick="openCoverZoom()" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="hidden relative w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-105" />
+            <!-- Layer 2: Cover Album Mode -->
+            <img id="musicThumb" onclick="openCoverZoom()" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="hidden relative w-full h-full object-cover cursor-zoom-in transition-transform duration-500" />
 
             <span class="absolute top-2.5 left-2.5 bg-black/55 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-white/15 flex items-center gap-1.5 pointer-events-none">
               <span class="w-1.5 h-1.5 rounded-full bg-[#9b7ff5] animate-ping"></span> Canvas Live
@@ -630,8 +503,6 @@
             </div>
           </div>
 
-          <audio id="mainAudioPlayer" class="hidden"></audio>
-
           <!-- Tombol Transport -->
           <div class="flex items-center justify-center gap-5">
             <button onclick="playPrevSong()" title="Lagu Sebelumnya" class="w-10 h-10 rounded-full glass-chip flex items-center justify-center hover:scale-105 active:scale-95 transition">
@@ -645,7 +516,6 @@
             </button>
           </div>
 
-          <!-- Status & Download Audio -->
           <div class="w-full pt-3 border-t flex items-center justify-between text-[11px]" style="border-color: var(--glass-border); color: var(--text-secondary)">
             <span id="musicStatus" class="flex items-center gap-1.5 truncate">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Siap memutar musik
@@ -668,12 +538,10 @@
             </button>
           </div>
 
-          <!-- Sub-Tab 1: Daftar Lagu Khusus Musik -->
           <div id="musicQueuePane" class="flex-1 overflow-y-auto space-y-2 pr-1">
             <div id="musicPlaylist" class="space-y-2"></div>
           </div>
 
-          <!-- Sub-Tab 2: Lirik Sinkron Bergerak & Bisa Diklik -->
           <div id="musicLyricsPane" class="hidden flex-1 flex flex-col overflow-hidden">
             <div class="flex items-center justify-between pb-2 shrink-0">
               <span id="lyricsSourceBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-xl" style="background: var(--accent-soft); color: var(--accent)">Lirik Sinkron</span>
@@ -684,14 +552,13 @@
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
   </main>
 
   <!-- MODAL ZOOM SAMPUL LAGU ALA SPOTIFY -->
-  <div id="coverZoomModal" onclick="closeCoverZoom()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xl flex flex-col items-center justify-center p-5 transition-opacity">
+  <div id="coverZoomModal" onclick="closeCoverZoom()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xl flex flex-col items-center justify-center p-5">
     <div onclick="event.stopPropagation()" class="relative max-w-md w-full glass-panel rounded-3xl p-4 sm:p-5 flex flex-col items-center text-center space-y-4">
       <button onclick="closeCoverZoom()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80 transition z-10">
         <i class="fa-solid fa-xmark text-sm"></i>
@@ -740,21 +607,15 @@
     function applyThemeObj(themeObj) {
       document.body.setAttribute('data-theme', themeObj.id);
       document.getElementById('timeThemeLabel').textContent = themeObj.label;
-      const iconEl = document.getElementById('timeThemeIcon');
-      iconEl.className = `fa-solid ${themeObj.icon} ${themeObj.iconColor}`;
+      document.getElementById('timeThemeIcon').className = `fa-solid ${themeObj.icon} ${themeObj.iconColor}`;
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute('content', themeObj.metaColor);
     }
 
     function updateClockAndTheme() {
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('liveClockText').textContent = `${hh}:${mm}`;
-
-      if (!manualThemeOverride) {
-        applyThemeObj(detectThemeByHour(now.getHours()));
-      }
+      document.getElementById('liveClockText').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      if (!manualThemeOverride) applyThemeObj(detectThemeByHour(now.getHours()));
     }
 
     function cycleTimeTheme() {
@@ -764,267 +625,347 @@
       manualThemeOverride = next.id;
       applyThemeObj(next);
     }
-
     updateClockAndTheme();
     setInterval(updateClockAndTheme, 15000);
 
-    // ==================== 2. STREAMING & YOUTUBE API V3 ENGINE ====================
+    // ==================== 2. YOUTUBE API & STREAMING ENGINE ====================
     const YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWfCfe1dTqtMXF2ieL8";
-    const PIPED_NODES = [
-      "https://pipedapi.kavin.rocks",
-      "https://pipedapi.tokhmi.xyz",
-      "https://pipedapi.moomoo.me",
-      "https://pipedapi.syncpundit.io",
-      "https://api-piped.mha.fi",
-      "https://piped-api.garudalinux.org",
-      "https://pipedapi.leptons.xyz",
-      "https://pipedapi.nosebs.ru"
-    ];
-    const INVIDIOUS_NODES = [
-      "https://inv.nadeko.net",
-      "https://invidious.nerdvpn.de",
-      "https://invidious.jing.rocks",
-      "https://invidious.privacyredirect.com",
-      "https://iv.ggtyler.dev",
-      "https://invidious.fdn.fr"
-    ];
-
     let currentVideos = [];
+    let currentMusicList = [];
     let activeVideoObj = null;
-    let backgroundPlayEnabled = true;
-    let hasSeparateAudio = false;
-    const STREAM_MEM_CACHE = {};
+    let isMusicTabActive = false;
+    let parsedLyricsLines = [];
+    let activeLyricIndex = -1;
+
+    let ytmPlayer = null;
+    let ytmPlayerReady = false;
+    let ytmInitStarted = false;
+    let pendingVideoIdToPlay = null;
+    let ytmProgressTimer = null;
+    let waveAnimFrame = null;
 
     const videoPlayer = document.getElementById('mainVideoPlayer');
     const fallbackIframe = document.getElementById('fallbackIframePlayer');
     const syncAudio = document.getElementById('syncAudioPlayer');
-    const audioPlayer = document.getElementById('mainAudioPlayer');
-
-    videoPlayer.addEventListener('play', () => {
-      if (hasSeparateAudio && syncAudio.src) {
-        syncAudio.currentTime = videoPlayer.currentTime;
-        syncAudio.play().catch(() => {});
-      }
-    });
-    videoPlayer.addEventListener('pause', () => { if (hasSeparateAudio) syncAudio.pause(); });
-    videoPlayer.addEventListener('seeking', () => {
-      if (hasSeparateAudio && syncAudio.src) syncAudio.currentTime = videoPlayer.currentTime;
-    });
-    videoPlayer.addEventListener('waiting', () => { if (hasSeparateAudio) syncAudio.pause(); });
-    videoPlayer.addEventListener('playing', () => {
-      if (hasSeparateAudio && syncAudio.src) {
-        if (Math.abs(syncAudio.currentTime - videoPlayer.currentTime) > 0.35) {
-          syncAudio.currentTime = videoPlayer.currentTime;
-        }
-        syncAudio.play().catch(() => {});
-      }
-    });
-    videoPlayer.addEventListener('volumechange', () => {
-      syncAudio.volume = videoPlayer.volume;
-      syncAudio.muted = videoPlayer.muted;
-    });
-    videoPlayer.addEventListener('ratechange', () => { syncAudio.playbackRate = videoPlayer.playbackRate; });
 
     let isCompact = false;
-    function toggleBrandAnimation(e) {
-      if (e) e.stopPropagation();
+    document.getElementById('toggleBrandBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
       isCompact = !isCompact;
-      const brandTextBox = document.getElementById('brandTextBox');
-      const videoIconBox = document.getElementById('videoIconBox');
-      if (isCompact) {
-        brandTextBox.style.maxWidth = '0px';
-        brandTextBox.style.opacity = '0';
-        videoIconBox.classList.add('scale-110', 'rotate-12');
-      } else {
-        brandTextBox.style.maxWidth = '230px';
-        brandTextBox.style.opacity = '1';
-        videoIconBox.classList.remove('scale-110', 'rotate-12');
-        const titleEl = document.getElementById('brandTitle');
-        titleEl.classList.remove('brand-text-anim');
-        void titleEl.offsetWidth;
-        titleEl.classList.add('brand-text-anim');
-      }
-    }
-    document.getElementById('toggleBrandBtn').addEventListener('click', toggleBrandAnimation);
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && backgroundPlayEnabled && !videoPlayer.paused && videoPlayer.src) {
-        setTimeout(() => {
-          videoPlayer.play().catch(() => {});
-          if (hasSeparateAudio && syncAudio.src) syncAudio.play().catch(() => {});
-        }, 150);
-      }
+      const box = document.getElementById('brandTextBox');
+      box.style.maxWidth = isCompact ? '0px' : '230px';
+      box.style.opacity = isCompact ? '0' : '1';
     });
 
-    function toggleBackgroundMode() {
-      backgroundPlayEnabled = !backgroundPlayEnabled;
-      const btn = document.getElementById('bgPlayBtn');
-      const txt = document.getElementById('bgPlayText');
-      if (backgroundPlayEnabled) {
-        txt.textContent = "Layar Mati: Aktif";
-        btn.style.borderColor = "var(--accent-border)";
-        btn.style.color = "var(--accent)";
+    function parseDurationToSeconds(durStr) {
+      if (!durStr || !durStr.includes(':')) return 180;
+      const parts = durStr.split(':').map(Number);
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      return 180;
+    }
+
+    function formatTimeMMSS(sec) {
+      if (!sec || isNaN(sec) || sec < 0) return "00:00";
+      const s = Math.floor(sec);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function setMasterPlayIcon(isPlaying) {
+      document.getElementById('ytmPlayPauseIcon').className = isPlaying ? "fa-solid fa-pause text-lg" : "fa-solid fa-play text-lg ml-0.5";
+      const thumb = document.getElementById('musicThumb');
+      if (isPlaying) thumb.classList.add('cover-playing');
+      else thumb.classList.remove('cover-playing');
+    }
+
+    function setMusicVisualMode(mode) {
+      const canvasLayer = document.getElementById('spotifyCanvasLayer');
+      const coverImg = document.getElementById('musicThumb');
+      const btnCanvas = document.getElementById('btnCanvasMode');
+      const btnCover = document.getElementById('btnCoverMode');
+
+      if (mode === 'cover') {
+        coverImg.classList.remove('hidden');
+        canvasLayer.classList.add('opacity-0', 'pointer-events-none', 'absolute');
+        btnCover.className = "px-2.5 py-1 rounded-full glass-chip-active transition flex items-center gap-1";
+        btnCanvas.className = "px-2.5 py-1 rounded-full transition flex items-center gap-1";
+        btnCanvas.style.color = "var(--text-secondary)";
       } else {
-        txt.textContent = "Layar Mati: Off";
-        btn.style.borderColor = "var(--glass-border)";
-        btn.style.color = "var(--text-secondary)";
+        coverImg.classList.add('hidden');
+        canvasLayer.classList.remove('opacity-0', 'pointer-events-none', 'absolute');
+        btnCanvas.className = "px-2.5 py-1 rounded-full glass-chip-active transition flex items-center gap-1";
+        btnCover.className = "px-2.5 py-1 rounded-full transition flex items-center gap-1";
+        btnCover.style.color = "var(--text-secondary)";
       }
     }
 
-    function updateMediaSession(video) {
-      if ('mediaSession' in navigator && video) {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: video.title,
-          artist: video.channel,
-          album: 'Ikhlasul Qolbi, S.T. StreamHub',
-          artwork: [{ src: video.thumb, sizes: '512x512', type: 'image/jpeg' }]
-        });
-        navigator.mediaSession.setActionHandler('play', () => {
-          const activePlayer = document.getElementById('musicSection').classList.contains('hidden') ? videoPlayer : audioPlayer;
-          activePlayer.play();
-        });
-        navigator.mediaSession.setActionHandler('pause', () => {
-          videoPlayer.pause();
-          syncAudio.pause();
-          audioPlayer.pause();
-        });
-      }
+    function openCoverZoom() {
+      const modal = document.getElementById('coverZoomModal');
+      const src = document.getElementById('musicThumb').src;
+      const highResSrc = src.replace('/hqdefault.jpg', '/maxresdefault.jpg');
+      const img = document.getElementById('zoomedCoverImg');
+      img.onerror = () => { img.src = src; };
+      img.src = highResSrc;
+      document.getElementById('zoomedCoverTitle').textContent = document.getElementById('currentMusicTitle').textContent;
+      document.getElementById('zoomedCoverArtist').textContent = document.getElementById('currentMusicArtist').textContent;
+      modal.classList.remove('hidden');
     }
 
-    async function togglePiP() {
-      try {
-        if (document.pictureInPictureElement) {
-          await document.exitPictureInPicture();
-        } else if (document.pictureInPictureEnabled && videoPlayer.src) {
-          await videoPlayer.requestPictureInPicture();
+    function closeCoverZoom() {
+      document.getElementById('coverZoomModal').classList.add('hidden');
+    }
+
+    function startAudioWaveCanvas() {
+      const canvas = document.getElementById('audioWaveCanvas');
+      if (!canvas || waveAnimFrame) return;
+      const ctx = canvas.getContext('2d');
+      let phase = 0;
+
+      function drawWave() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isPlaying = document.getElementById('ytmPlayPauseIcon').classList.contains('fa-pause');
+        const bars = 32;
+        const barW = canvas.width / bars;
+        for (let i = 0; i < bars; i++) {
+          const amp = isPlaying ? (Math.sin(phase + i * 0.45) * 0.5 + 0.5) * 24 + 5 : 4;
+          const x = i * barW + 2;
+          const y = canvas.height - amp;
+          const grad = ctx.createLinearGradient(0, y, 0, canvas.height);
+          grad.addColorStop(0, 'rgba(192, 132, 252, 0.92)');
+          grad.addColorStop(1, 'rgba(124, 105, 239, 0.35)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(x, y, Math.max(2, barW - 4), amp, 4);
+          ctx.fill();
         }
-      } catch (err) {}
-    }
-
-    function formatQualityLabel(h) {
-      if (h >= 2160) return `${h}p (4K Ultra HD)`;
-      if (h >= 1440) return `${h}p (2K QHD)`;
-      if (h >= 1080) return `${h}p (Full HD)`;
-      if (h >= 720) return `${h}p (HD)`;
-      if (h >= 480) return `${h}p (SD)`;
-      return `${h}p (Hemat)`;
-    }
-
-    function updateQualityDropdown(availableQualities, activeHeight) {
-      if (!availableQualities || availableQualities.length === 0) return;
-      const select = document.getElementById('qualitySelect');
-      const filtered = availableQualities.filter(h => h >= 240);
-      select.innerHTML = filtered.map(h => `
-        <option value="${h}" ${h === activeHeight ? 'selected' : ''} class="text-zinc-900">
-          ${formatQualityLabel(h)}
-        </option>
-      `).join('');
-    }
-
-    async function fetchPipedNode(node, videoId) {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 4500);
-      try {
-        const res = await fetch(`${node}/streams/${videoId}`, { signal: ctrl.signal });
-        clearTimeout(t);
-        if (!res.ok) throw new Error("not ok");
-        const j = await res.json();
-
-        const audios = (j.audioStreams || []).sort((a, b) => {
-          const aMp4 = (a.mimeType || "").includes("mp4") ? 1 : 0;
-          const bMp4 = (b.mimeType || "").includes("mp4") ? 1 : 0;
-          return (bMp4 - aMp4) || ((b.bitrate || 0) - (a.bitrate || 0));
-        });
-        const bestAudio = audios.length ? audios[0].url : null;
-
-        const videoByHeight = {};
-        for (const v of (j.videoStreams || [])) {
-          const h = v.height;
-          if (!h || !v.url) continue;
-          const isMp4 = (v.mimeType || "").includes("mp4") ? 1 : 0;
-          const score = isMp4 * 100000000 + (v.bitrate || 0);
-          if (!videoByHeight[h] || score > videoByHeight[h].score) {
-            videoByHeight[h] = { height: h, url: v.url, hasAudio: !v.videoOnly, score };
-          }
-        }
-
-        const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
-        if (!qualities.length) throw new Error("empty");
-        return { bestAudio, videoByHeight, availableQualities: qualities };
-      } catch (e) {
-        clearTimeout(t);
-        throw e;
+        phase += isPlaying ? 0.14 : 0.02;
+        waveAnimFrame = requestAnimationFrame(drawWave);
       }
+      drawWave();
     }
+    startAudioWaveCanvas();
 
-    async function fetchInvidiousNode(node, videoId) {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 4500);
-      try {
-        const res = await fetch(`${node}/api/v1/videos/${videoId}`, { signal: ctrl.signal });
-        clearTimeout(t);
-        if (!res.ok) throw new Error("not ok");
-        const j = await res.json();
-
-        let bestAudio = null;
-        const videoByHeight = {};
-
-        for (const af of (j.adaptiveFormats || [])) {
-          const type = af.type || "";
-          if (type.includes("audio/mp4") && af.url && !bestAudio) {
-            bestAudio = af.url;
-          } else if (type.includes("video/mp4") && af.url) {
-            const h = parseInt((af.resolution || "").replace("p", ""), 10);
-            if (!isNaN(h)) {
-              videoByHeight[h] = { height: h, url: af.url, hasAudio: false, score: parseInt(af.bitrate || "0", 10) };
+    // Inisialisasi YT.Player saat tab Musik terlihat agar ukuran render tidak 0x0
+    function ensureYtmPlayerCreated() {
+      if (ytmInitStarted) return;
+      if (typeof YT === "undefined" || typeof YT.Player === "undefined") {
+        setTimeout(ensureYtmPlayerCreated, 250);
+        return;
+      }
+      ytmInitStarted = true;
+      ytmPlayer = new YT.Player('ytmApiPlayerHost', {
+        height: '100%',
+        width: '100%',
+        videoId: pendingVideoIdToPlay || 'jfKfPfyJRdk',
+        playerVars: {
+          autoplay: pendingVideoIdToPlay ? 1 : 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          modestbranding: 1,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: () => {
+            ytmPlayerReady = true;
+            if (pendingVideoIdToPlay) {
+              ytmPlayer.loadVideoById(pendingVideoIdToPlay);
+              ytmPlayer.playVideo();
+              pendingVideoIdToPlay = null;
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              setMasterPlayIcon(true);
+              document.getElementById('musicStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Memutar lagu`;
+              startYtmProgressLoop();
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              setMasterPlayIcon(false);
+              document.getElementById('musicStatus').textContent = "Dijeda";
+            } else if (event.data === YT.PlayerState.ENDED) {
+              playNextSong();
             }
           }
         }
+      });
+    }
 
-        for (const fmt of (j.formatStreams || [])) {
-          const h = parseInt((fmt.resolution || "").replace("p", ""), 10);
-          if (!isNaN(h) && fmt.url && !videoByHeight[h]) {
-            videoByHeight[h] = { height: h, url: fmt.url, hasAudio: true, score: 500000 };
-          }
+    window.onYouTubeIframeAPIReady = function() {
+      if (!document.getElementById('musicSection').classList.contains('hidden')) {
+        ensureYtmPlayerCreated();
+      }
+    };
+
+    function startYtmProgressLoop() {
+      clearInterval(ytmProgressTimer);
+      ytmProgressTimer = setInterval(() => {
+        if (ytmPlayer && ytmPlayerReady && typeof ytmPlayer.getCurrentTime === "function") {
+          const cur = ytmPlayer.getCurrentTime() || 0;
+          const dur = ytmPlayer.getDuration() || parseDurationToSeconds(activeVideoObj && activeVideoObj.duration);
+          updateSeekbarVisual(cur, dur);
         }
+      }, 250);
+    }
 
-        const qualities = Object.keys(videoByHeight).map(Number).sort((a, b) => b - a);
-        if (!qualities.length) throw new Error("empty");
-        return { bestAudio, videoByHeight, availableQualities: qualities };
-      } catch (e) {
-        clearTimeout(t);
-        throw e;
+    function updateSeekbarVisual(currentSec, totalSec) {
+      document.getElementById('musicCurrentTimeText').textContent = formatTimeMMSS(currentSec);
+      document.getElementById('musicTotalTimeText').textContent = formatTimeMMSS(totalSec);
+      const pct = totalSec > 0 ? Math.min(100, Math.max(0, (currentSec / totalSec) * 100)) : 0;
+      document.getElementById('musicSeekFill').style.width = `${pct}%`;
+      syncLyricsToCurrentTime(currentSec);
+    }
+
+    function seekMusicToSeconds(targetSec) {
+      const total = (ytmPlayer && ytmPlayerReady && ytmPlayer.getDuration()) || parseDurationToSeconds(activeVideoObj && activeVideoObj.duration);
+      const clamped = Math.max(0, Math.min(total, targetSec));
+      if (ytmPlayer && ytmPlayerReady && typeof ytmPlayer.seekTo === "function") {
+        ytmPlayer.seekTo(clamped, true);
+        ytmPlayer.playVideo();
+        updateSeekbarVisual(clamped, total);
       }
     }
 
-    async function resolveDirectStreams(videoId) {
-      if (STREAM_MEM_CACHE[videoId]) return STREAM_MEM_CACHE[videoId];
+    function handleSeekbarClick(e) {
+      const track = document.getElementById('musicSeekTrack');
+      const rect = track.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const total = (ytmPlayer && ytmPlayerReady && ytmPlayer.getDuration()) || parseDurationToSeconds(activeVideoObj && activeVideoObj.duration);
+      seekMusicToSeconds(ratio * total);
+    }
+
+    // ==================== 3. LIRIK SINKRON INTERAKTIF ====================
+    function parseLrcText(lrcRaw) {
+      const lines = [];
+      const regex = /\[(\d{2}):(\d{2})(?:\.(\d{2,3}))?\](.*)/;
+      for (const rawLine of (lrcRaw || "").split("\n")) {
+        const m = rawLine.match(regex);
+        if (m) {
+          const mins = parseInt(m[1], 10);
+          const secs = parseInt(m[2], 10);
+          const ms = m[3] ? parseInt(m[3].padEnd(3, '0'), 10) / 1000 : 0;
+          const text = m[4].trim();
+          if (text) lines.push({ time: mins * 60 + secs + ms, text });
+        }
+      }
+      return lines;
+    }
+
+    function renderInteractiveLyrics() {
+      const lyricsBox = document.getElementById('lyricsContentBox');
+      if (!parsedLyricsLines.length) return;
+      lyricsBox.innerHTML = parsedLyricsLines.map((line, idx) => `
+        <div id="lyric-line-${idx}" onclick="seekToLyricLine(${idx})" class="lyric-line flex items-baseline justify-between gap-3">
+          <span>${line.text}</span>
+          <span class="text-[10px] font-mono opacity-50 shrink-0">${formatTimeMMSS(line.time)}</span>
+        </div>
+      `).join('');
+    }
+
+    function syncLyricsToCurrentTime(currentSec) {
+      if (!parsedLyricsLines.length) return;
+      let foundIdx = -1;
+      for (let i = 0; i < parsedLyricsLines.length; i++) {
+        if (currentSec >= parsedLyricsLines[i].time) foundIdx = i;
+        else break;
+      }
+      if (foundIdx !== -1 && foundIdx !== activeLyricIndex) {
+        if (activeLyricIndex !== -1) {
+          const prevEl = document.getElementById(`lyric-line-${activeLyricIndex}`);
+          if (prevEl) prevEl.classList.remove('lyric-line-active');
+        }
+        activeLyricIndex = foundIdx;
+        const currEl = document.getElementById(`lyric-line-${foundIdx}`);
+        if (currEl) {
+          currEl.classList.add('lyric-line-active');
+          currEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function seekToLyricLine(idx) {
+      const line = parsedLyricsLines[idx];
+      if (!line) return;
+      seekMusicToSeconds(line.time);
+      syncLyricsToCurrentTime(line.time + 0.1);
+    }
+
+    async function fetchLyricsForSong(title, artist) {
+      const lyricsBox = document.getElementById('lyricsContentBox');
+      const badge = document.getElementById('lyricsSourceBadge');
+      parsedLyricsLines = [];
+      activeLyricIndex = -1;
+      lyricsBox.innerHTML = `<div class="py-8 text-center text-xs" style="color: var(--text-secondary)"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Menyelaraskan lirik lagu...</div>`;
+
+      let cleanSong = title;
+      let cleanSinger = artist;
+      if (title.includes(" - ")) {
+        const parts = title.split(" - ");
+        cleanSinger = parts[0].trim();
+        cleanSong = parts.slice(1).join(" - ").trim();
+      }
+      cleanSong = cleanSong.replace(/\(feat\..*?\)/gi, "").replace(/ft\..*/gi, "").trim();
+
+      const tryApplyLrcRecord = (rec) => {
+        if (!rec) return false;
+        if (rec.syncedLyrics) {
+          const parsed = parseLrcText(rec.syncedLyrics);
+          if (parsed.length > 0) {
+            parsedLyricsLines = parsed;
+            badge.textContent = `Lirik Sinkron • ${rec.trackName || cleanSong}`;
+            renderInteractiveLyrics();
+            return true;
+          }
+        }
+        if (rec.plainLyrics) {
+          const rawLines = rec.plainLyrics.split("\n").map(l => l.trim()).filter(Boolean);
+          const estTotal = parseDurationToSeconds(activeVideoObj && activeVideoObj.duration);
+          parsedLyricsLines = rawLines.map((txt, idx) => ({
+            time: Math.floor((idx / Math.max(rawLines.length, 1)) * estTotal),
+            text: txt
+          }));
+          badge.textContent = `Lirik Interaktif • ${rec.trackName || cleanSong}`;
+          renderInteractiveLyrics();
+          return true;
+        }
+        return false;
+      };
 
       try {
-        const apiRes = await fetch(`/api/streams/${videoId}`);
-        if (apiRes.ok) {
-          const apiData = await apiRes.json();
-          if (apiData && apiData.availableQualities && apiData.availableQualities.length > 0) {
-            STREAM_MEM_CACHE[videoId] = apiData;
-            return apiData;
+        const res = await fetch(`https://lrclib.net/api/search?track_name=${encodeURIComponent(cleanSong)}&artist_name=${encodeURIComponent(cleanSinger)}`);
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list) && list.length > 0) {
+            const best = list.find(r => r.syncedLyrics) || list[0];
+            if (tryApplyLrcRecord(best)) return;
           }
         }
       } catch (e) {}
 
-      const tasks = [
-        ...PIPED_NODES.map(n => fetchPipedNode(n, videoId)),
-        ...INVIDIOUS_NODES.map(n => fetchInvidiousNode(n, videoId))
-      ];
-
       try {
-        const winner = await Promise.any(tasks);
-        STREAM_MEM_CACHE[videoId] = winner;
-        return winner;
-      } catch (e) {
-        return null;
-      }
+        const res2 = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(cleanSong + " " + cleanSinger)}`);
+        if (res2.ok) {
+          const list2 = await res2.json();
+          if (Array.isArray(list2) && list2.length > 0) {
+            const best2 = list2.find(r => r.syncedLyrics) || list2[0];
+            if (tryApplyLrcRecord(best2)) return;
+          }
+        }
+      } catch (e) {}
+
+      badge.textContent = "Lirik Belum Tersedia";
+      lyricsBox.innerHTML = `<div class="py-6 text-center text-xs space-y-2" style="color: var(--text-secondary)">
+        <p>Lirik untuk <b>${cleanSong}</b> belum ditemukan di database.</p>
+        <a href="https://www.google.com/search?q=lirik+${encodeURIComponent(cleanSong + ' ' + cleanSinger)}" target="_blank" class="inline-block px-3 py-1.5 rounded-xl font-semibold" style="background: var(--accent-soft); color: var(--accent)">Cari Lirik di Google</a>
+      </div>`;
     }
 
+    function refreshCurrentLyrics() {
+      if (activeVideoObj) fetchLyricsForSong(activeVideoObj.title, activeVideoObj.channel);
+    }
+
+    // ==================== 4. YOUTUBE DATA V3 SEARCH & PLAYLIST ====================
     function parseIsoDur(iso) {
       if (!iso || iso === "P0D") return "LIVE";
       const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
@@ -1043,9 +984,6 @@
       return txt.value;
     }
 
-    let currentMusicList = [];
-    let isMusicTabActive = false;
-
     function cleanMusicTitle(rawTitle) {
       return (rawTitle || "")
         .replace(/\(Official\s*(Music\s*)?Video\)/gi, "")
@@ -1053,9 +991,7 @@
         .replace(/\(Official\s*Audio\)/gi, "")
         .replace(/\[Official\s*Audio\]/gi, "")
         .replace(/\(Lyrics?\s*Video\)/gi, "")
-        .replace(/\(Lirik\)/gi, "")
         .replace(/\bM\/V\b/gi, "")
-        .replace(/\bMV\b/g, "")
         .replace(/\s{2,}/g, " ")
         .trim();
     }
@@ -1074,9 +1010,7 @@
       const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=18&regionCode=ID${catParam}&q=${encodeURIComponent(query)}&key=${YT_API_KEY}`;
       const sRes = await fetch(sUrl);
       const sData = await sRes.json();
-      if (!sRes.ok) {
-        throw new Error((sData.error && sData.error.message) || "Gagal memuat YouTube API");
-      }
+      if (!sRes.ok) throw new Error((sData.error && sData.error.message) || "Gagal memuat YouTube API");
       const items = sData.items || [];
       const ids = items.map(i => i.id && i.id.videoId).filter(Boolean);
 
@@ -1128,14 +1062,8 @@
       homeGrid.innerHTML = "";
 
       try {
-        const videos = await searchYouTubeDirectV3(query, false);
-        currentVideos = videos;
-        if (currentVideos.length > 0) {
-          renderAllViews();
-          currentVideos.slice(0, 4).forEach(v => resolveDirectStreams(v.id).catch(() => {}));
-        } else {
-          homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm" style="color: var(--text-secondary)">Tidak ada video ditemukan untuk kata kunci tersebut.</div>`;
-        }
+        currentVideos = await searchYouTubeDirectV3(query, false);
+        renderAllViews();
       } catch (err) {
         homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-rose-500">Error API: ${err.message}</div>`;
       } finally {
@@ -1147,8 +1075,7 @@
       const musicContainer = document.getElementById('musicPlaylist');
       musicContainer.innerHTML = `<div class="py-10 text-center text-xs" style="color: var(--text-secondary)"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Memuat daftar lagu musik...</div>`;
       try {
-        const songs = await searchYouTubeDirectV3(query, true);
-        currentMusicList = songs;
+        currentMusicList = await searchYouTubeDirectV3(query, true);
         renderMusicPlaylist();
       } catch (err) {
         musicContainer.innerHTML = `<div class="py-8 text-center text-xs text-rose-500">Gagal memuat lagu: ${err.message}</div>`;
@@ -1159,54 +1086,39 @@
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim();
       if (!q) return;
-      if (isMusicTabActive) {
-        loadMusicOnlyFeed(q + " official audio");
-      } else {
-        goHome(false);
-        loadYouTubeFeed(q);
-      }
+      if (isMusicTabActive) loadMusicOnlyFeed(q + " official audio");
+      else { goHome(false); loadYouTubeFeed(q); }
     }
 
     function renderAllViews() {
       const homeGrid = document.getElementById('homeGrid');
       const videoContainer = document.getElementById('videoPlaylist');
-      const musicContainer = document.getElementById('musicPlaylist');
 
-      homeGrid.innerHTML = currentVideos.map((v, idx) => `
-        <div onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' style="animation-delay: ${Math.min(idx * 45, 500)}ms" class="animate-card-in group cursor-pointer flex flex-col gap-2.5 glass-card rounded-3xl p-2.5">
+      homeGrid.innerHTML = currentVideos.map(v => `
+        <div onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="group cursor-pointer flex flex-col gap-2.5 glass-card rounded-3xl p-2.5">
           <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black/20">
             <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
-              <div class="w-11 h-11 rounded-full bg-white/90 text-[#7c69ef] flex items-center justify-center shadow-xl backdrop-blur-md">
-                <i class="fa-solid fa-play ml-0.5"></i>
-              </div>
-            </div>
-            <span class="absolute bottom-2 right-2 bg-black/65 backdrop-blur-md text-[11px] px-2 py-0.5 rounded-lg font-semibold text-white border border-white/15">${v.duration}</span>
+            <span class="absolute bottom-2 right-2 bg-black/65 backdrop-blur-md text-[11px] px-2 py-0.5 rounded-lg font-semibold text-white">${v.duration}</span>
           </div>
           <div class="px-1.5 pb-1">
-            <h3 class="text-sm font-bold line-clamp-2 leading-snug transition" style="color: var(--text-primary)">${v.title}</h3>
-            <p class="text-xs mt-1.5 flex items-center gap-1.5 truncate" style="color: var(--text-secondary)">
-              <i class="fa-solid fa-circle-check text-[10px]" style="color: var(--accent)"></i>
-              <span>${v.channel}</span>
-            </p>
+            <h3 class="text-sm font-bold line-clamp-2 leading-snug" style="color: var(--text-primary)">${v.title}</h3>
+            <p class="text-xs mt-1.5 truncate" style="color: var(--text-secondary)">${v.channel}</p>
           </div>
         </div>
       `).join('');
 
-      videoContainer.innerHTML = currentVideos.map(v => {
-        const isActive = activeVideoObj && v.id === activeVideoObj.id;
-        return `
-        <div onclick='playYouTubeVideo(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="flex gap-3 p-2 rounded-2xl cursor-pointer transition glass-card" style="${isActive ? 'border-color: var(--accent); background: var(--glass-hover);' : ''}">
+      videoContainer.innerHTML = currentVideos.map(v => `
+        <div onclick='playYouTubeVideo(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="flex gap-3 p-2 rounded-2xl cursor-pointer transition glass-card">
           <div class="relative w-32 sm:w-36 h-20 rounded-xl overflow-hidden shrink-0 bg-black/20">
             <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover" />
-            <span class="absolute bottom-1 right-1 bg-black/70 backdrop-blur-sm text-[10px] px-1.5 py-0.5 rounded-md font-semibold text-white">${v.duration}</span>
+            <span class="absolute bottom-1 right-1 bg-black/70 text-[10px] px-1.5 py-0.5 rounded-md font-semibold text-white">${v.duration}</span>
           </div>
           <div class="flex flex-col justify-center overflow-hidden">
-            <h3 class="text-xs sm:text-sm font-semibold line-clamp-2 leading-snug" style="color: ${isActive ? 'var(--accent)' : 'var(--text-primary)'}">${v.title}</h3>
+            <h3 class="text-xs sm:text-sm font-semibold line-clamp-2 leading-snug" style="color: var(--text-primary)">${v.title}</h3>
             <p class="text-[11px] truncate mt-1" style="color: var(--text-secondary)">${v.channel}</p>
           </div>
-        </div>`;
-      }).join('');
+        </div>
+      `).join('');
 
       renderMusicPlaylist();
     }
@@ -1214,10 +1126,10 @@
     function renderMusicPlaylist() {
       const musicContainer = document.getElementById('musicPlaylist');
       const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
-      musicContainer.innerHTML = list.map((v, idx) => {
+      musicContainer.innerHTML = list.map(v => {
         const isPlaying = activeVideoObj && activeVideoObj.id === v.id;
         return `
-        <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' style="animation-delay: ${Math.min(idx * 35, 400)}ms; ${isPlaying ? 'border-color: var(--accent); background: var(--glass-hover);' : ''}" class="animate-card-in glass-card p-2.5 rounded-2xl cursor-pointer flex items-center gap-3 group">
+        <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' style="${isPlaying ? 'border-color: var(--accent); background: var(--glass-hover);' : ''}" class="glass-card p-2.5 rounded-2xl cursor-pointer flex items-center gap-3 group">
           <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0">
             <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-black/40 flex items-center justify-center ${isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition">
@@ -1225,7 +1137,7 @@
             </div>
           </div>
           <div class="overflow-hidden flex-1">
-            <h4 class="font-bold text-xs sm:text-sm truncate transition" style="color: ${isPlaying ? 'var(--accent)' : 'var(--text-primary)'}">${v.title}</h4>
+            <h4 class="font-bold text-xs sm:text-sm truncate" style="color: ${isPlaying ? 'var(--accent)' : 'var(--text-primary)'}">${v.title}</h4>
             <p class="text-[11px] truncate mt-0.5" style="color: var(--text-secondary)">${v.channel}</p>
           </div>
           <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg shrink-0" style="color: var(--text-muted)">${v.duration}</span>
@@ -1233,13 +1145,10 @@
       }).join('');
     }
 
+    // ==================== 5. NAVIGASI & KONTROL PEMUTAR ====================
     function goHome(stopPlayback = false) {
       isMusicTabActive = false;
       document.getElementById('searchInput').placeholder = "Telusuri video atau musik tanpa iklan...";
-      if (stopPlayback) {
-        videoPlayer.pause();
-        syncAudio.pause();
-      }
       document.getElementById('homeSection').classList.remove('hidden');
       document.getElementById('watchSection').classList.add('hidden');
       document.getElementById('musicSection').classList.add('hidden');
@@ -1253,6 +1162,7 @@
 
     function openWatchView(video) {
       isMusicTabActive = false;
+      if (ytmPlayer && ytmPlayerReady && typeof ytmPlayer.pauseVideo === "function") ytmPlayer.pauseVideo();
       document.getElementById('homeSection').classList.add('hidden');
       document.getElementById('musicSection').classList.add('hidden');
       document.getElementById('watchSection').classList.remove('hidden');
@@ -1274,9 +1184,8 @@
         document.getElementById('tabMusicMobile').style.color = "var(--accent)";
         document.getElementById('tabHomeMobile').style.color = "var(--text-secondary)";
 
-        if (currentMusicList.length === 0) {
-          loadMusicOnlyFeed("lagu pop indonesia hits terbaru");
-        }
+        ensureYtmPlayerCreated();
+        if (currentMusicList.length === 0) loadMusicOnlyFeed("lagu pop indonesia hits terbaru");
       } else {
         goHome();
       }
@@ -1300,150 +1209,13 @@
       }
     }
 
-    async function fetchLyricsForSong(title, artist) {
-      const lyricsBox = document.getElementById('lyricsContentBox');
-      const badge = document.getElementById('lyricsSourceBadge');
-      lyricsBox.innerHTML = `<div class="py-8 text-center text-xs" style="color: var(--text-secondary)"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Mencari lirik lagu...</div>`;
-
-      let cleanSong = title;
-      let cleanSinger = artist;
-      if (title.includes(" - ")) {
-        const parts = title.split(" - ");
-        cleanSinger = parts[0].trim();
-        cleanSong = parts.slice(1).join(" - ").trim();
-      }
-      cleanSong = cleanSong.replace(/\(feat\..*?\)/gi, "").replace(/ft\..*/gi, "").trim();
-
-      // 1. Coba LRCLIB API (database lirik musik tercepat & akurat)
-      try {
-        const lrcRes = await fetch(`https://lrclib.net/api/search?track_name=${encodeURIComponent(cleanSong)}&artist_name=${encodeURIComponent(cleanSinger)}`);
-        if (lrcRes.ok) {
-          const lrcList = await lrcRes.json();
-          if (Array.isArray(lrcList) && lrcList.length > 0 && lrcList[0].plainLyrics) {
-            badge.textContent = `Lirik • ${lrcList[0].trackName || cleanSong}`;
-            lyricsBox.textContent = lrcList[0].plainLyrics;
-            return;
-          }
-        }
-      } catch (e) {}
-
-      // 2. Fallback pencarian umum LRCLIB
-      try {
-        const lrcRes2 = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(cleanSong + " " + cleanSinger)}`);
-        if (lrcRes2.ok) {
-          const lrcList2 = await lrcRes2.json();
-          if (Array.isArray(lrcList2) && lrcList2.length > 0 && lrcList2[0].plainLyrics) {
-            badge.textContent = `Lirik • ${lrcList2[0].trackName || cleanSong}`;
-            lyricsBox.textContent = lrcList2[0].plainLyrics;
-            return;
-          }
-        }
-      } catch (e) {}
-
-      // 3. Fallback Lyrics.ovh
-      try {
-        const ovhRes = await fetch(`https://api.lyrics.ovh/v1/${encodeURIComponent(cleanSinger)}/${encodeURIComponent(cleanSong)}`);
-        if (ovhRes.ok) {
-          const ovhData = await ovhRes.json();
-          if (ovhData && ovhData.lyrics) {
-            badge.textContent = `Lirik • ${cleanSong}`;
-            lyricsBox.textContent = ovhData.lyrics;
-            return;
-          }
-        }
-      } catch (e) {}
-
-      badge.textContent = "Lirik Belum Tersedia";
-      lyricsBox.innerHTML = `<div class="py-6 text-center text-xs space-y-2" style="color: var(--text-secondary)">
-        <p>Lirik untuk <b>${cleanSong}</b> belum ditemukan di database.</p>
-        <a href="https://www.google.com/search?q=lirik+${encodeURIComponent(cleanSong + ' ' + cleanSinger)}" target="_blank" class="inline-block px-3 py-1.5 rounded-xl font-semibold" style="background: var(--accent-soft); color: var(--accent)">Cari Lirik di Google</a>
-      </div>`;
-    }
-
-    function refreshCurrentLyrics() {
-      if (activeVideoObj) fetchLyricsForSong(activeVideoObj.title, activeVideoObj.channel);
-    }
-
-    async function playYouTubeVideo(video, preserveTime = 0, requestedQuality = null) {
+    function playYouTubeVideo(video) {
       activeVideoObj = video;
-      renderAllViews();
-      updateMediaSession(video);
-
-      const quality = parseInt(requestedQuality || document.getElementById('qualitySelect').value || "1080", 10);
-      const loader = document.getElementById('videoLoader');
-      const cleanWrapper = document.getElementById('cleanFrameWrapper');
-
-      loader.classList.remove('hidden');
       document.getElementById('currentVideoTitle').textContent = video.title;
-      document.getElementById('currentVideoMeta').textContent = `${video.channel} • Memuat kualitas ${quality}p...`;
-
-      audioPlayer.pause();
-      syncAudio.pause();
-
-      const streamData = await resolveDirectStreams(video.id);
-
-      if (streamData && streamData.availableQualities.length > 0) {
-        cleanWrapper.classList.add('hidden');
-        fallbackIframe.src = "";
-        videoPlayer.classList.remove('hidden');
-
-        const avail = streamData.availableQualities;
-        const chosenH = avail.find(h => h <= quality) || avail[avail.length - 1];
-        const chosen = streamData.videoByHeight[chosenH];
-
-        updateQualityDropdown(avail, chosenH);
-
-        hasSeparateAudio = !chosen.hasAudio && Boolean(streamData.bestAudio);
-        videoPlayer.src = chosen.url;
-        if (hasSeparateAudio) {
-          syncAudio.src = streamData.bestAudio;
-          syncAudio.load();
-        } else {
-          syncAudio.removeAttribute('src');
-        }
-
-        videoPlayer.load();
-        if (preserveTime > 0) {
-          videoPlayer.currentTime = preserveTime;
-          if (hasSeparateAudio) syncAudio.currentTime = preserveTime;
-        }
-        try { await videoPlayer.play(); } catch (e) {}
-
-        const resBadge = chosenH >= 2160 ? `${chosenH}p (4K)` : `${chosenH}p`;
-        document.getElementById('currentVideoMeta').textContent = `${video.channel} • Bebas Iklan • Resolusi Aktif: ${resBadge}`;
-      } else {
-        videoPlayer.pause();
-        videoPlayer.classList.add('hidden');
-        cleanWrapper.classList.remove('hidden');
-        fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
-        document.getElementById('currentVideoMeta').textContent = `${video.channel} • StreamHub Clean Player`;
-      }
-
-      loader.classList.add('hidden');
-    }
-
-    function changeQuality() {
-      if (!activeVideoObj) return;
-      const selectedQ = document.getElementById('qualitySelect').value;
-      playYouTubeVideo(activeVideoObj, videoPlayer.currentTime, selectedQ);
-    }
-
-    let musicModeType = "none"; // "html5" or "fallback"
-    let musicFallbackPlaying = false;
-
-    function setMasterPlayIcon(isPlaying) {
-      document.getElementById('ytmPlayPauseIcon').className = isPlaying ? "fa-solid fa-pause text-lg" : "fa-solid fa-play text-lg ml-0.5";
-    }
-
-    function activateMusicFallback(video) {
-      musicModeType = "fallback";
-      const fbFrame = document.getElementById('musicFallbackFrame');
-      audioPlayer.pause();
-      audioPlayer.classList.add('hidden');
-      fbFrame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`;
-      musicFallbackPlaying = true;
-      setMasterPlayIcon(true);
-      document.getElementById('musicStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Memutar lagu`;
+      document.getElementById('currentVideoMeta').textContent = `${video.channel} • StreamHub Clean Player`;
+      videoPlayer.classList.add('hidden');
+      document.getElementById('cleanFrameWrapper').classList.remove('hidden');
+      fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
     }
 
     function toggleMusicMasterPlay() {
@@ -1452,26 +1224,14 @@
         if (list.length > 0) playYouTubeMusic(list[0]);
         return;
       }
-      if (musicModeType === "html5") {
-        if (audioPlayer.paused) {
-          audioPlayer.play();
-          setMasterPlayIcon(true);
-        } else {
-          audioPlayer.pause();
+      if (ytmPlayer && ytmPlayerReady && typeof ytmPlayer.getPlayerState === "function") {
+        const state = ytmPlayer.getPlayerState();
+        if (state === YT.PlayerState.PLAYING) {
+          ytmPlayer.pauseVideo();
           setMasterPlayIcon(false);
-        }
-      } else {
-        const fbFrame = document.getElementById('musicFallbackFrame');
-        if (musicFallbackPlaying) {
-          fbFrame.src = "";
-          musicFallbackPlaying = false;
-          setMasterPlayIcon(false);
-          document.getElementById('musicStatus').textContent = "Dijeda";
         } else {
-          fbFrame.src = `https://www.youtube-nocookie.com/embed/${activeVideoObj.id}?autoplay=1&rel=0&playsinline=1`;
-          musicFallbackPlaying = true;
+          ytmPlayer.playVideo();
           setMasterPlayIcon(true);
-          document.getElementById('musicStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Memutar lagu`;
         }
       }
     }
@@ -1480,98 +1240,48 @@
       const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
       if (!list.length) return;
       const idx = list.findIndex(item => activeVideoObj && item.id === activeVideoObj.id);
-      const next = list[(idx + 1) % list.length];
-      playYouTubeMusic(next);
+      playYouTubeMusic(list[(idx + 1) % list.length]);
     }
 
     function playPrevSong() {
       const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
       if (!list.length) return;
       const idx = list.findIndex(item => activeVideoObj && item.id === activeVideoObj.id);
-      const prev = list[(idx - 1 + list.length) % list.length];
-      playYouTubeMusic(prev);
+      playYouTubeMusic(list[(idx - 1 + list.length) % list.length]);
     }
 
-    audioPlayer.addEventListener('ended', playNextSong);
-    audioPlayer.addEventListener('play', () => setMasterPlayIcon(true));
-    audioPlayer.addEventListener('pause', () => setMasterPlayIcon(false));
-
-    async function playYouTubeMusic(video) {
+    function playYouTubeMusic(video) {
       activeVideoObj = video;
       renderMusicPlaylist();
-      updateMediaSession(video);
-      videoPlayer.pause();
-      syncAudio.pause();
+      fallbackIframe.src = "";
 
-      const fbFrame = document.getElementById('musicFallbackFrame');
+      const totalSec = parseDurationToSeconds(video.duration);
+      updateSeekbarVisual(0, totalSec);
 
       document.getElementById('currentMusicTitle').textContent = video.title;
       document.getElementById('currentMusicArtist').textContent = video.channel;
       document.getElementById('musicThumb').src = video.thumb;
       document.getElementById('musicThumbBg').src = video.thumb;
-      document.getElementById('musicStatus').textContent = "Menyiapkan lagu...";
+      document.getElementById('musicStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span> Memuat lagu...`;
+
       fetchLyricsForSong(video.title, video.channel);
+      ensureYtmPlayerCreated();
 
-      const streamData = await resolveDirectStreams(video.id);
-      let candidateAudio = null;
-
-      if (streamData) {
-        if (streamData.bestAudio) {
-          candidateAudio = streamData.bestAudio;
-        } else if (streamData.availableQualities && streamData.availableQualities.length > 0) {
-          const lowestQ = streamData.availableQualities[streamData.availableQualities.length - 1];
-          const lowObj = streamData.videoByHeight[lowestQ];
-          if (lowObj && lowObj.url) candidateAudio = lowObj.url;
-        }
-      }
-
-      if (candidateAudio) {
-        musicModeType = "html5";
-        fbFrame.src = "";
-        audioPlayer.classList.remove('hidden');
-        audioPlayer.onerror = () => activateMusicFallback(video);
-        audioPlayer.src = candidateAudio;
-        try {
-          await audioPlayer.play();
-          setMasterPlayIcon(true);
-          document.getElementById('musicStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Audio HD (Layar mati aktif)`;
-        } catch (e) {
-          activateMusicFallback(video);
-        }
+      if (ytmPlayer && ytmPlayerReady && typeof ytmPlayer.loadVideoById === "function") {
+        ytmPlayer.loadVideoById(video.id);
+        ytmPlayer.playVideo();
+        setMasterPlayIcon(true);
       } else {
-        activateMusicFallback(video);
+        pendingVideoIdToPlay = video.id;
       }
     }
 
-    function toggleDownloadMenu() {
-      document.getElementById('downloadDropdown').classList.toggle('hidden');
-    }
-
-    async function triggerDownload(formatType, quality) {
+    function toggleDownloadMenu() { document.getElementById('downloadDropdown').classList.toggle('hidden'); }
+    function triggerDownload() {
       document.getElementById('downloadDropdown').classList.add('hidden');
-      if (!activeVideoObj) return alert("Pilih video atau lagu terlebih dahulu.");
-
-      const streamData = await resolveDirectStreams(activeVideoObj.id);
-      if (streamData) {
-        if (formatType === 'mp3' || formatType === 'm4a' || formatType === 'audio') {
-          const audioUrl = streamData.bestAudio || (streamData.availableQualities.length ? streamData.videoByHeight[streamData.availableQualities[0]].url : null);
-          if (audioUrl) return window.open(audioUrl, '_blank');
-        } else {
-          const targetH = parseInt(quality, 10);
-          const avail = streamData.availableQualities;
-          const chosenH = avail.find(h => h <= targetH) || avail[avail.length - 1];
-          const chosen = streamData.videoByHeight[chosenH];
-          if (chosen && chosen.url) return window.open(chosen.url, '_blank');
-        }
-      }
+      if (!activeVideoObj) return alert("Pilih lagu atau video terlebih dahulu.");
       window.open(`https://cobalt.tools/?u=${encodeURIComponent('https://www.youtube.com/watch?v=' + activeVideoObj.id)}`, '_blank');
     }
-
-    window.addEventListener('click', (e) => {
-      if (!e.target.closest('#downloadDropdown') && !e.target.closest('button[onclick="toggleDownloadMenu()"]')) {
-        document.getElementById('downloadDropdown').classList.add('hidden');
-      }
-    });
 
     loadYouTubeFeed("trending indonesia");
   </script>
