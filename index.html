@@ -313,13 +313,17 @@
     </div>
 
     <form onsubmit="handleSearch(event)" class="flex-1 max-w-lg flex glass-input rounded-full overflow-hidden">
-      <input id="searchInput" type="text" placeholder="Telusuri video atau musik tanpa iklan..." class="w-full bg-transparent px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none" style="color: var(--text-primary)" />
+      <input id="searchInput" type="text" placeholder="Telusuri video, musik, atau tempel link YouTube..." class="w-full bg-transparent px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm focus:outline-none" style="color: var(--text-primary)" />
       <button type="submit" class="px-3.5 sm:px-5 hover:opacity-80 transition border-l" style="border-color: var(--glass-border); color: var(--accent)">
         <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
       </button>
     </form>
 
     <div class="flex items-center gap-2 shrink-0">
+      <button onclick="openApiKeyModal()" title="Pengaturan API Key YouTube" class="glass-chip p-2 rounded-full text-xs hover:opacity-85 transition cursor-pointer" style="color: var(--text-secondary)">
+        <i class="fa-solid fa-key"></i>
+      </button>
+
       <button id="timeThemePill" onclick="cycleTimeTheme()" title="Klik untuk ganti nuansa waktu" class="glass-chip px-3 py-1.5 rounded-full text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer">
         <i id="timeThemeIcon" class="fa-solid fa-sun text-amber-400"></i>
         <span id="timeThemeLabel" class="hidden sm:inline">Pagi Cerah</span>
@@ -342,13 +346,24 @@
 
     <!-- 1. HALAMAN BERANDA -->
     <section id="homeSection" class="space-y-4">
-      <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="selectCategory(this, 'trending indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition">Semua</button>
-        <button onclick="selectCategory(this, 'musik indonesia terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Musik</button>
-        <button onclick="selectCategory(this, 'podcast indonesia terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Podcast</button>
-        <button onclick="selectCategory(this, 'teknologi & AI terbaru')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Teknologi</button>
-        <button onclick="selectCategory(this, 'video 4k ultra hd')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">4K Ultra HD</button>
-        <button onclick="selectCategory(this, 'live streaming berita indonesia')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Live</button>
+      <div class="flex items-center justify-between gap-2">
+        <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="selectCategory(this, 'trending indonesia', '0')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition">Semua</button>
+          <button onclick="selectCategory(this, 'musik indonesia terbaru', '10')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Musik</button>
+          <button onclick="selectCategory(this, 'podcast indonesia terbaru', '22')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Podcast</button>
+          <button onclick="selectCategory(this, 'teknologi & AI terbaru', '28')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Teknologi</button>
+          <button onclick="selectCategory(this, 'video 4k ultra hd', '24')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Hiburan & 4K</button>
+          <button onclick="selectCategory(this, 'berita indonesia hari ini', '25')" class="cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Berita</button>
+        </div>
+      </div>
+
+      <!-- Banner Status Mode Hemat Kuota jika aktif -->
+      <div id="quotaNoticeBanner" class="hidden glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-amber-500"></i>
+          <span id="quotaNoticeText" style="color: var(--text-secondary)">Mode Hemat Kuota Aktif: Menampilkan tayangan kurasi & chart populer tanpa batas harian.</span>
+        </div>
+        <button onclick="openApiKeyModal()" class="shrink-0 px-3 py-1 rounded-xl font-bold glass-chip-active text-[11px]">Ganti API Key</button>
       </div>
 
       <div id="homeLoader" class="hidden py-16 flex flex-col items-center justify-center gap-3" style="color: var(--text-secondary)">
@@ -453,7 +468,6 @@
             </button>
           </div>
 
-          <!-- KOTAK SPOTIFY CANVAS / SAMPUL ALBUM -->
           <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-3xl overflow-hidden shadow-2xl border bg-black group" style="border-color: var(--glass-border)">
             <img id="musicThumbBg" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-55 scale-125 pointer-events-none" />
 
@@ -474,7 +488,6 @@
             <p id="currentMusicArtist" class="text-xs sm:text-sm font-medium truncate" style="color: var(--accent)">Ikhlasul Qolbi, S.T. Music</p>
           </div>
 
-          <!-- GARIS PROGRESS INTERAKTIF (SEEKBAR) & PENUNJUK MENIT -->
           <div class="w-full space-y-1.5 pt-1">
             <div id="musicSeekTrack" onclick="handleSeekbarClick(event)" class="music-seek-track w-full">
               <div id="musicSeekFill" class="music-seek-fill">
@@ -487,7 +500,6 @@
             </div>
           </div>
 
-          <!-- Tombol Transport -->
           <div class="flex items-center justify-center gap-5">
             <button onclick="playPrevSong()" title="Lagu Sebelumnya" class="w-10 h-10 rounded-full glass-chip flex items-center justify-center hover:scale-105 active:scale-95 transition">
               <i class="fa-solid fa-backward-step text-sm" style="color: var(--text-primary)"></i>
@@ -547,6 +559,26 @@
     </section>
 
   </main>
+
+  <!-- MODAL PENGATURAN YOUTUBE API KEY -->
+  <div id="apiKeyModal" onclick="closeApiKeyModal()" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-lg flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="max-w-md w-full glass-panel rounded-3xl p-5 sm:p-6 space-y-4" style="background: var(--glass-bg-strong)">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold flex items-center gap-2" style="color: var(--text-primary)">
+          <i class="fa-solid fa-key" style="color: var(--accent)"></i> YouTube Data API v3 Key
+        </h3>
+        <button onclick="closeApiKeyModal()" class="w-8 h-8 rounded-full glass-chip flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></button>
+      </div>
+      <p class="text-xs leading-relaxed" style="color: var(--text-secondary)">
+        Kuota API gratis Google dibatasi <b>10.000 unit/hari</b> per API Key (reset setiap pukul 15.00 WIB). Tempel API Key baru dari Google Cloud Console di bawah jika ingin memperbarui kuota pencarian:
+      </p>
+      <input id="customApiKeyInput" type="text" placeholder="AIzaSy..." class="w-full glass-input rounded-2xl px-3.5 py-2.5 text-xs font-mono focus:outline-none" />
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button onclick="resetCustomApiKey()" class="glass-chip px-3.5 py-2 rounded-2xl text-xs font-semibold">Reset Default</button>
+        <button onclick="saveCustomApiKey()" class="glass-chip-active px-4 py-2 rounded-2xl text-xs font-bold">Simpan & Muat Ulang</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL ZOOM SAMPUL LAGU -->
   <div id="coverZoomModal" onclick="closeCoverZoom()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xl flex flex-col items-center justify-center p-5">
@@ -610,7 +642,7 @@
     </div>
   </div>
 
-  <!-- BOTTOM GLASS NAVIGATION BAR (HP - Tanpa Tombol PIP) -->
+  <!-- BOTTOM GLASS NAVIGATION BAR (HP) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 glass-nav border-t flex items-center justify-around py-2 px-4" style="border-color: var(--glass-border)">
     <button id="tabHomeMobile" onclick="goHome()" class="flex flex-col items-center gap-1 font-bold text-xs" style="color: var(--accent)">
       <i class="fa-solid fa-house text-base"></i>
@@ -663,8 +695,81 @@
     updateClockAndTheme();
     setInterval(updateClockAndTheme, 15000);
 
-    // ==================== 2. YOUTUBE API & STREAMING ENGINE ====================
-    const YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWfCfe1dTqtMXF2ieL8";
+    // ==================== 2. YOUTUBE API, CACHE & ANTI-QUOTA ENGINE ====================
+    const DEFAULT_YT_API_KEY = "AIzaSyAvdNnYbmYMPdaQqWfCfe1dTqtMXF2ieL8";
+    function getActiveApiKey() {
+      return localStorage.getItem("streamhub_custom_yt_key") || DEFAULT_YT_API_KEY;
+    }
+
+    function openApiKeyModal() {
+      document.getElementById('customApiKeyInput').value = localStorage.getItem("streamhub_custom_yt_key") || "";
+      document.getElementById('apiKeyModal').classList.remove('hidden');
+    }
+    function closeApiKeyModal() {
+      document.getElementById('apiKeyModal').classList.add('hidden');
+    }
+    function saveCustomApiKey() {
+      const val = document.getElementById('customApiKeyInput').value.trim();
+      if (val) localStorage.setItem("streamhub_custom_yt_key", val);
+      closeApiKeyModal();
+      document.getElementById('quotaNoticeBanner').classList.add('hidden');
+      loadYouTubeFeed("trending indonesia", "0");
+    }
+    function resetCustomApiKey() {
+      localStorage.removeItem("streamhub_custom_yt_key");
+      document.getElementById('customApiKeyInput').value = "";
+      closeApiKeyModal();
+      loadYouTubeFeed("trending indonesia", "0");
+    }
+
+    /* Kurasi Video & Musik Cadangan (Selalu jalan 100% walaupun kuota API Google 0) */
+    const CURATED_FALLBACK_VIDEOS = [
+      { id: "jfKfPfyJRdk", title: "lofi hip hop radio - beats to relax/study to", channel: "Lofi Girl", duration: "LIVE", thumb: "https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" },
+      { id: "4xDzrJKXOOY", title: "synthwave radio - beats to chill/game to", channel: "Lofi Girl", duration: "LIVE", thumb: "https://i.ytimg.com/vi/4xDzrJKXOOY/hqdefault.jpg" },
+      { id: "LXb3EKWsInQ", title: "COSTA RICA IN 4K 60fps HDR (Ultra HD)", channel: "Jacob + Katie Schwarz", duration: "05:14", thumb: "https://i.ytimg.com/vi/LXb3EKWsInQ/hqdefault.jpg" },
+      { id: "aqz-KE-bpKQ", title: "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film", channel: "Blender", duration: "10:35", thumb: "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg" },
+      { id: "ysz5S6PUM-U", title: "Relaxing Piano Music & Rain Sounds for Sleep and Study", channel: "Soothing Relaxation", duration: "03:02:15", thumb: "https://i.ytimg.com/vi/ysz5S6PUM-U/hqdefault.jpg" },
+      { id: "rUxyKA_-grg", title: "Coffee Shop Radio // 24/7 lofi hip-hop beats", channel: "STEEZYASFUCK", duration: "LIVE", thumb: "https://i.ytimg.com/vi/rUxyKA_-grg/hqdefault.jpg" },
+      { id: "21X5lGlDOfg", title: "NASA Live: Official Stream of NASA TV", channel: "NASA", duration: "LIVE", thumb: "https://i.ytimg.com/vi/21X5lGlDOfg/hqdefault.jpg" },
+      { id: "5qap5aO4i9A", title: "Chillhop Radio - jazzy & lofi hip hop beats", channel: "Chillhop Music", duration: "LIVE", thumb: "https://i.ytimg.com/vi/5qap5aO4i9A/hqdefault.jpg" }
+    ];
+
+    const CURATED_FALLBACK_MUSIC = [
+      { id: "kPa7bsKwL-c", title: "Die With A Smile", channel: "Lady Gaga & Bruno Mars", duration: "04:12", thumb: "https://i.ytimg.com/vi/kPa7bsKwL-c/hqdefault.jpg" },
+      { id: "ekr2nIex040", title: "APT.", channel: "ROSÉ & Bruno Mars", duration: "02:53", thumb: "https://i.ytimg.com/vi/ekr2nIex040/hqdefault.jpg" },
+      { id: "dQw4w9WgXcQ", title: "Never Gonna Give You Up", channel: "Rick Astley", duration: "03:33", thumb: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" },
+      { id: "JGwWNGJdvx8", title: "Shape of You", channel: "Ed Sheeran", duration: "04:24", thumb: "https://i.ytimg.com/vi/JGwWNGJdvx8/hqdefault.jpg" },
+      { id: "kJQP7kiw5Fk", title: "Despacito", channel: "Luis Fonsi ft. Daddy Yankee", duration: "04:42", thumb: "https://i.ytimg.com/vi/kJQP7kiw5Fk/hqdefault.jpg" },
+      { id: "OPf0YbXqDm0", title: "Uptown Funk", channel: "Mark Ronson ft. Bruno Mars", duration: "04:31", thumb: "https://i.ytimg.com/vi/OPf0YbXqDm0/hqdefault.jpg" },
+      { id: "09R8_2nJtjg", title: "Sugar", channel: "Maroon 5", duration: "05:02", thumb: "https://i.ytimg.com/vi/09R8_2nJtjg/hqdefault.jpg" },
+      { id: "RgKAFK5djSk", title: "See You Again", channel: "Wiz Khalifa ft. Charlie Puth", duration: "03:58", thumb: "https://i.ytimg.com/vi/RgKAFK5djSk/hqdefault.jpg" },
+      { id: "fRh_vgS2dFE", title: "Sorry", channel: "Justin Bieber", duration: "03:26", thumb: "https://i.ytimg.com/vi/fRh_vgS2dFE/hqdefault.jpg" },
+      { id: "7wtfhZwyrcc", title: "Believer", channel: "Imagine Dragons", duration: "03:37", thumb: "https://i.ytimg.com/vi/7wtfhZwyrcc/hqdefault.jpg" }
+    ];
+
+    function getCachedFeed(key) {
+      try {
+        const raw = localStorage.getItem("streamhub_cache_" + key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Date.now() - parsed.ts < 30 * 60 * 1000 && Array.isArray(parsed.data) && parsed.data.length > 0) {
+          return parsed.data;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function setCachedFeed(key, data) {
+      try {
+        localStorage.setItem("streamhub_cache_" + key, JSON.stringify({ ts: Date.now(), data }));
+      } catch (e) {}
+    }
+
+    function extractYouTubeVideoIdFromUrl(input) {
+      const m = (input || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
     let currentVideos = [];
     let currentMusicList = [];
     let activeVideoObj = null;
@@ -1062,7 +1167,7 @@
       if (activeVideoObj) fetchLyricsForSong(activeVideoObj.title, activeVideoObj.channel);
     }
 
-    // ==================== 4. YOUTUBE DATA V3 SEARCH & PLAYLIST ====================
+    // ==================== 4. YOUTUBE DATA V3 (HEMAT KUOTA 1 UNIT & FALLBACK) ====================
     function parseIsoDur(iso) {
       if (!iso || iso === "P0D") return "LIVE";
       const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
@@ -1102,46 +1207,103 @@
         .trim() || rawChannel;
     }
 
-    async function searchYouTubeDirectV3(query, musicOnly = false) {
-      const catParam = musicOnly ? "&videoCategoryId=10" : "";
-      const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=18&regionCode=ID${catParam}&q=${encodeURIComponent(query)}&key=${YT_API_KEY}`;
-      const sRes = await fetch(sUrl);
-      const sData = await sRes.json();
-      if (!sRes.ok) throw new Error((sData.error && sData.error.message) || "Gagal memuat YouTube API");
-      const items = sData.items || [];
-      const ids = items.map(i => i.id && i.id.videoId).filter(Boolean);
-
-      const durMap = {};
-      if (ids.length > 0) {
-        const vUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids.join(',')}&key=${YT_API_KEY}`;
-        const vRes = await fetch(vUrl);
-        if (vRes.ok) {
-          const vData = await vRes.json();
-          for (const v of (vData.items || [])) {
-            durMap[v.id] = parseIsoDur(v.contentDetails && v.contentDetails.duration);
-          }
-        }
-      }
-
-      return items.filter(i => i.id && i.id.videoId).map(i => {
-        const rawT = decodeHtmlEntities((i.snippet && i.snippet.title) || "YouTube Video");
-        const rawC = decodeHtmlEntities((i.snippet && i.snippet.channelTitle) || "YouTube Channel");
+    /* Endpoint videos?chart=mostPopular hanya memakan 1 unit kuota (100x lebih hemat dari search) */
+    async function fetchMostPopularLowQuota(categoryId = "0", musicOnly = false) {
+      const apiKey = getActiveApiKey();
+      const catParam = (categoryId && categoryId !== "0") ? `&videoCategoryId=${categoryId}` : (musicOnly ? "&videoCategoryId=10" : "");
+      const url = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&chart=mostPopular&regionCode=ID&maxResults=16${catParam}&key=${apiKey}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!res.ok) throw new Error((data.error && data.error.message) || "Quota exceeded");
+      return (data.items || []).map(v => {
+        const rawT = decodeHtmlEntities((v.snippet && v.snippet.title) || "YouTube Video");
+        const rawC = decodeHtmlEntities((v.snippet && v.snippet.channelTitle) || "YouTube Channel");
         return {
-          id: i.id.videoId,
+          id: v.id,
           title: musicOnly ? cleanMusicTitle(rawT) : rawT,
           channel: musicOnly ? cleanArtistName(rawC) : rawC,
-          duration: durMap[i.id.videoId] || "HD",
-          thumb: `https://i.ytimg.com/vi/${i.id.videoId}/hqdefault.jpg`
+          duration: parseIsoDur(v.contentDetails && v.contentDetails.duration),
+          thumb: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`
         };
       });
     }
 
-    function selectCategory(btnEl, query) {
+    async function searchYouTubeDirectV3(query, musicOnly = false, categoryId = "0") {
+      const cacheKey = `${musicOnly ? 'm' : 'v'}_${categoryId}_${query.toLowerCase()}`;
+      const cached = getCachedFeed(cacheKey);
+      if (cached) return cached;
+
+      const apiKey = getActiveApiKey();
+      const isDefaultBrowse = ["trending indonesia", "musik indonesia terbaru", "podcast indonesia terbaru", "teknologi & AI terbaru", "video 4k ultra hd", "berita indonesia hari ini", "lagu pop indonesia hits terbaru"].includes(query.toLowerCase());
+
+      // Jika browsing kategori default, langsung gunakan endpoint 1-unit (mostPopular) agar hemat kuota 100x lipat
+      if (isDefaultBrowse) {
+        try {
+          const popularItems = await fetchMostPopularLowQuota(categoryId, musicOnly);
+          if (popularItems.length > 0) {
+            setCachedFeed(cacheKey, popularItems);
+            return popularItems;
+          }
+        } catch (e) {}
+      }
+
+      // Untuk pencarian kustom user, coba endpoint search (100 unit)
+      try {
+        const catParam = musicOnly ? "&videoCategoryId=10" : "";
+        const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=16&regionCode=ID${catParam}&q=${encodeURIComponent(query)}&key=${apiKey}`;
+        const sRes = await fetch(sUrl);
+        const sData = await sRes.json();
+        if (!sRes.ok) throw new Error((sData.error && sData.error.message) || "Quota exceeded");
+
+        const items = sData.items || [];
+        const ids = items.map(i => i.id && i.id.videoId).filter(Boolean);
+        const durMap = {};
+        if (ids.length > 0) {
+          const vUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids.join(',')}&key=${apiKey}`;
+          const vRes = await fetch(vUrl);
+          if (vRes.ok) {
+            const vData = await vRes.json();
+            for (const v of (vData.items || [])) {
+              durMap[v.id] = parseIsoDur(v.contentDetails && v.contentDetails.duration);
+            }
+          }
+        }
+
+        const mapped = items.filter(i => i.id && i.id.videoId).map(i => {
+          const rawT = decodeHtmlEntities((i.snippet && i.snippet.title) || "YouTube Video");
+          const rawC = decodeHtmlEntities((i.snippet && i.snippet.channelTitle) || "YouTube Channel");
+          return {
+            id: i.id.videoId,
+            title: musicOnly ? cleanMusicTitle(rawT) : rawT,
+            channel: musicOnly ? cleanArtistName(rawC) : rawC,
+            duration: durMap[i.id.videoId] || "HD",
+            thumb: `https://i.ytimg.com/vi/${i.id.videoId}/hqdefault.jpg`
+          };
+        });
+        if (mapped.length > 0) {
+          setCachedFeed(cacheKey, mapped);
+          return mapped;
+        }
+      } catch (err) {
+        // Fallback otomatis saat kuota search habis: tampilkan banner hemat kuota + chart populer / kurasi
+        document.getElementById('quotaNoticeBanner').classList.remove('hidden');
+        try {
+          const fallbackPop = await fetchMostPopularLowQuota(categoryId, musicOnly);
+          if (fallbackPop.length > 0) return fallbackPop;
+        } catch (e2) {}
+      }
+
+      // Fallback terakhir jika seluruh kuota API Key habis (0 unit tersisa)
+      document.getElementById('quotaNoticeBanner').classList.remove('hidden');
+      return musicOnly ? CURATED_FALLBACK_MUSIC : CURATED_FALLBACK_VIDEOS;
+    }
+
+    function selectCategory(btnEl, query, categoryId = "0") {
       document.querySelectorAll('.cat-chip').forEach(el => {
         el.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition";
       });
       btnEl.className = "cat-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition";
-      loadYouTubeFeed(query);
+      loadYouTubeFeed(query, categoryId);
     }
 
     function selectMusicMood(btnEl, query) {
@@ -1152,39 +1314,46 @@
       loadMusicOnlyFeed(query);
     }
 
-    async function loadYouTubeFeed(query = "trending indonesia") {
+    async function loadYouTubeFeed(query = "trending indonesia", categoryId = "0") {
       const homeLoader = document.getElementById('homeLoader');
       const homeGrid = document.getElementById('homeGrid');
       homeLoader.classList.remove('hidden');
       homeGrid.innerHTML = "";
 
-      try {
-        currentVideos = await searchYouTubeDirectV3(query, false);
-        renderAllViews();
-      } catch (err) {
-        homeGrid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-rose-500">Error API: ${err.message}</div>`;
-      } finally {
-        homeLoader.classList.add('hidden');
-      }
+      currentVideos = await searchYouTubeDirectV3(query, false, categoryId);
+      renderAllViews();
+      homeLoader.classList.add('hidden');
     }
 
     async function loadMusicOnlyFeed(query = "lagu pop indonesia hits terbaru") {
       const musicContainer = document.getElementById('musicPlaylist');
       musicContainer.innerHTML = `<div class="py-10 text-center text-xs" style="color: var(--text-secondary)"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Memuat daftar lagu musik...</div>`;
-      try {
-        currentMusicList = await searchYouTubeDirectV3(query, true);
-        renderMusicPlaylist();
-      } catch (err) {
-        musicContainer.innerHTML = `<div class="py-8 text-center text-xs text-rose-500">Gagal memuat lagu: ${err.message}</div>`;
-      }
+      currentMusicList = await searchYouTubeDirectV3(query, true, "10");
+      renderMusicPlaylist();
     }
 
     function handleSearch(e) {
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim();
       if (!q) return;
+
+      // Jika pengguna menempelkan link YouTube langsung, langsung putar tanpa memakai kuota API!
+      const directId = extractYouTubeVideoIdFromUrl(q);
+      if (directId) {
+        const directItem = {
+          id: directId,
+          title: `YouTube Stream (${directId})`,
+          channel: "Direct Link Playback",
+          duration: "HD",
+          thumb: `https://i.ytimg.com/vi/${directId}/hqdefault.jpg`
+        };
+        if (isMusicTabActive) playYouTubeMusic(directItem);
+        else openWatchView(directItem);
+        return;
+      }
+
       if (isMusicTabActive) loadMusicOnlyFeed(q + " official audio");
-      else { goHome(false); loadYouTubeFeed(q); }
+      else { goHome(); loadYouTubeFeed(q, "0"); }
     }
 
     function renderAllViews() {
@@ -1222,7 +1391,7 @@
 
     function renderMusicPlaylist() {
       const musicContainer = document.getElementById('musicPlaylist');
-      const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
+      const list = currentMusicList.length > 0 ? currentMusicList : CURATED_FALLBACK_MUSIC;
       musicContainer.innerHTML = list.map(v => {
         const isPlaying = activeVideoObj && activeVideoObj.id === v.id;
         return `
@@ -1245,7 +1414,7 @@
     // ==================== 5. NAVIGASI & KONTROL PEMUTAR ====================
     function goHome() {
       isMusicTabActive = false;
-      document.getElementById('searchInput').placeholder = "Telusuri video atau musik tanpa iklan...";
+      document.getElementById('searchInput').placeholder = "Telusuri video, musik, atau tempel link YouTube...";
       document.getElementById('homeSection').classList.remove('hidden');
       document.getElementById('watchSection').classList.add('hidden');
       document.getElementById('musicSection').classList.add('hidden');
@@ -1270,7 +1439,7 @@
     function switchTab(tab) {
       if (tab === 'music') {
         isMusicTabActive = true;
-        document.getElementById('searchInput').placeholder = "Cari judul lagu atau penyanyi...";
+        document.getElementById('searchInput').placeholder = "Cari lagu atau tempel link lagu YouTube...";
         document.getElementById('homeSection').classList.add('hidden');
         document.getElementById('watchSection').classList.add('hidden');
         document.getElementById('musicSection').classList.remove('hidden');
@@ -1321,7 +1490,7 @@
 
     function toggleMusicMasterPlay() {
       if (!activeVideoObj) {
-        const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
+        const list = currentMusicList.length > 0 ? currentMusicList : CURATED_FALLBACK_MUSIC;
         if (list.length > 0) playYouTubeMusic(list[0]);
         return;
       }
@@ -1338,14 +1507,14 @@
     }
 
     function playNextSong() {
-      const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
+      const list = currentMusicList.length > 0 ? currentMusicList : CURATED_FALLBACK_MUSIC;
       if (!list.length) return;
       const idx = list.findIndex(item => activeVideoObj && item.id === activeVideoObj.id);
       playYouTubeMusic(list[(idx + 1) % list.length]);
     }
 
     function playPrevSong() {
-      const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
+      const list = currentMusicList.length > 0 ? currentMusicList : CURATED_FALLBACK_MUSIC;
       if (!list.length) return;
       const idx = list.findIndex(item => activeVideoObj && item.id === activeVideoObj.id);
       playYouTubeMusic(list[(idx - 1 + list.length) % list.length]);
@@ -1510,7 +1679,7 @@
       }
     });
 
-    loadYouTubeFeed("trending indonesia");
+    loadYouTubeFeed("trending indonesia", "0");
   </script>
 </body>
 </html>
