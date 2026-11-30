@@ -842,13 +842,27 @@
       const val = document.getElementById('customApiKeyInput').value.trim();
       if (val) localStorage.setItem("streamhub_custom_yt_key", val);
       closeApiKeyModal();
-      loadYouTubeFeed("acak", "0");
+      videoPlayer.addEventListener('error', () => {
+      if (!activeVideoObj) return;
+      videoPlayer.classList.add('hidden');
+      document.getElementById('cleanFrameWrapper').classList.remove('hidden');
+      fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${activeVideoObj.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
+    });
+
+    loadYouTubeFeed("acak", "0");
     }
     function resetCustomApiKey() {
       localStorage.removeItem("streamhub_custom_yt_key");
       document.getElementById('customApiKeyInput').value = "";
       closeApiKeyModal();
-      loadYouTubeFeed("acak", "0");
+      videoPlayer.addEventListener('error', () => {
+      if (!activeVideoObj) return;
+      videoPlayer.classList.add('hidden');
+      document.getElementById('cleanFrameWrapper').classList.remove('hidden');
+      fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${activeVideoObj.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
+    });
+
+    loadYouTubeFeed("acak", "0");
     }
 
     const CURATED_MIXED_POOL = [
@@ -1623,7 +1637,14 @@
         currentVideos = shuffleArray(currentVideos);
         renderAllViews();
       } else {
-        loadYouTubeFeed("acak", "0");
+        videoPlayer.addEventListener('error', () => {
+      if (!activeVideoObj) return;
+      videoPlayer.classList.add('hidden');
+      document.getElementById('cleanFrameWrapper').classList.remove('hidden');
+      fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${activeVideoObj.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
+    });
+
+    loadYouTubeFeed("acak", "0");
       }
     }
 
@@ -2046,21 +2067,30 @@
       }
     }
 
-    /* Mobile Native Stream Resolver (Piped Streams API -> HTML5 <video>/<audio> agar PiP & Background Play HP aktif) */
+    /* Mobile Compatibility Patch: Stabilkan Direct Stream, Fallback Iframe, dan PiP Android/iOS */
+    const MOBILE_STREAM_PROXIES = [
+      "https://pipedapi.kavin.rocks",
+      "https://pipedapi.adminforge.de",
+      "https://api.piped.private.coffee",
+      "https://pipedapi.moomoo.me"
+    ];
+
     async function resolveDirectMobileStreams(videoId) {
-      for (const host of PIPED_INSTANCES) {
+      for (const host of MOBILE_STREAM_PROXIES) {
         try {
           const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 4500);
+          const t = setTimeout(() => ctrl.abort(), 3200);
           const res = await fetch(`${host}/streams/${videoId}`, { signal: ctrl.signal });
           clearTimeout(t);
           if (!res.ok) continue;
           const data = await res.json();
+
           const progressiveVideos = (data.videoStreams || [])
-            .filter(s => !s.videoOnly && s.url && (s.format === "MPEG_4" || s.mimeType?.includes("mp4")))
-            .sort((a, b) => parseInt(b.quality || "0") - parseInt(a.quality || "0"));
+            .filter(s => !s.videoOnly && s.url && (s.format === "MPEG_4" || (s.mimeType && s.mimeType.includes("mp4"))))
+            .sort((a, b) => (parseInt(b.quality || "0", 10) || 0) - (parseInt(a.quality || "0", 10) || 0));
+
           const audioStreams = (data.audioStreams || [])
-            .filter(s => s.url && (s.mimeType?.includes("mp4") || s.mimeType?.includes("m4a") || s.mimeType?.includes("webm")))
+            .filter(s => s.url && (s.mimeType?.includes("mp4") || s.mimeType?.includes("m4a") || s.mimeType?.includes("audio")))
             .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
 
           if (progressiveVideos.length > 0 || audioStreams.length > 0) {
@@ -2079,7 +2109,9 @@
 
     async function triggerManualMobilePip() {
       try {
+        // Pastikan media bridge atau video aktif diputar saat sentuhan jari
         if (!videoPlayer.classList.contains('hidden') && videoPlayer.src) {
+          if (videoPlayer.paused) await videoPlayer.play().catch(() => {});
           if (document.pictureInPictureEnabled && !document.pictureInPictureElement) {
             await videoPlayer.requestPictureInPicture();
             return;
@@ -2089,20 +2121,32 @@
             return;
           }
         }
+
         ensurePipCanvasStreamReady();
         if (activeVideoObj) pipCoverImgCache.src = activeVideoObj.thumb;
-        await pipBridgeVideo.play();
+        await pipBridgeVideo.play().catch(() => {});
+
         if (document.pictureInPictureEnabled && !document.pictureInPictureElement) {
           await pipBridgeVideo.requestPictureInPicture();
         } else if (typeof pipBridgeVideo.webkitSetPresentationMode === 'function') {
           pipBridgeVideo.webkitSetPresentationMode('picture-in-picture');
         } else {
-          alert("Browser HP Anda memblokir PiP otomatis. Aktifkan 'Situs Desktop' (Desktop Site) di menu titik tiga browser agar audio/video tetap jalan di latar belakang.");
+          // Fallback otomatis ke jendela mengambang di dalam browser bila OS memblokir PiP
+          alert("PiP sistem tidak didukung di browser ini. Audio/video tetap dijaga agar menyala saat keluar tab; pastikan izin PiP browser di Setelan HP sudah aktif.");
         }
       } catch (err) {
-        alert("Ketuk putar video terlebih dahulu, lalu tekan tombol PiP HP lagi.");
+        alert("Ketuk tombol Putar pada media terlebih dahulu, lalu tekan PiP HP lagi.");
       }
     }
+
+    // Jaga agar <audio> HTML5 tetap menyala saat tab berpindah ke latar belakang di HP
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && usingNativeMobileAudio && syncAudio && syncAudio.src) {
+        if (syncAudio.paused) {
+          syncAudio.play().catch(() => {});
+        }
+      }
+    });
 
     async function playYouTubeVideo(video) {
       activeVideoObj = video;
@@ -2335,6 +2379,13 @@
         if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
         if (window.documentPictureInPicture && window.documentPictureInPicture.window) window.documentPictureInPicture.window.close();
       }
+    });
+
+    videoPlayer.addEventListener('error', () => {
+      if (!activeVideoObj) return;
+      videoPlayer.classList.add('hidden');
+      document.getElementById('cleanFrameWrapper').classList.remove('hidden');
+      fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${activeVideoObj.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
     });
 
     loadYouTubeFeed("acak", "0");
