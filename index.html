@@ -12,11 +12,10 @@
   <script src="https://www.youtube.com/iframe_api"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Raleway:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
     :root {
-      /* Monopo Saigon Design Tokens */
       --color-obsidian: #000000;
       --color-paper: #ffffff;
       --color-inkstone: #181818;
@@ -24,12 +23,9 @@
       --color-slate-pill: #636363;
       --color-ash-mist: #9a9a9a;
       --color-pewter: #808080;
-      --color-iridescent-fade: #a02d25;
       --gradient-iridescent-fade: linear-gradient(125deg, rgb(160, 224, 171) 0%, rgb(255, 172, 46) 48%, rgb(165, 45, 37) 100%);
-
       --font-roobert: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-raleway: 'Raleway', ui-sans-serif, system-ui, sans-serif;
-
       --ease-patient: cubic-bezier(0.19, 1, 0.22, 1);
     }
 
@@ -45,15 +41,10 @@
       margin: 0;
     }
 
-    /* Editorial Sharp Surfaces (0px radius, zero elevation shadows) */
+    /* Sharp Editorial Surfaces (0px radius, zero drop-shadows) */
     .mono-surface {
       background-color: var(--color-paper);
       border: 1px solid var(--color-obsidian);
-      border-radius: 0px;
-    }
-    .mono-surface-muted {
-      background-color: var(--color-paper);
-      border: 1px solid rgba(0, 0, 0, 0.16);
       border-radius: 0px;
     }
     .mono-input {
@@ -68,7 +59,7 @@
       border-bottom-color: var(--color-felt-gray);
     }
 
-    /* Ghost Pill Buttons (75px radius exclusive for buttons & tags) */
+    /* Ghost & Filled Pill Buttons (75px radius exclusive for buttons & tags) */
     .ghost-pill-light {
       background: transparent;
       border: 1px solid var(--color-obsidian);
@@ -77,31 +68,32 @@
       padding: 9px 24px;
       font-size: 12px;
       font-weight: 400;
-      letter-spacing: 0px;
-      transition: transform 0.8s var(--ease-patient), letter-spacing 0.8s var(--ease-patient), opacity 0.4s ease;
+      transition: transform 0.8s var(--ease-patient), letter-spacing 0.8s var(--ease-patient), background-color 0.5s ease, color 0.5s ease;
     }
     .ghost-pill-light:hover {
       letter-spacing: 0.4px;
-      opacity: 0.68;
+      background-color: var(--color-obsidian);
+      color: var(--color-paper);
     }
 
     .ghost-pill-dark {
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       color: var(--color-paper);
       border-radius: 75px;
-      padding: 9px 24px;
+      padding: 10px 26px;
       font-size: 12px;
       font-weight: 400;
-      transition: transform 0.8s var(--ease-patient), letter-spacing 0.8s var(--ease-patient), border-color 0.4s ease;
+      transition: transform 0.8s var(--ease-patient), letter-spacing 0.8s var(--ease-patient), background-color 0.5s ease, color 0.5s ease;
     }
     .ghost-pill-dark:hover {
-      border-color: var(--color-paper);
+      background-color: var(--color-paper);
+      color: var(--color-obsidian);
       letter-spacing: 0.4px;
     }
 
     .filled-neutral-pill {
-      background: rgba(55, 55, 55, 0.88);
+      background: #2b2b2b;
       border: 1px solid var(--color-obsidian);
       color: var(--color-paper);
       border-radius: 75px;
@@ -111,88 +103,125 @@
       transition: transform 0.8s var(--ease-patient), opacity 0.4s ease;
     }
     .filled-neutral-pill:hover {
-      opacity: 0.85;
+      opacity: 0.84;
     }
 
-    /* Underline-Free Text Links (0px radius) */
+    /* Underline-Free Text Links */
     .nav-text-link {
       background: transparent;
       border: 0;
       border-radius: 0px;
       font-size: 12px;
       font-weight: 400;
-      line-height: 1.19;
+      line-height: 1.25;
       text-decoration: none;
       transition: opacity 0.4s ease, transform 0.8s var(--ease-patient);
     }
     .nav-text-link:hover {
-      opacity: 0.5;
+      opacity: 0.55;
     }
 
-    /* Iridescent Hero / Media Atmosphere (The ONLY chromatic element) */
+    /* Iridescent Liquid Atmosphere (Hero & Canvas Chamber) */
     .iridescent-backdrop {
       background: var(--gradient-iridescent-fade);
-      background-size: 200% 200%;
-      animation: moltenLightFlow 16s ease-in-out infinite alternate;
+      background-size: 240% 240%;
+      animation: moltenLightFlow 14s ease-in-out infinite alternate;
     }
     @keyframes moltenLightFlow {
-      0% { background-position: 0% 30%; filter: contrast(1.04) brightness(0.92); }
-      50% { background-position: 60% 70%; filter: contrast(1.1) brightness(0.86); }
-      100% { background-position: 100% 20%; filter: contrast(1.05) brightness(0.9); }
+      0% { background-position: 0% 25%; filter: contrast(1.03) brightness(0.92); }
+      50% { background-position: 55% 80%; filter: contrast(1.08) brightness(0.87); }
+      100% { background-position: 100% 15%; filter: contrast(1.04) brightness(0.91); }
     }
 
-    /* Rotating Scroll Indicator SVG */
+    /* Patient Editorial Entrance Animations */
+    @keyframes editorialRevealUp {
+      0% {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-reveal {
+      animation: editorialRevealUp 1.1s var(--ease-patient) both;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    /* Hero Text Breath & Subtle Float */
+    @keyframes heroTitleBreathe {
+      0%, 100% { transform: translateY(0px); letter-spacing: -0.01em; }
+      50% { transform: translateY(-4px); letter-spacing: 0.01em; }
+    }
+    .hero-breathe {
+      animation: heroTitleBreathe 8s var(--ease-patient) infinite;
+    }
+
+    /* Rotating Scroll Badge */
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
     .rotating-badge {
-      animation: spinSlow 24s linear infinite;
+      animation: spinSlow 22s linear infinite;
     }
 
-    /* Editorial Whisper Motion for Album Cover */
+    /* Album Cover Smooth Glide */
     @keyframes coverGlide {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+      50% { transform: scale(1.035); }
     }
     .cover-playing {
-      animation: coverGlide 6s var(--ease-patient) infinite;
+      animation: coverGlide 5.5s var(--ease-patient) infinite;
     }
 
-    /* Monochrome Synced Lyrics */
+    /* Track Row Hover Slide */
+    .track-row-glide {
+      transition: transform 0.7s var(--ease-patient), background-color 0.4s ease;
+    }
+    .track-row-glide:hover {
+      transform: translateX(6px);
+      background-color: rgba(0, 0, 0, 0.025);
+    }
+
+    /* Synced Lyrics Lines */
     .lyric-line {
-      transition: transform 0.9s var(--ease-patient), color 0.4s ease, opacity 0.4s ease;
+      transition: transform 0.85s var(--ease-patient), color 0.4s ease, opacity 0.4s ease, border-color 0.4s ease;
       opacity: 0.36;
       color: var(--color-felt-gray);
       transform-origin: left center;
       cursor: pointer;
-      padding: 8px 0;
+      padding: 9px 0;
       border-bottom: 1px solid rgba(0, 0, 0, 0.06);
       border-radius: 0px;
     }
     .lyric-line:hover {
-      opacity: 0.78;
+      opacity: 0.8;
       color: var(--color-obsidian);
+      transform: translateX(4px);
     }
     .lyric-line-active {
       opacity: 1 !important;
       color: var(--color-obsidian) !important;
-      font-weight: 400;
-      transform: translateX(8px);
+      font-weight: 500;
+      transform: translateX(10px);
       border-bottom: 1px solid var(--color-obsidian);
     }
 
-    /* Monochrome Hairline Seekbar */
+    /* Hairline Seekbar */
     .music-seek-track {
       position: relative;
       height: 2px;
       border-radius: 0px;
-      background: rgba(0, 0, 0, 0.18);
+      background: rgba(0, 0, 0, 0.16);
       cursor: pointer;
-      transition: height 0.4s ease;
+      transition: height 0.35s var(--ease-patient);
     }
     .music-seek-track:hover {
-      height: 4px;
+      height: 5px;
     }
     .music-seek-fill {
       height: 100%;
@@ -207,8 +236,8 @@
       right: -5px;
       top: 50%;
       transform: translateY(-50%) scale(0);
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 75px;
       background: var(--color-obsidian);
       transition: transform 0.4s var(--ease-patient);
@@ -217,13 +246,13 @@
       transform: translateY(-50%) scale(1);
     }
 
-    /* Project Row Image Glide */
+    /* Editorial Card Image Hover */
     .editorial-media-img {
       border-radius: 0px;
-      transition: transform 1.25s var(--ease-patient), filter 0.8s var(--ease-patient);
+      transition: transform 1.25s var(--ease-patient);
     }
     .group:hover .editorial-media-img {
-      transform: scale(1.02);
+      transform: scale(1.03);
     }
 
     ::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -235,100 +264,96 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased pb-24 md:pb-16">
 
-  <!-- TOP NAVIGATION BAR (Monopo Saigon 66px transparent header) -->
-  <header class="sticky top-0 z-50 h-[66px] px-5 sm:px-10 flex items-center justify-between bg-white/85 backdrop-blur-md border-b border-black/10">
-    <!-- Top-Left Wordmark -->
-    <div onclick="goHome()" class="cursor-pointer select-none flex items-center gap-3">
-      <span class="text-[16px] font-normal tracking-tight text-black">ikhlasul qolbi, s.t.</span>
-      <span class="hidden sm:inline text-[11px] text-[#6d6d6d]">— streamhub</span>
+  <!-- HEADER NAVIGASI ATAS -->
+  <header class="sticky top-0 z-50 h-[66px] px-5 sm:px-10 flex items-center justify-between bg-white/90 backdrop-blur-md border-b border-black/10">
+    <div onclick="goHome()" class="cursor-pointer select-none flex items-center gap-2.5">
+      <span class="text-[16px] font-medium tracking-tight text-black">ikhlasul qolbi, s.t.</span>
+      <span class="hidden sm:inline text-[11px] text-[#6d6d6d]">— ruang media</span>
     </div>
 
-    <!-- Center Inline Search Input (0px underline only) -->
     <form onsubmit="handleSearch(event)" class="flex-1 max-w-xs sm:max-w-sm mx-4 flex items-center mono-input pb-1">
-      <input id="searchInput" type="text" placeholder="Search archive / audio..." class="w-full bg-transparent text-[12px] font-normal focus:outline-none placeholder-[#9a9a9a]" />
+      <input id="searchInput" type="text" placeholder="Cari video, lagu, atau artis..." class="w-full bg-transparent text-[12px] font-normal focus:outline-none placeholder-[#9a9a9a]" />
       <button type="submit" class="text-[11px] uppercase tracking-wider text-black hover:opacity-50 transition pl-2">
-        Find
+        Cari
       </button>
     </form>
 
-    <!-- Right-Aligned Underline-Free Menu Links -->
     <nav class="hidden md:flex items-center gap-7">
       <button id="tabHomeDesktop" onclick="goHome()" class="nav-text-link uppercase tracking-wider font-semibold text-black">
-        WORK / VIDEO
+        Karya & Video
       </button>
       <button id="tabMusicDesktop" onclick="switchTab('music')" class="nav-text-link uppercase tracking-wider text-[#6d6d6d]">
-        SOUND / MUSIC
+        Ruang Musik
       </button>
       <span id="liveClockText" class="text-[11px] font-mono text-[#6d6d6d]">00:00</span>
     </nav>
   </header>
 
-  <!-- MAIN EDITORIAL CONTAINER (max-width: 1078px, 46px section gap) -->
+  <!-- KONTEN UTAMA -->
   <main class="flex-1 max-w-[1078px] w-full mx-auto px-5 sm:px-8 pt-8 sm:pt-12 space-y-[46px]">
 
-    <!-- 1. BERANDA / EDITORIAL GALLERY -->
+    <!-- 1. BERANDA GALERI EDITORIAL -->
     <section id="homeSection" class="space-y-[46px]">
-      <!-- IRIDESCENT HERO CHAMBER (The singular chromatic moment on the page) -->
-      <div class="relative w-full min-h-[290px] sm:min-h-[360px] iridescent-backdrop flex flex-col justify-between p-6 sm:p-10 text-white overflow-hidden">
-        <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-white/85">
-          <span>EDITORIAL ARCHIVE · AD-FREE</span>
-          <span>EDITION 2026</span>
+      <!-- HERO CHAMBER CAIR BERKILAU -->
+      <div class="animate-reveal relative w-full min-h-[290px] sm:min-h-[360px] iridescent-backdrop flex flex-col justify-between p-6 sm:p-10 text-white overflow-hidden">
+        <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-white/90">
+          <span>ARSIP EDITORIAL · BEBAS IKLAN</span>
+          <span>EDISI 2026</span>
         </div>
 
         <div class="my-auto py-6">
-          <h1 style="font-family: var(--font-raleway);" class="text-[44px] sm:text-[78px] font-light leading-[0.95] tracking-normal text-white">
-            Silence,<br/>Unbound.
+          <h1 style="font-family: var(--font-raleway);" class="hero-breathe text-[42px] sm:text-[74px] font-light leading-[0.98] tracking-normal text-white">
+            Hening,<br/>Tanpa Batas.
           </h1>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <!-- Bottom-Left Rotating Scroll Indicator SVG -->
           <div class="flex items-center gap-3">
             <svg class="w-12 h-12 rotating-badge text-white" viewBox="0 0 100 100">
               <defs>
                 <path id="circlePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
               </defs>
-              <text fill="currentColor" font-size="10.5" letter-spacing="2.4">
-                <textPath href="#circlePath">SCROLL DOWN · SCROLL DOWN · </textPath>
+              <text fill="currentColor" font-size="9.8" letter-spacing="2.1">
+                <textPath href="#circlePath">GULIR KE BAWAH · JELAJAHI · </textPath>
               </text>
             </svg>
-            <span class="text-[11px] text-white/80 hidden sm:inline">Curated visual & audio stream</span>
+            <span class="text-[12px] text-white/90 hidden sm:inline">Kurasi tayangan visual & audio jernih</span>
           </div>
 
           <button onclick="switchTab('music')" class="ghost-pill-dark cursor-pointer">
-            Enter Sound Room →
+            Masuk Ruang Musik →
           </button>
         </div>
       </div>
 
-      <!-- Filter Tags (75px pill radius exclusively) -->
-      <div id="categoryChips" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="selectCategory(this, 'trending indonesia')" class="cat-chip shrink-0 filled-neutral-pill">All Works</button>
-        <button onclick="selectCategory(this, 'musik indonesia terbaru')" class="cat-chip shrink-0 ghost-pill-light">Music</button>
-        <button onclick="selectCategory(this, 'podcast indonesia terbaru')" class="cat-chip shrink-0 ghost-pill-light">Dialogue</button>
-        <button onclick="selectCategory(this, 'teknologi & AI terbaru')" class="cat-chip shrink-0 ghost-pill-light">Technology</button>
-        <button onclick="selectCategory(this, 'video 4k ultra hd')" class="cat-chip shrink-0 ghost-pill-light">4K Cinema</button>
-        <button onclick="selectCategory(this, 'live streaming berita indonesia')" class="cat-chip shrink-0 ghost-pill-light">Live Broadcast</button>
+      <!-- Filter Kategori (Pil 75px) -->
+      <div id="categoryChips" class="animate-reveal delay-1 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="selectCategory(this, 'trending indonesia')" class="cat-chip shrink-0 filled-neutral-pill">Semua Tayangan</button>
+        <button onclick="selectCategory(this, 'musik indonesia terbaru')" class="cat-chip shrink-0 ghost-pill-light">Musik</button>
+        <button onclick="selectCategory(this, 'podcast indonesia terbaru')" class="cat-chip shrink-0 ghost-pill-light">Siniar & Dialog</button>
+        <button onclick="selectCategory(this, 'teknologi & AI terbaru')" class="cat-chip shrink-0 ghost-pill-light">Teknologi</button>
+        <button onclick="selectCategory(this, 'video 4k ultra hd')" class="cat-chip shrink-0 ghost-pill-light">Sinema 4K</button>
+        <button onclick="selectCategory(this, 'live streaming berita indonesia')" class="cat-chip shrink-0 ghost-pill-light">Siaran Langsung</button>
       </div>
 
       <div id="homeLoader" class="hidden py-16 flex flex-col items-start justify-center gap-2 text-[#6d6d6d]">
-        <span class="text-[12px] uppercase tracking-widest">Loading editorial index...</span>
+        <span class="text-[12px] uppercase tracking-widest">Menyiapkan indeks tayangan...</span>
       </div>
 
-      <!-- Editorial Asymmetric Project List / Grid (0px radius, zero shadow, image + title below) -->
+      <!-- Grid Karya Video -->
       <div id="homeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-[46px]"></div>
     </section>
 
     <!-- 2. HALAMAN PEMUTAR VIDEO -->
     <section id="watchSection" class="hidden space-y-[46px]">
-      <div class="flex items-center justify-between border-b border-black/15 pb-4">
+      <div class="animate-reveal flex items-center justify-between border-b border-black/15 pb-4">
         <button onclick="goHome()" class="ghost-pill-light">
-          ← Back to Index
+          ← Kembali ke Beranda
         </button>
-        <span class="text-[11px] uppercase tracking-widest text-[#6d6d6d]">Monochrome Cinema Player</span>
+        <span class="text-[11px] uppercase tracking-widest text-[#6d6d6d]">Pemutar Sinema Bersih</span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="animate-reveal delay-1 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-8 space-y-6">
           <div id="playerContainer" class="relative bg-black aspect-video w-full overflow-hidden">
             <video id="mainVideoPlayer" class="w-full h-full bg-black object-contain" controls autoplay playsinline webkit-playsinline></video>
@@ -342,13 +367,13 @@
           <div class="space-y-4 pt-2">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div class="space-y-1.5 max-w-xl">
-                <h1 id="currentVideoTitle" class="text-[24px] sm:text-[32px] font-light leading-[1.15] text-black">Judul Video</h1>
-                <p id="currentVideoMeta" class="text-[12px] text-[#6d6d6d]">Channel • Clean Stream</p>
+                <h1 id="currentVideoTitle" class="text-[22px] sm:text-[30px] font-light leading-[1.2] text-black">Judul Video</h1>
+                <p id="currentVideoMeta" class="text-[12px] text-[#6d6d6d]">Kanal • Tayangan Bebas Iklan</p>
               </div>
 
               <div class="relative">
                 <button onclick="toggleDownloadMenu()" class="ghost-pill-light">
-                  Export Media ↓
+                  Unduh Media ↓
                 </button>
                 <div id="downloadDropdown" class="hidden absolute right-0 mt-2 w-52 mono-surface p-2 z-40 space-y-1">
                   <button onclick="triggerDownload('mp4', '1080')" class="w-full text-left px-3 py-2 text-[12px] hover:bg-black hover:text-white transition flex items-center justify-between">
@@ -356,7 +381,7 @@
                     <span class="text-[10px]">MP4</span>
                   </button>
                   <button onclick="triggerDownload('mp3', 'audio')" class="w-full text-left px-3 py-2 text-[12px] hover:bg-black hover:text-white transition flex items-center justify-between">
-                    <span>Audio Track</span>
+                    <span>Audio Musik</span>
                     <span class="text-[10px]">MP3</span>
                   </button>
                 </div>
@@ -365,78 +390,76 @@
           </div>
         </div>
 
-        <!-- Next Works List -->
+        <!-- Daftar Video Berikutnya -->
         <div class="lg:col-span-4 space-y-4 border-t lg:border-t-0 lg:border-l border-black/15 pt-6 lg:pt-0 lg:pl-8">
           <div class="flex items-center justify-between">
-            <h2 class="text-[11px] uppercase tracking-widest text-[#6d6d6d]">Next Sequence</h2>
-            <span class="text-[11px] text-[#6d6d6d]">Select</span>
+            <h2 class="text-[11px] uppercase tracking-widest text-[#6d6d6d]">Tayangan Berikutnya</h2>
+            <span class="text-[11px] text-[#6d6d6d]">Pilih</span>
           </div>
           <div id="videoPlaylist" class="space-y-5 lg:max-h-[560px] lg:overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
 
-    <!-- 3. TAB MUSIK (SOUND ROOM: SPOTIFY CANVAS + SEEKBAR + LIRIK SINKRON) -->
+    <!-- 3. RUANG MUSIK (CANVAS, SEEKBAR INTERAKTIF & LIRIK SINKRON) -->
     <section id="musicSection" class="hidden space-y-[46px]">
-      <!-- Editorial Section Header (Whisper Weight 300) -->
-      <div class="border-b border-black/15 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="animate-reveal border-b border-black/15 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p class="text-[11px] uppercase tracking-widest text-[#6d6d6d] mb-2">AUDIO ARCHIVE · CANVAS & LYRICS</p>
-          <h2 class="text-[39px] sm:text-[54px] font-light leading-[1.05] text-black">Sound Room</h2>
+          <p class="text-[11px] uppercase tracking-widest text-[#6d6d6d] mb-2">ARSIP AUDIO · CANVAS & LIRIK SINKRON</p>
+          <h2 class="text-[39px] sm:text-[54px] font-light leading-[1.05] text-black">Ruang Musik</h2>
         </div>
 
-        <!-- Mood Pills (75px radius) -->
+        <!-- Pilihan Suasana Lagu (Pil 75px) -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
           <button onclick="selectMusicMood(this, 'lagu pop indonesia hits terbaru')" class="music-mood-chip shrink-0 filled-neutral-pill">Pop Hits</button>
           <button onclick="selectMusicMood(this, 'kpop hits official audio')" class="music-mood-chip shrink-0 ghost-pill-light">K-Pop</button>
-          <button onclick="selectMusicMood(this, 'lagu santai akustik chill')" class="music-mood-chip shrink-0 ghost-pill-light">Acoustic</button>
+          <button onclick="selectMusicMood(this, 'lagu santai akustik chill')" class="music-mood-chip shrink-0 ghost-pill-light">Akustik</button>
           <button onclick="selectMusicMood(this, 'lofi hip hop beats study')" class="music-mood-chip shrink-0 ghost-pill-light">Lo-Fi</button>
-          <button onclick="selectMusicMood(this, 'lagu barat viral top hits')" class="music-mood-chip shrink-0 ghost-pill-light">Global</button>
+          <button onclick="selectMusicMood(this, 'lagu barat viral top hits')" class="music-mood-chip shrink-0 ghost-pill-light">Mancanegara</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <!-- PANEL KIRI: MONOCHROME PLAYER + IRIDESCENT CANVAS FRAME -->
+      <div class="animate-reveal delay-1 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- PANEL KIRI: PEMUTAR MUSIK & CANVAS -->
         <div class="lg:col-span-5 mono-surface p-6 sm:p-[34px] flex flex-col space-y-6">
           <div class="w-full flex items-center justify-between">
             <div class="flex items-center gap-4">
               <button id="btnCanvasMode" onclick="setMusicVisualMode('canvas')" class="nav-text-link uppercase tracking-wider font-semibold text-black border-b border-black pb-0.5">
-                Canvas
+                Canvas Gerak
               </button>
               <button id="btnCoverMode" onclick="setMusicVisualMode('cover')" class="nav-text-link uppercase tracking-wider text-[#6d6d6d]">
-                Cover
+                Sampul Album
               </button>
             </div>
             <button onclick="openCoverZoom()" class="nav-text-link text-[11px] uppercase tracking-wider text-[#6d6d6d]">
-              [ Zoom ]
+              [ Perbesar ]
             </button>
           </div>
 
-          <!-- KOTAK VISUAL SPOTIFY CANVAS / SAMPUL ALBUM (0px sharp editorial frame) -->
+          <!-- KOTAK VISUAL CANVAS / SAMPUL ALBUM -->
           <div class="relative w-full aspect-square overflow-hidden bg-black group">
-            <!-- Iridescent Atmospheric Layer behind canvas -->
             <div class="absolute inset-0 iridescent-backdrop opacity-45 pointer-events-none"></div>
 
-            <!-- Layer 1: Spotify Canvas (Video Clip + Monochrome Equalizer) -->
+            <!-- Layer 1: Canvas Video Clip + Equalizer -->
             <div id="spotifyCanvasLayer" class="relative w-full h-full overflow-hidden">
               <div id="ytmApiPlayerHost" class="w-full h-[145%] -mt-[14%] scale-125 pointer-events-none"></div>
               <canvas id="audioWaveCanvas" width="320" height="48" class="absolute bottom-0 inset-x-0 w-full h-11 pointer-events-none opacity-90"></canvas>
             </div>
 
-            <!-- Layer 2: Cover Album Mode -->
+            <!-- Layer 2: Sampul Album Statis/Bernapas -->
             <img id="musicThumb" onclick="openCoverZoom()" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="hidden relative w-full h-full object-cover cursor-zoom-in" />
 
             <span class="absolute top-3 left-3 bg-black/75 text-white text-[10px] uppercase tracking-widest px-2.5 py-1 pointer-events-none">
-              CANVAS LIVE
+              CANVAS AKTIF
             </span>
           </div>
 
           <div class="space-y-1 text-left">
-            <h2 id="currentMusicTitle" class="text-[20px] font-normal line-clamp-2 leading-snug text-black">Select a track to begin</h2>
-            <p id="currentMusicArtist" class="text-[12px] text-[#6d6d6d] truncate">Ikhlasul Qolbi, S.T. Archive</p>
+            <h2 id="currentMusicTitle" class="text-[20px] font-normal line-clamp-2 leading-snug text-black">Pilih lagu untuk mulai memutar</h2>
+            <p id="currentMusicArtist" class="text-[12px] text-[#6d6d6d] truncate">Arsip Musik Ikhlasul Qolbi, S.T.</p>
           </div>
 
-          <!-- GARIS PROGRESS INTERAKTIF (SEEKBAR) & PENUNJUK MENIT -->
+          <!-- GARIS WAKTU INTERAKTIF (SEEKBAR) & MENIT -->
           <div class="w-full space-y-2">
             <div id="musicSeekTrack" onclick="handleSeekbarClick(event)" class="music-seek-track w-full">
               <div id="musicSeekFill" class="music-seek-fill">
@@ -449,62 +472,62 @@
             </div>
           </div>
 
-          <!-- Tombol Transport (75px Ghost & Filled Pills) -->
+          <!-- Tombol Kontrol Lagu -->
           <div class="flex items-center justify-between pt-1">
             <button onclick="playPrevSong()" class="ghost-pill-light !px-4 !py-2">
-              Prev
+              Sebelumnya
             </button>
-            <button id="ytmPlayPauseBtn" onclick="toggleMusicMasterPlay()" class="filled-neutral-pill !px-8 !py-2.5 flex items-center gap-2">
+            <button id="ytmPlayPauseBtn" onclick="toggleMusicMasterPlay()" class="filled-neutral-pill !px-7 !py-2.5 flex items-center gap-2">
               <i id="ytmPlayPauseIcon" class="fa-solid fa-play text-[11px]"></i>
-              <span id="ytmPlayPauseLabel">Play</span>
+              <span id="ytmPlayPauseLabel">Putar</span>
             </button>
             <button onclick="playNextSong()" class="ghost-pill-light !px-4 !py-2">
-              Next
+              Berikutnya
             </button>
           </div>
 
           <div class="w-full pt-4 border-t border-black/15 flex items-center justify-between text-[11px] text-[#6d6d6d]">
-            <span id="musicStatus" class="truncate">Ready</span>
+            <span id="musicStatus" class="truncate">Siap memutar</span>
             <div class="flex items-center gap-4 shrink-0">
-              <button onclick="triggerDownload('mp3', 'audio')" class="nav-text-link uppercase tracking-wider text-black">MP3 ↓</button>
+              <button onclick="triggerDownload('mp3', 'audio')" class="nav-text-link uppercase tracking-wider text-black">Unduh MP3 ↓</button>
               <button onclick="triggerDownload('m4a', 'audio')" class="nav-text-link uppercase tracking-wider text-[#6d6d6d]">M4A ↓</button>
             </div>
           </div>
         </div>
 
-        <!-- PANEL KANAN: QUEUE & SYNCED LYRICS -->
+        <!-- PANEL KANAN: DAFTAR LAGU & LIRIK SINKRON -->
         <div class="lg:col-span-7 mono-surface p-6 sm:p-[34px] flex flex-col h-[620px]">
           <div class="flex items-center justify-between border-b border-black/15 pb-4 mb-5">
             <div class="flex items-center gap-6">
               <button id="subTabQueueBtn" onclick="switchMusicSubTab('queue')" class="nav-text-link uppercase tracking-widest font-semibold text-black border-b border-black pb-1">
-                01 / Tracklist
+                01 / Daftar Lagu
               </button>
               <button id="subTabLyricsBtn" onclick="switchMusicSubTab('lyrics')" class="nav-text-link uppercase tracking-widest text-[#6d6d6d]">
-                02 / Synced Lyrics
+                02 / Lirik Sinkron
               </button>
             </div>
           </div>
 
-          <!-- Tracklist -->
+          <!-- Daftar Lagu -->
           <div id="musicQueuePane" class="flex-1 overflow-y-auto pr-1">
             <div id="musicPlaylist" class="divide-y divide-black/10"></div>
           </div>
 
-          <!-- Synced Lyrics -->
+          <!-- Lirik Sinkron -->
           <div id="musicLyricsPane" class="hidden flex-1 flex flex-col overflow-hidden">
             <div class="flex items-center justify-between pb-4 shrink-0 gap-2 border-b border-black/10">
-              <span id="lyricsSourceBadge" class="text-[11px] uppercase tracking-wider text-[#6d6d6d] truncate">Synced Transcript</span>
+              <span id="lyricsSourceBadge" class="text-[11px] uppercase tracking-wider text-[#6d6d6d] truncate">Teks Lirik Selaras</span>
               <div class="flex items-center gap-2 shrink-0">
                 <button onclick="refreshCurrentLyrics()" class="ghost-pill-light !px-3.5 !py-1.5 !text-[11px]">
-                  Reload
+                  Muat Ulang
                 </button>
                 <button onclick="openFullLyricsModal()" class="filled-neutral-pill !px-4 !py-1.5 !text-[11px]">
-                  Full Lyrics ↗
+                  Layar Penuh ↗
                 </button>
               </div>
             </div>
-            <div id="lyricsContentBox" class="flex-1 overflow-y-auto pr-2 py-4 text-[18px] sm:text-[22px] font-light leading-[1.45] scroll-smooth">
-              Select a track to synchronize lyrics.
+            <div id="lyricsContentBox" class="flex-1 overflow-y-auto pr-2 py-4 text-[18px] sm:text-[21px] font-light leading-[1.45] scroll-smooth">
+              Pilih lagu terlebih dahulu untuk menyelaraskan lirik di sini.
             </div>
           </div>
         </div>
@@ -513,67 +536,63 @@
 
   </main>
 
-  <!-- EDITORIAL FOOTER (Monopo Saigon Compact Address Stack) -->
+  <!-- FOOTER EDITORIAL -->
   <footer class="max-w-[1078px] w-full mx-auto px-5 sm:px-8 pt-16 mt-16 border-t border-black/15">
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-[11px] leading-[1.36] text-[#6d6d6d]">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-[11px] leading-[1.45] text-[#6d6d6d]">
       <div class="space-y-2">
-        <p class="text-black uppercase tracking-widest">Studio</p>
+        <p class="text-black uppercase tracking-widest">Kurator</p>
         <p>Ikhlasul Qolbi, S.T.</p>
         <p>Kuantan Singingi, Riau</p>
       </div>
       <div class="space-y-2">
-        <p class="text-black uppercase tracking-widest">Architecture</p>
-        <p>Monochrome Editorial Interface</p>
-        <p>Iridescent Media Chamber</p>
+        <p class="text-black uppercase tracking-widest">Konsep Visual</p>
+        <p>Galeri Monokrom Editorial</p>
+        <p>Atmosfer Cahaya Cair Iridescent</p>
       </div>
       <div class="space-y-2">
-        <p class="text-black uppercase tracking-widest">Capabilities</p>
-        <p>Ad-Free Cinema · Canvas Audio</p>
-        <p>Auto-PIP & Background Stream</p>
+        <p class="text-black uppercase tracking-widest">Fitur Pemutar</p>
+        <p>Sinema Bebas Iklan · Audio Canvas</p>
+        <p>Lirik Sinkron & Putar Latar Belakang</p>
       </div>
     </div>
   </footer>
 
-  <!-- MODAL ZOOM SAMPUL LAGU (0px Sharp Editorial Frame) -->
+  <!-- MODAL PERBESAR SAMPUL ALBUM -->
   <div id="coverZoomModal" onclick="closeCoverZoom()" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-6">
-    <div onclick="event.stopPropagation()" class="relative max-w-md w-full bg-white p-6 flex flex-col space-y-5">
+    <div onclick="event.stopPropagation()" class="animate-reveal relative max-w-md w-full bg-white p-6 flex flex-col space-y-5">
       <div class="flex items-center justify-between border-b border-black/15 pb-3">
-        <span class="text-[11px] uppercase tracking-widest text-[#6d6d6d]">Artwork Plate</span>
-        <button onclick="closeCoverZoom()" class="ghost-pill-light !px-3.5 !py-1 !text-[11px]">Close ×</button>
+        <span class="text-[11px] uppercase tracking-widest text-[#6d6d6d]">Sampul Karya</span>
+        <button onclick="closeCoverZoom()" class="ghost-pill-light !px-3.5 !py-1 !text-[11px]">Tutup ×</button>
       </div>
       <img id="zoomedCoverImg" src="" class="w-full aspect-square object-cover" />
       <div class="space-y-1 text-left">
         <h3 id="zoomedCoverTitle" class="text-[18px] font-normal text-black">Judul Lagu</h3>
-        <p id="zoomedCoverArtist" class="text-[12px] text-[#6d6d6d]">Artis</p>
+        <p id="zoomedCoverArtist" class="text-[12px] text-[#6d6d6d]">Penyanyi</p>
       </div>
     </div>
   </div>
 
-  <!-- MODAL FULLSCREEN LYRICS (Monopo Saigon Editorial Silence + Iridescent Accent Wash) -->
+  <!-- MODAL LIRIK LAYAR PENUH -->
   <div id="fullLyricsModal" class="hidden fixed inset-0 z-50 bg-white flex flex-col justify-between overflow-hidden">
-    <!-- Subtle Iridescent Wash at top edge only -->
     <div class="h-1.5 w-full iridescent-backdrop shrink-0"></div>
 
-    <!-- Top Bar Full Lyrics -->
     <div class="flex items-center justify-between px-5 sm:px-12 py-5 border-b border-black/15">
       <div class="flex items-center gap-4 min-w-0">
         <img id="fullLyricsThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="w-12 h-12 object-cover shrink-0" />
         <div class="min-w-0">
           <h3 id="fullLyricsTitle" class="text-[16px] sm:text-[18px] font-normal truncate text-black">Judul Lagu</h3>
-          <p id="fullLyricsArtist" class="text-[12px] text-[#6d6d6d] truncate">Artis</p>
+          <p id="fullLyricsArtist" class="text-[12px] text-[#6d6d6d] truncate">Penyanyi</p>
         </div>
       </div>
       <button onclick="closeFullLyricsModal()" class="ghost-pill-light shrink-0">
-        Minimize ↓
+        Perkecil ↓
       </button>
     </div>
 
-    <!-- Area Teks Lirik Sinkron Layar Penuh (Whisper Weight 300) -->
-    <div id="fullLyricsContentBox" class="flex-1 overflow-y-auto px-5 sm:px-20 md:px-32 py-12 space-y-2 text-[24px] sm:text-[39px] font-light leading-[1.25] scroll-smooth">
-      Select a track to display fullscreen lyrics.
+    <div id="fullLyricsContentBox" class="flex-1 overflow-y-auto px-5 sm:px-20 md:px-32 py-12 space-y-2 text-[22px] sm:text-[36px] font-light leading-[1.3] scroll-smooth">
+      Pilih lagu untuk menampilkan lirik layar penuh.
     </div>
 
-    <!-- Mini Player Kontrol di Bawah Full Lyrics -->
     <div class="px-5 sm:px-12 py-5 border-t border-black/15 bg-white">
       <div class="max-w-[1078px] mx-auto space-y-3">
         <div id="fullLyricsSeekTrack" onclick="handleFullLyricsSeekClick(event)" class="music-seek-track w-full">
@@ -584,12 +603,12 @@
         <div class="flex items-center justify-between text-[11px] font-mono text-[#6d6d6d]">
           <span id="fullLyricsCurrentTime">00:00</span>
           <div class="flex items-center gap-4">
-            <button onclick="playPrevSong()" class="ghost-pill-light !px-4 !py-1.5">Prev</button>
+            <button onclick="playPrevSong()" class="ghost-pill-light !px-4 !py-1.5">Sebelumnya</button>
             <button onclick="toggleMusicMasterPlay()" class="filled-neutral-pill !px-6 !py-1.5 flex items-center gap-2">
               <i id="fullLyricsPlayIcon" class="fa-solid fa-play text-[10px]"></i>
-              <span>Play / Pause</span>
+              <span>Putar / Jeda</span>
             </button>
-            <button onclick="playNextSong()" class="ghost-pill-light !px-4 !py-1.5">Next</button>
+            <button onclick="playNextSong()" class="ghost-pill-light !px-4 !py-1.5">Berikutnya</button>
           </div>
           <span id="fullLyricsTotalTime">00:00</span>
         </div>
@@ -597,19 +616,19 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAVIGATION BAR (Mobile, 0px sharp border, no PIP button) -->
+  <!-- NAVIGASI BAWAH (HP) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-black flex items-center justify-around py-3 px-6">
     <button id="tabHomeMobile" onclick="goHome()" class="nav-text-link uppercase tracking-widest font-semibold text-black">
-      Work / Video
+      Karya & Video
     </button>
     <span class="text-[#9a9a9a]">/</span>
     <button id="tabMusicMobile" onclick="switchTab('music')" class="nav-text-link uppercase tracking-widest text-[#6d6d6d]">
-      Sound / Music
+      Ruang Musik
     </button>
   </nav>
 
   <script>
-    // ==================== 1. CLOCK DISPLAY ====================
+    // ==================== 1. JAM REAL-TIME ====================
     function updateClock() {
       const now = new Date();
       document.getElementById('liveClockText').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -654,7 +673,7 @@
     function setMasterPlayIcon(isPlaying) {
       document.getElementById('ytmPlayPauseIcon').className = isPlaying ? "fa-solid fa-pause text-[11px]" : "fa-solid fa-play text-[11px]";
       const lbl = document.getElementById('ytmPlayPauseLabel');
-      if (lbl) lbl.textContent = isPlaying ? "Pause" : "Play";
+      if (lbl) lbl.textContent = isPlaying ? "Jeda" : "Putar";
       const fullIcon = document.getElementById('fullLyricsPlayIcon');
       if (fullIcon) fullIcon.className = isPlaying ? "fa-solid fa-pause text-[10px]" : "fa-solid fa-play text-[10px]";
       const thumb = document.getElementById('musicThumb');
@@ -727,7 +746,6 @@
       seekMusicToSeconds(ratio * total);
     }
 
-    /* Monochrome Hairline Audio Visualizer */
     function startAudioWaveCanvas() {
       const canvas = document.getElementById('audioWaveCanvas');
       if (!canvas || waveAnimFrame) return;
@@ -786,11 +804,11 @@
           onStateChange: (event) => {
             if (event.data === YT.PlayerState.PLAYING) {
               setMasterPlayIcon(true);
-              document.getElementById('musicStatus').textContent = "Playing";
+              document.getElementById('musicStatus').textContent = "Sedang memutar";
               startYtmProgressLoop();
             } else if (event.data === YT.PlayerState.PAUSED) {
               setMasterPlayIcon(false);
-              document.getElementById('musicStatus').textContent = "Paused";
+              document.getElementById('musicStatus').textContent = "Dijeda";
             } else if (event.data === YT.PlayerState.ENDED) {
               playNextSong();
             }
@@ -933,7 +951,7 @@
       const badge = document.getElementById('lyricsSourceBadge');
       parsedLyricsLines = [];
       activeLyricIndex = -1;
-      lyricsBox.innerHTML = `<div class="py-10 text-[12px] text-[#6d6d6d]">Synchronizing transcript...</div>`;
+      lyricsBox.innerHTML = `<div class="py-10 text-[12px] text-[#6d6d6d]">Menyelaraskan teks lirik...</div>`;
 
       let cleanSong = title;
       let cleanSinger = artist;
@@ -950,7 +968,7 @@
           const parsed = parseLrcText(rec.syncedLyrics);
           if (parsed.length > 0) {
             parsedLyricsLines = parsed;
-            badge.textContent = `SYNCED · ${rec.trackName || cleanSong}`;
+            badge.textContent = `SINKRON · ${rec.trackName || cleanSong}`;
             renderInteractiveLyrics();
             return true;
           }
@@ -962,7 +980,7 @@
             time: Math.floor((idx / Math.max(rawLines.length, 1)) * estTotal),
             text: txt
           }));
-          badge.textContent = `TRANSCRIPT · ${rec.trackName || cleanSong}`;
+          badge.textContent = `LIRIK · ${rec.trackName || cleanSong}`;
           renderInteractiveLyrics();
           return true;
         }
@@ -991,10 +1009,10 @@
         }
       } catch (e) {}
 
-      badge.textContent = "NO TRANSCRIPT";
+      badge.textContent = "LIRIK BELUM TERSEDIA";
       lyricsBox.innerHTML = `<div class="py-8 text-[12px] text-[#6d6d6d] space-y-3">
-        <p>Lyrics for <b>${cleanSong}</b> are not indexed yet.</p>
-        <a href="https://www.google.com/search?q=lirik+${encodeURIComponent(cleanSong + ' ' + cleanSinger)}" target="_blank" class="inline-block ghost-pill-light">Search External Lyrics ↗</a>
+        <p>Lirik untuk <b>${cleanSong}</b> belum tersedia di arsip.</p>
+        <a href="https://www.google.com/search?q=lirik+${encodeURIComponent(cleanSong + ' ' + cleanSinger)}" target="_blank" class="inline-block ghost-pill-light">Cari Lirik di Google ↗</a>
       </div>`;
     }
 
@@ -1004,7 +1022,7 @@
 
     // ==================== 4. YOUTUBE DATA V3 SEARCH & PLAYLIST ====================
     function parseIsoDur(iso) {
-      if (!iso || iso === "P0D") return "LIVE";
+      if (!iso || iso === "P0D") return "LANGSUNG";
       const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
       if (!m) return "HD";
       const h = parseInt(m[1] || "0", 10);
@@ -1047,7 +1065,7 @@
       const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=16&regionCode=ID${catParam}&q=${encodeURIComponent(query)}&key=${YT_API_KEY}`;
       const sRes = await fetch(sUrl);
       const sData = await sRes.json();
-      if (!sRes.ok) throw new Error((sData.error && sData.error.message) || "API Error");
+      if (!sRes.ok) throw new Error((sData.error && sData.error.message) || "Gagal memuat data");
       const items = sData.items || [];
       const ids = items.map(i => i.id && i.id.videoId).filter(Boolean);
 
@@ -1064,8 +1082,8 @@
       }
 
       return items.filter(i => i.id && i.id.videoId).map(i => {
-        const rawT = decodeHtmlEntities((i.snippet && i.snippet.title) || "YouTube Video");
-        const rawC = decodeHtmlEntities((i.snippet && i.snippet.channelTitle) || "YouTube Channel");
+        const rawT = decodeHtmlEntities((i.snippet && i.snippet.title) || "Tayangan Video");
+        const rawC = decodeHtmlEntities((i.snippet && i.snippet.channelTitle) || "Kanal Media");
         return {
           id: i.id.videoId,
           title: musicOnly ? cleanMusicTitle(rawT) : rawT,
@@ -1102,7 +1120,7 @@
         currentVideos = await searchYouTubeDirectV3(query, false);
         renderAllViews();
       } catch (err) {
-        homeGrid.innerHTML = `<div class="col-span-full py-12 text-[12px] text-black">Error: ${err.message}</div>`;
+        homeGrid.innerHTML = `<div class="col-span-full py-12 text-[12px] text-black">Kendala memuat: ${err.message}</div>`;
       } finally {
         homeLoader.classList.add('hidden');
       }
@@ -1110,12 +1128,12 @@
 
     async function loadMusicOnlyFeed(query = "lagu pop indonesia hits terbaru") {
       const musicContainer = document.getElementById('musicPlaylist');
-      musicContainer.innerHTML = `<div class="py-10 text-[12px] text-[#6d6d6d]">Loading audio index...</div>`;
+      musicContainer.innerHTML = `<div class="py-10 text-[12px] text-[#6d6d6d]">Memuat daftar lagu...</div>`;
       try {
         currentMusicList = await searchYouTubeDirectV3(query, true);
         renderMusicPlaylist();
       } catch (err) {
-        musicContainer.innerHTML = `<div class="py-8 text-[12px] text-black">Error: ${err.message}</div>`;
+        musicContainer.innerHTML = `<div class="py-8 text-[12px] text-black">Kendala memuat: ${err.message}</div>`;
       }
     }
 
@@ -1131,25 +1149,24 @@
       const homeGrid = document.getElementById('homeGrid');
       const videoContainer = document.getElementById('videoPlaylist');
 
-      /* Monopo Saigon Project Card: transparent background, 0px radius, no shadow, image top, title below */
       homeGrid.innerHTML = currentVideos.map((v, index) => `
-        <article onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="group cursor-pointer flex flex-col gap-3">
+        <article style="animation-delay: ${Math.min(index * 60, 480)}ms;" onclick='openWatchView(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="animate-reveal group cursor-pointer flex flex-col gap-3">
           <div class="relative w-full aspect-video overflow-hidden bg-black">
             <img src="${v.thumb}" loading="lazy" class="editorial-media-img w-full h-full object-cover" />
             <span class="absolute bottom-2.5 right-2.5 bg-black text-white text-[10px] font-mono px-2 py-0.5">${v.duration}</span>
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-0.5">
             <div class="space-y-1">
-              <h3 class="text-[16px] font-normal leading-[1.25] text-black group-hover:opacity-60 transition">${v.title}</h3>
+              <h3 class="text-[16px] font-normal leading-[1.3] text-black group-hover:opacity-60 transition">${v.title}</h3>
               <p class="text-[12px] text-[#6d6d6d]">${v.channel}</p>
             </div>
-            <span class="text-[11px] font-mono text-[#9a9a9a] shrink-0">0${index + 1}</span>
+            <span class="text-[11px] font-mono text-[#9a9a9a] shrink-0">${String(index + 1).padStart(2, '0')}</span>
           </div>
         </article>
       `).join('');
 
       videoContainer.innerHTML = currentVideos.map(v => `
-        <div onclick='playYouTubeVideo(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="group flex gap-3.5 cursor-pointer border-b border-black/10 pb-4">
+        <div onclick='playYouTubeVideo(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="track-row-glide group flex gap-3.5 cursor-pointer border-b border-black/10 pb-4">
           <div class="relative w-28 h-16 overflow-hidden shrink-0 bg-black">
             <img src="${v.thumb}" loading="lazy" class="editorial-media-img w-full h-full object-cover" />
           </div>
@@ -1169,7 +1186,7 @@
       musicContainer.innerHTML = list.map((v, i) => {
         const isPlaying = activeVideoObj && activeVideoObj.id === v.id;
         return `
-        <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="py-3.5 px-2 cursor-pointer flex items-center justify-between gap-4 hover:bg-black/[0.03] transition group">
+        <div style="animation-delay: ${Math.min(i * 45, 420)}ms;" onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' class="animate-reveal track-row-glide py-3.5 px-2 cursor-pointer flex items-center justify-between gap-4 group">
           <div class="flex items-center gap-4 min-w-0">
             <span class="text-[11px] font-mono ${isPlaying ? 'text-black font-semibold' : 'text-[#9a9a9a]'} w-5 shrink-0">
               ${isPlaying ? '▶' : String(i + 1).padStart(2, '0')}
@@ -1248,7 +1265,7 @@
     function playYouTubeVideo(video) {
       activeVideoObj = video;
       document.getElementById('currentVideoTitle').textContent = video.title;
-      document.getElementById('currentVideoMeta').textContent = `${video.channel} • Clean Stream`;
+      document.getElementById('currentVideoMeta').textContent = `${video.channel} • Tayangan Bebas Iklan`;
       videoPlayer.classList.add('hidden');
       document.getElementById('cleanFrameWrapper').classList.remove('hidden');
       fallbackIframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
@@ -1304,7 +1321,7 @@
       document.getElementById('fullLyricsTitle').textContent = video.title;
       document.getElementById('fullLyricsArtist').textContent = video.channel;
       document.getElementById('fullLyricsThumb').src = video.thumb;
-      document.getElementById('musicStatus').textContent = "Buffering...";
+      document.getElementById('musicStatus').textContent = "Menyiapkan lagu...";
 
       fetchLyricsForSong(video.title, video.channel);
       ensureYtmPlayerCreated();
@@ -1326,7 +1343,7 @@
     function toggleDownloadMenu() { document.getElementById('downloadDropdown').classList.toggle('hidden'); }
     function triggerDownload() {
       document.getElementById('downloadDropdown').classList.add('hidden');
-      if (!activeVideoObj) return alert("Select a track or video first.");
+      if (!activeVideoObj) return alert("Pilih lagu atau video terlebih dahulu.");
       window.open(`https://cobalt.tools/?u=${encodeURIComponent('https://www.youtube.com/watch?v=' + activeVideoObj.id)}`, '_blank');
     }
 
@@ -1346,7 +1363,7 @@
         navigator.mediaSession.metadata = new MediaMetadata({
           title: video.title || 'StreamHub Media',
           artist: video.channel || 'Ikhlasul Qolbi, S.T.',
-          album: 'Monopo Editorial Stream',
+          album: 'Ruang Media Editorial',
           artwork: [{ src: video.thumb, sizes: '480x360', type: 'image/jpeg' }]
         });
         navigator.mediaSession.setActionHandler('play', () => {
@@ -1379,10 +1396,10 @@
 
         pipBridgeCtx.fillStyle = '#9a9a9a';
         pipBridgeCtx.font = '12px Inter, sans-serif';
-        const artistText = (activeVideoObj && activeVideoObj.channel) ? activeVideoObj.channel.slice(0, 26) : 'Background';
+        const artistText = (activeVideoObj && activeVideoObj.channel) ? activeVideoObj.channel.slice(0, 26) : 'Latar Belakang';
         pipBridgeCtx.fillText(artistText, 256, 142);
 
-        const curStr = document.getElementById('musicCurrentTimeText')?.textContent || 'LIVE';
+        const curStr = document.getElementById('musicCurrentTimeText')?.textContent || 'AKTIF';
         const totStr = document.getElementById('musicTotalTimeText')?.textContent || '';
         pipBridgeCtx.fillStyle = '#ffffff';
         pipBridgeCtx.font = '12px monospace';
@@ -1405,9 +1422,9 @@
             <div style="font-weight:400;font-size:14px;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${activeVideoObj.title}</div>
             <div style="color:#9a9a9a;font-size:11px;margin-top:3px;">${activeVideoObj.channel}</div>
             <div style="display:flex;gap:12px;margin-top:16px;">
-              <button id="pipPrev" style="background:transparent;border:1px solid rgba(255,255,255,0.4);color:#fff;padding:6px 14px;border-radius:75px;font-size:11px;cursor:pointer;">Prev</button>
-              <button id="pipPlay" style="background:#636363;border:1px solid #fff;color:#fff;padding:6px 18px;border-radius:75px;font-size:11px;cursor:pointer;">Play / Pause</button>
-              <button id="pipNext" style="background:transparent;border:1px solid rgba(255,255,255,0.4);color:#fff;padding:6px 14px;border-radius:75px;font-size:11px;cursor:pointer;">Next</button>
+              <button id="pipPrev" style="background:transparent;border:1px solid rgba(255,255,255,0.4);color:#fff;padding:6px 14px;border-radius:75px;font-size:11px;cursor:pointer;">Sebelumnya</button>
+              <button id="pipPlay" style="background:#2b2b2b;border:1px solid #fff;color:#fff;padding:6px 18px;border-radius:75px;font-size:11px;cursor:pointer;">Putar / Jeda</button>
+              <button id="pipNext" style="background:transparent;border:1px solid rgba(255,255,255,0.4);color:#fff;padding:6px 14px;border-radius:75px;font-size:11px;cursor:pointer;">Berikutnya</button>
             </div>
           `;
           pipWin.document.getElementById('pipPrev').onclick = () => playPrevSong();
