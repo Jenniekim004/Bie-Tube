@@ -120,9 +120,11 @@
           <span class="text-[11px] text-zinc-500">Mode Pemutar Bebas Iklan</span>
         </div>
 
-        <div class="relative bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl">
-          <video id="mainVideoPlayer" class="w-full aspect-video bg-black" controls autoplay playsinline webkit-playsinline></video>
-          <iframe id="fallbackIframePlayer" class="hidden w-full aspect-video bg-black border-0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <div id="playerContainer" class="relative bg-black rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl aspect-video">
+          <video id="mainVideoPlayer" class="w-full h-full bg-black object-contain" controls autoplay playsinline webkit-playsinline></video>
+          <div id="cleanFrameWrapper" class="hidden relative w-full h-full overflow-hidden bg-black">
+            <iframe id="fallbackIframePlayer" class="w-full h-[calc(100%+140px)] -mt-[70px] bg-black border-0 pointer-events-auto" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          </div>
           <audio id="syncAudioPlayer" preload="auto" class="hidden"></audio>
           
           <div id="videoLoader" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2">
@@ -488,6 +490,18 @@
     async function resolveDirectStreams(videoId) {
       if (STREAM_MEM_CACHE[videoId]) return STREAM_MEM_CACHE[videoId];
 
+      // 0. Prioritas utama: Serverless Backend /api/streams (HTML5 MP4 murni tanpa logo YT)
+      try {
+        const apiRes = await fetch(`/api/streams/${videoId}`);
+        if (apiRes.ok) {
+          const apiData = await apiRes.json();
+          if (apiData && apiData.availableQualities && apiData.availableQualities.length > 0) {
+            STREAM_MEM_CACHE[videoId] = apiData;
+            return apiData;
+          }
+        }
+      } catch (e) {}
+
       // Balapan paralel semua node Piped + Invidious sekaligus (paling cepat langsung menang)
       const tasks = [
         ...PIPED_NODES.map(n => fetchPipedNode(n, videoId)),
@@ -705,8 +719,9 @@
 
       const streamData = await resolveDirectStreams(video.id);
 
+      const cleanWrapper = document.getElementById('cleanFrameWrapper');
       if (streamData && streamData.availableQualities.length > 0) {
-        fallbackIframe.classList.add('hidden');
+        cleanWrapper.classList.add('hidden');
         fallbackIframe.src = "";
         videoPlayer.classList.remove('hidden');
 

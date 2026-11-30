@@ -3,7 +3,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 import requests
 import re
-import json
 import os
 
 app = FastAPI(title="Ikhlasul Qolbi, S.T. Media Streamer")
@@ -14,59 +13,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-def parse_yt_initial_data(html: str):
-    match = re.search(r"var ytInitialData\s*=\s*(\{.*?\});\s*</script>", html, re.DOTALL)
-    if not match:
-        match = re.search(r'window\["ytInitialData"\]\s*=\s*(\{.*?\});', html, re.DOTALL)
-    if not match:
-        return []
-
-    data = json.loads(match.group(1))
-    return extract_videos_from_json(data)
-
-def extract_videos_from_json(data):
-    results = []
-
-    def walk(node):
-        if isinstance(node, dict):
-            if "videoRenderer" in node:
-                vr = node["videoRenderer"]
-                vid_id = vr.get("videoId")
-                if vid_id and len(vid_id) == 11:
-                    title_runs = vr.get("title", {}).get("runs", [])
-                    title = "".join(r.get("text", "") for r in title_runs) or "YouTube Video"
-
-                    owner_runs = vr.get("ownerText", {}).get("runs", [])
-                    channel = "".join(r.get("text", "") for r in owner_runs) or "YouTube Channel"
-
-                    dur_text = vr.get("lengthText", {}).get("simpleText")
-                    if not dur_text:
-                        badges = vr.get("badges", [])
-                        is_live = any("LIVE" in str(b).upper() for b in badges)
-                        dur_text = "LIVE" if is_live else "HD"
-
-                    results.append({
-                        "id": vid_id,
-                        "title": title,
-                        "channel": channel,
-                        "duration": dur_text,
-                        "thumb": f"https://i.ytimg.com/vi/{vid_id}/hqdefault.jpg"
-                    })
-            for v in node.values():
-                walk(v)
-        elif isinstance(node, list):
-            for item in node:
-                walk(item)
-
-    walk(data)
-    seen = set()
-    unique = []
-    for r in results:
-        if r["id"] not in seen:
-            seen.add(r["id"])
-            unique.append(r)
-    return unique[:20]
 
 @app.get("/")
 def home():
@@ -84,44 +30,106 @@ def manifest():
         return FileResponse("public/manifest.json")
     return {}
 
-@app.get("/api/search")
-def search_youtube(q: str = Query("trending indonesia")):
-    # 1. Coba InnerTube YouTube WEB API (tidak pernah kena halaman consent HTML)
-    try:
-        innertube_url = "https://www.youtube.com/youtubei/v1/search?prettyPrint=false"
-        payload = {
-            "context": {
-                "client": {
-                    "clientName": "WEB",
-                    "clientVersion": "2.20261101.00.00",
-                    "hl": "id",
-                    "gl": "ID"
-                }
-            },
-            "query": q
-        }
-        headers = {
-            "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Cookie": "CONSENT=YES+cb.20260101-00-p0.en+FX+999; SOCS=CAISNQgDEitib3FfaWRlbnRpdHlmcm9udGVuZHVpc2VydmVyXzIwMjYwMTAxLjAwX3AwGgJpZBoCGAEgAQ"
-        }
-        r = requests.post(innertube_url, json=payload, headers=headers, timeout=8)
-        if r.status_code == 200:
-            videos = extract_videos_from_json(r.json())
-            if videos:
-                return {"videos": videos}
-    except Exception:
-        pass
+@app.get("/api/streams/{video_id}")
+def get_direct_streams(video_id: str):
+    # 1. Coba Cobalt API (mengembalikan direct stream URL cepat & bebas logo YT)
+    cobalt_nodes = [
+        "https://api.cobalt.tools",
+        "https://cobalt-api.kwiatekmiki.com",
+        "https://cobalt.api.timelessnesses.me"
+    ]
+    for node in cobalt_nodes:
+        try:
+            r = requests.post(
+                f"{node}/",
+                json={
+                    "url": f"https://www.youtube.com/watch?v={video_id}",
+                    "videoQuality": "1080",
+                    "youtubeVideoCodec": "h264"
+                },
+                headers={
+                    "Accept": "application/json",
+                    "Content-Type": "application/json"
+                },
+                timeout=6
+            )
+            if r.status_code == 200:
+                j = r.json()
+                stream_url = j.get("url")
+                if stream_url:
+                    return {
+                        "bestAudio": None,
+                        "availableQualities": [1080, 720, 480],
+                        "videoByHeight": {
+                            "1080": {"height": 1080, "url": stream_url, "hasAudio": True},
+                            "720": {"height": 720, "url": stream_url, "hasAudio": True},
+                            "480": {"height": 480, "url": stream_url, "hasAudio": True}
+                        }
+                    }
+        except Exception:
+            continue
 
-    # 2. Fallback HTML ytInitialData dengan Cookie Consent Bypass
-    try:
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "Accept-Language": "id-ID,id;q=0.9,en-US;q=0.8",
-            "Cookie": "CONSENT=YES+cb.20260101-00-p0.en+FX+999; SOCS=CAISNQgDEitib3FfaWRlbnRpdHlmcm9udGVuZHVpc2VydmVyXzIwMjYwMTAxLjAwX3AwGgJpZBoCGAEgAQ"
+    # 2. Coba InnerTube ANDROID_VR / IOS Client
+    clients = [
+        {
+            "clientName": "IOS",
+            "clientVersion": "19.45.4",
+            "deviceMake": "Apple",
+            "deviceModel": "iPhone16,2",
+            "osName": "iPhone",
+            "osVersion": "18.1.0"
+        },
+        {
+            "clientName": "ANDROID_VR",
+            "clientVersion": "1.60.19",
+            "deviceMake": "Oculus",
+            "deviceModel": "Quest 3",
+            "osName": "Android",
+            "osVersion": "12L"
         }
-        r = requests.get("https://www.youtube.com/results", params={"search_query": q}, headers=headers, timeout=8)
-        videos = parse_yt_initial_data(r.text)
-        return {"videos": videos}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    ]
+    for c in clients:
+        try:
+            r = requests.post(
+                "https://www.youtube.com/youtubei/v1/player?prettyPrint=false",
+                json={
+                    "videoId": video_id,
+                    "context": {"client": c}
+                },
+                headers={"Content-Type": "application/json"},
+                timeout=6
+            )
+            if r.status_code != 200:
+                continue
+            sd = r.json().get("streamingData", {})
+            formats = sd.get("formats", []) + sd.get("adaptiveFormats", [])
+            best_audio = None
+            video_by_height = {}
+
+            for f in formats:
+                url = f.get("url")
+                mime = f.get("mimeType", "")
+                if not url:
+                    continue
+                if "audio/mp4" in mime and not best_audio:
+                    best_audio = url
+                elif "video/mp4" in mime and f.get("height"):
+                    h = int(f["height"])
+                    has_audio = "acodec" in mime or f.get("audioChannels") is not None
+                    if str(h) not in video_by_height or has_audio:
+                        video_by_height[str(h)] = {
+                            "height": h,
+                            "url": url,
+                            "hasAudio": has_audio
+                        }
+            if video_by_height:
+                avail = sorted([int(k) for k in video_by_height.keys()], reverse=True)
+                return {
+                    "bestAudio": best_audio,
+                    "availableQualities": avail,
+                    "videoByHeight": video_by_height
+                }
+        except Exception:
+            continue
+
+    raise HTTPException(status_code=404, detail="Direct stream tidak tersedia")
