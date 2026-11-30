@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Ikhlasul Qolbi, S.T. — StreamHub</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
     /* ==================== ADAPTIVE TIME-OF-DAY CALM GLASS PALETTE ==================== */
@@ -574,17 +575,40 @@
       <!-- Layout Utama YT Music: Kiri (Album Art & Kontrol), Kanan (Up Next & Lirik) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         
-        <!-- PANEL KIRI: NOW PLAYING CARD ALA SPOTIFY / YT MUSIC -->
+        <!-- PANEL KIRI: NOW PLAYING CARD ALA SPOTIFY CANVAS & YT MUSIC -->
         <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center space-y-4 relative overflow-hidden">
-          <!-- Sampul Album Bergerak & Bisa Di-Zoom -->
-          <div onclick="openCoverZoom()" title="Klik untuk memperbesar sampul lagu" class="relative group mt-1 cursor-zoom-in">
-            <img id="musicThumbBg" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="absolute inset-0 w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover blur-2xl opacity-50 scale-110 transition-all duration-700" />
-            <img id="musicThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover shadow-2xl border transition-transform duration-500 group-hover:scale-[1.03]" style="border-color: var(--glass-border)" />
-            <span class="absolute top-2.5 right-2.5 bg-black/55 backdrop-blur-md text-white w-7 h-7 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition border border-white/15">
-              <i class="fa-solid fa-magnifying-glass-plus text-xs"></i>
-            </span>
-            <span class="absolute bottom-2.5 left-2.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full border border-white/15 flex items-center gap-1.5">
-              <i class="fa-solid fa-headphones text-[#9b7ff5]"></i> Spotify / YTM Mode
+          <!-- Switcher Mode: Canvas Bergerak vs Cover Album -->
+          <div class="w-full flex items-center justify-between">
+            <div class="inline-flex p-0.5 rounded-full glass-chip text-[10px] font-bold">
+              <button id="btnCanvasMode" onclick="setMusicVisualMode('canvas')" class="px-2.5 py-1 rounded-full glass-chip-active transition flex items-center gap-1">
+                <i class="fa-solid fa-film"></i> Canvas
+              </button>
+              <button id="btnCoverMode" onclick="setMusicVisualMode('cover')" class="px-2.5 py-1 rounded-full transition flex items-center gap-1" style="color: var(--text-secondary)">
+                <i class="fa-solid fa-compact-disc"></i> Cover
+              </button>
+            </div>
+            <button onclick="openCoverZoom()" title="Zoom Sampul Album" class="glass-chip px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1 hover:opacity-80">
+              <i class="fa-solid fa-expand"></i> Zoom
+            </button>
+          </div>
+
+          <!-- KOTAK VISUAL SPOTIFY CANVAS / SAMPUL ALBUM -->
+          <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-3xl overflow-hidden shadow-2xl border bg-black group" style="border-color: var(--glass-border)">
+            <!-- Ambient Glow Belakang -->
+            <img id="musicThumbBg" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-55 scale-125 pointer-events-none" />
+
+            <!-- Layer 1: Spotify Canvas Motion (Video Clip + Animated Wave Canvas) -->
+            <div id="spotifyCanvasLayer" class="relative w-full h-full overflow-hidden">
+              <!-- Player YouTube API Nyata (100% Anti-Blokir Autoplay & Suara Langsung Keluar) -->
+              <div id="ytmApiPlayerHost" class="w-full h-[145%] -mt-[14%] scale-125 pointer-events-none"></div>
+              <canvas id="audioWaveCanvas" width="260" height="54" class="absolute bottom-0 inset-x-0 w-full h-12 pointer-events-none opacity-85"></canvas>
+            </div>
+
+            <!-- Layer 2: Cover Album Mode (Saat mode Cover dipilih) -->
+            <img id="musicThumb" onclick="openCoverZoom()" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="hidden relative w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-105" />
+
+            <span class="absolute top-2.5 left-2.5 bg-black/55 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-white/15 flex items-center gap-1.5 pointer-events-none">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#9b7ff5] animate-ping"></span> Canvas Live
             </span>
           </div>
 
@@ -606,9 +630,7 @@
             </div>
           </div>
 
-          <!-- Hidden Audio & Fallback Frame -->
           <audio id="mainAudioPlayer" class="hidden"></audio>
-          <iframe id="musicFallbackFrame" class="w-0 h-0 opacity-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>
 
           <!-- Tombol Transport -->
           <div class="flex items-center justify-center gap-5">
