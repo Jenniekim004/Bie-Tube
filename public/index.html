@@ -483,44 +483,96 @@
       </div>
     </section>
 
-    <!-- 3. TAB MUSIK -->
+    <!-- 3. TAB MUSIK (YT MUSIC GLASS EXPERIENCE + LIRIK) -->
     <section id="musicSection" class="hidden space-y-5">
-      <div class="glass-panel rounded-3xl p-4 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5">
-        <div class="flex items-center gap-4 w-full md:w-auto">
-          <img id="musicThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shadow-lg shrink-0 border" style="border-color: var(--glass-border)" />
-          <div class="overflow-hidden">
-            <span class="text-[10px] sm:text-xs uppercase tracking-widest font-bold" style="color: var(--accent)">Background Audio Mode</span>
-            <h2 id="currentMusicTitle" class="text-base sm:text-xl font-extrabold truncate mt-0.5" style="color: var(--text-primary)">Pilih Lagu di Bawah</h2>
-            <p id="currentMusicArtist" class="text-xs sm:text-sm truncate" style="color: var(--text-secondary)">Tetap berputar saat layar HP dikunci</p>
-          </div>
-        </div>
-
-        <div class="w-full md:w-96 flex flex-col gap-2">
-          <audio id="mainAudioPlayer" controls class="w-full h-10 rounded-xl"></audio>
-          <div id="musicFallbackBox" class="hidden flex items-center justify-between glass-chip px-3.5 py-2 rounded-2xl">
-            <button id="musicFallbackToggleBtn" onclick="toggleMusicFallbackPlay()" class="flex items-center gap-2 text-xs font-bold" style="color: var(--accent)">
-              <i id="musicFallbackIcon" class="fa-solid fa-pause"></i>
-              <span id="musicFallbackBtnText">Jeda Lagu</span>
-            </button>
-            <div class="flex items-center gap-1.5 text-[11px]" style="color: var(--text-secondary)">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              <span>Streaming Audio Aktif</span>
-            </div>
-            <iframe id="musicFallbackFrame" class="w-0 h-0 opacity-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>
-          </div>
-          <div class="flex items-center justify-between text-[11px] px-1" style="color: var(--text-secondary)">
-            <span id="musicStatus">Siap memutar musik bebas iklan</span>
-            <div class="flex gap-3">
-              <button onclick="triggerDownload('mp3', 'audio')" class="hover:underline font-semibold" style="color: var(--accent)"><i class="fa-solid fa-download mr-1"></i>MP3</button>
-              <button onclick="triggerDownload('m4a', 'audio')" class="hover:underline font-semibold" style="color: var(--text-primary)"><i class="fa-solid fa-download mr-1"></i>M4A</button>
-            </div>
-          </div>
-        </div>
+      <!-- Chip Genre Khusus Musik -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="selectMusicMood(this, 'lagu pop indonesia hits terbaru')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition">Pop Hits</button>
+        <button onclick="selectMusicMood(this, 'kpop hits official audio')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">K-Pop</button>
+        <button onclick="selectMusicMood(this, 'lagu santai akustik chill')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Santai & Akustik</button>
+        <button onclick="selectMusicMood(this, 'lofi hip hop beats study')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Lo-Fi Focus</button>
+        <button onclick="selectMusicMood(this, 'lagu barat viral top hits')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Top Barat</button>
+        <button onclick="selectMusicMood(this, 'lagu galau indonesia terpopuler')" class="music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition">Galau</button>
       </div>
 
-      <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider mb-3 px-1" style="color: var(--text-secondary)">Koleksi Musik & Audio</h3>
-        <div id="musicPlaylist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      <!-- Layout Utama YT Music: Kiri (Album Art & Kontrol), Kanan (Up Next & Lirik) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- PANEL KIRI: NOW PLAYING CARD -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col items-center text-center space-y-4 relative overflow-hidden">
+          <!-- Ambient Glow Belakang Cover -->
+          <div class="relative group mt-1">
+            <img id="musicThumbBg" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="absolute inset-0 w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover blur-2xl opacity-55 scale-110 transition-all duration-700" />
+            <img id="musicThumb" src="https://i.ytimg.com/vi/jfKfPfyJRdk/hqdefault.jpg" class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-3xl object-cover shadow-2xl border transition-transform duration-500 group-hover:scale-[1.02]" style="border-color: var(--glass-border)" />
+            <span class="absolute bottom-2.5 right-2.5 bg-black/65 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full border border-white/15 flex items-center gap-1.5">
+              <i class="fa-solid fa-headphones text-[#9b7ff5]"></i> YT Music Mode
+            </span>
+          </div>
+
+          <div class="w-full space-y-1 pt-1">
+            <h2 id="currentMusicTitle" class="text-lg sm:text-xl font-extrabold line-clamp-2 leading-snug" style="color: var(--text-primary)">Pilih Lagu untuk Diputar</h2>
+            <p id="currentMusicArtist" class="text-xs sm:text-sm font-medium truncate" style="color: var(--accent)">Ikhlasul Qolbi, S.T. Music</p>
+          </div>
+
+          <!-- Audio Element & Hidden Fallback -->
+          <div class="w-full space-y-2.5">
+            <audio id="mainAudioPlayer" controls class="w-full h-10 rounded-2xl"></audio>
+            <iframe id="musicFallbackFrame" class="w-0 h-0 opacity-0 pointer-events-none" allow="autoplay; encrypted-media"></iframe>
+
+            <!-- Tombol Transport Ala YT Music -->
+            <div class="flex items-center justify-center gap-4 pt-1">
+              <button onclick="playPrevSong()" title="Lagu Sebelumnya" class="w-10 h-10 rounded-full glass-chip flex items-center justify-center hover:scale-105 active:scale-95 transition">
+                <i class="fa-solid fa-backward-step text-sm" style="color: var(--text-primary)"></i>
+              </button>
+              <button id="ytmPlayPauseBtn" onclick="toggleMusicMasterPlay()" title="Putar / Jeda" class="w-14 h-14 rounded-full bg-gradient-to-br from-[#7c69ef] to-[#9b7ff5] text-white shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition">
+                <i id="ytmPlayPauseIcon" class="fa-solid fa-play text-lg ml-0.5"></i>
+              </button>
+              <button onclick="playNextSong()" title="Lagu Berikutnya" class="w-10 h-10 rounded-full glass-chip flex items-center justify-center hover:scale-105 active:scale-95 transition">
+                <i class="fa-solid fa-forward-step text-sm" style="color: var(--text-primary)"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Status & Download Audio -->
+          <div class="w-full pt-3 border-t flex items-center justify-between text-[11px]" style="border-color: var(--glass-border); color: var(--text-secondary)">
+            <span id="musicStatus" class="flex items-center gap-1.5 truncate">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Siap memutar musik
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="triggerDownload('mp3', 'audio')" class="glass-chip px-2.5 py-1 rounded-xl font-semibold hover:opacity-80" style="color: var(--accent)"><i class="fa-solid fa-download mr-1"></i>MP3</button>
+              <button onclick="triggerDownload('m4a', 'audio')" class="glass-chip px-2.5 py-1 rounded-xl font-semibold hover:opacity-80" style="color: var(--text-primary)"><i class="fa-solid fa-download mr-1"></i>M4A</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL KANAN: TAB BERIKUTNYA & LIRIK -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-5 flex flex-col h-[540px]">
+          <div class="flex items-center gap-2 border-b pb-3 mb-3" style="border-color: var(--glass-border)">
+            <button id="subTabQueueBtn" onclick="switchMusicSubTab('queue')" class="flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip-active transition">
+              <i class="fa-solid fa-list-ul mr-1.5"></i> Berikutnya
+            </button>
+            <button id="subTabLyricsBtn" onclick="switchMusicSubTab('lyrics')" class="flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip transition">
+              <i class="fa-solid fa-align-left mr-1.5"></i> Lirik Lagu
+            </button>
+          </div>
+
+          <!-- Sub-Tab 1: Daftar Lagu Khusus Musik -->
+          <div id="musicQueuePane" class="flex-1 overflow-y-auto space-y-2 pr-1">
+            <div id="musicPlaylist" class="space-y-2"></div>
+          </div>
+
+          <!-- Sub-Tab 2: Lirik Lagu -->
+          <div id="musicLyricsPane" class="hidden flex-1 overflow-y-auto pr-2 space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="lyricsSourceBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-xl" style="background: var(--accent-soft); color: var(--accent)">Lirik Otomatis</span>
+              <button onclick="refreshCurrentLyrics()" class="text-[11px] hover:underline" style="color: var(--text-secondary)"><i class="fa-solid fa-rotate-right mr-1"></i>Muat Ulang Lirik</button>
+            </div>
+            <div id="lyricsContentBox" class="text-sm sm:text-base leading-relaxed font-medium whitespace-pre-line py-2" style="color: var(--text-primary)">
+              Pilih lagu terlebih dahulu untuk menampilkan lirik di sini.
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -865,8 +917,35 @@
       return txt.value;
     }
 
-    async function searchYouTubeDirectV3(query) {
-      const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=16&regionCode=ID&q=${encodeURIComponent(query)}&key=${YT_API_KEY}`;
+    let currentMusicList = [];
+    let isMusicTabActive = false;
+
+    function cleanMusicTitle(rawTitle) {
+      return (rawTitle || "")
+        .replace(/\(Official\s*(Music\s*)?Video\)/gi, "")
+        .replace(/\[Official\s*(Music\s*)?Video\]/gi, "")
+        .replace(/\(Official\s*Audio\)/gi, "")
+        .replace(/\[Official\s*Audio\]/gi, "")
+        .replace(/\(Lyrics?\s*Video\)/gi, "")
+        .replace(/\(Lirik\)/gi, "")
+        .replace(/\bM\/V\b/gi, "")
+        .replace(/\bMV\b/g, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    function cleanArtistName(rawChannel) {
+      return (rawChannel || "")
+        .replace(/OfficialVEVO/gi, "")
+        .replace(/VEVO/gi, "")
+        .replace(/\s*-\s*Topic/gi, "")
+        .replace(/Official/gi, "")
+        .trim() || rawChannel;
+    }
+
+    async function searchYouTubeDirectV3(query, musicOnly = false) {
+      const catParam = musicOnly ? "&videoCategoryId=10" : "";
+      const sUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=18&regionCode=ID${catParam}&q=${encodeURIComponent(query)}&key=${YT_API_KEY}`;
       const sRes = await fetch(sUrl);
       const sData = await sRes.json();
       if (!sRes.ok) {
@@ -887,13 +966,17 @@
         }
       }
 
-      return items.filter(i => i.id && i.id.videoId).map(i => ({
-        id: i.id.videoId,
-        title: decodeHtmlEntities((i.snippet && i.snippet.title) || "YouTube Video"),
-        channel: decodeHtmlEntities((i.snippet && i.snippet.channelTitle) || "YouTube Channel"),
-        duration: durMap[i.id.videoId] || "HD",
-        thumb: `https://i.ytimg.com/vi/${i.id.videoId}/hqdefault.jpg`
-      }));
+      return items.filter(i => i.id && i.id.videoId).map(i => {
+        const rawT = decodeHtmlEntities((i.snippet && i.snippet.title) || "YouTube Video");
+        const rawC = decodeHtmlEntities((i.snippet && i.snippet.channelTitle) || "YouTube Channel");
+        return {
+          id: i.id.videoId,
+          title: musicOnly ? cleanMusicTitle(rawT) : rawT,
+          channel: musicOnly ? cleanArtistName(rawC) : rawC,
+          duration: durMap[i.id.videoId] || "HD",
+          thumb: `https://i.ytimg.com/vi/${i.id.videoId}/hqdefault.jpg`
+        };
+      });
     }
 
     function selectCategory(btnEl, query) {
@@ -904,6 +987,14 @@
       loadYouTubeFeed(query);
     }
 
+    function selectMusicMood(btnEl, query) {
+      document.querySelectorAll('.music-mood-chip').forEach(el => {
+        el.className = "music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip transition";
+      });
+      btnEl.className = "music-mood-chip shrink-0 px-3.5 py-1.5 rounded-2xl text-xs font-semibold glass-chip-active transition";
+      loadMusicOnlyFeed(query);
+    }
+
     async function loadYouTubeFeed(query = "trending indonesia") {
       const homeLoader = document.getElementById('homeLoader');
       const homeGrid = document.getElementById('homeGrid');
@@ -911,7 +1002,7 @@
       homeGrid.innerHTML = "";
 
       try {
-        const videos = await searchYouTubeDirectV3(query);
+        const videos = await searchYouTubeDirectV3(query, false);
         currentVideos = videos;
         if (currentVideos.length > 0) {
           renderAllViews();
@@ -926,13 +1017,26 @@
       }
     }
 
+    async function loadMusicOnlyFeed(query = "lagu pop indonesia hits terbaru") {
+      const musicContainer = document.getElementById('musicPlaylist');
+      musicContainer.innerHTML = `<div class="py-10 text-center text-xs" style="color: var(--text-secondary)"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Memuat daftar lagu musik...</div>`;
+      try {
+        const songs = await searchYouTubeDirectV3(query, true);
+        currentMusicList = songs;
+        renderMusicPlaylist();
+      } catch (err) {
+        musicContainer.innerHTML = `<div class="py-8 text-center text-xs text-rose-500">Gagal memuat lagu: ${err.message}</div>`;
+      }
+    }
+
     function handleSearch(e) {
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim();
-      if (q) {
-        if (document.getElementById('musicSection').classList.contains('hidden')) {
-          goHome(false);
-        }
+      if (!q) return;
+      if (isMusicTabActive) {
+        loadMusicOnlyFeed(q + " official audio");
+      } else {
+        goHome(false);
         loadYouTubeFeed(q);
       }
     }
@@ -978,23 +1082,34 @@
         </div>`;
       }).join('');
 
-      musicContainer.innerHTML = currentVideos.map((v, idx) => `
-        <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' style="animation-delay: ${Math.min(idx * 40, 450)}ms" class="animate-card-in glass-card p-3 rounded-2xl cursor-pointer flex items-center gap-3 group">
-          <div class="relative w-14 h-14 rounded-xl overflow-hidden shrink-0">
+      renderMusicPlaylist();
+    }
+
+    function renderMusicPlaylist() {
+      const musicContainer = document.getElementById('musicPlaylist');
+      const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
+      musicContainer.innerHTML = list.map((v, idx) => {
+        const isPlaying = activeVideoObj && activeVideoObj.id === v.id;
+        return `
+        <div onclick='playYouTubeMusic(${JSON.stringify(v).replace(/'/g, "&#39;")})' style="animation-delay: ${Math.min(idx * 35, 400)}ms; ${isPlaying ? 'border-color: var(--accent); background: var(--glass-hover);' : ''}" class="animate-card-in glass-card p-2.5 rounded-2xl cursor-pointer flex items-center gap-3 group">
+          <div class="relative w-12 h-12 rounded-xl overflow-hidden shrink-0">
             <img src="${v.thumb}" loading="lazy" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-black/35 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-              <i class="fa-solid fa-play text-white"></i>
+            <div class="absolute inset-0 bg-black/40 flex items-center justify-center ${isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition">
+              <i class="fa-solid ${isPlaying ? 'fa-volume-high text-[#9b7ff5]' : 'fa-play text-white'} text-xs"></i>
             </div>
           </div>
           <div class="overflow-hidden flex-1">
-            <h4 class="font-bold text-xs sm:text-sm truncate transition" style="color: var(--text-primary)">${v.title}</h4>
-            <p class="text-[11px] truncate mt-0.5" style="color: var(--text-secondary)">${v.channel} • ${v.duration}</p>
+            <h4 class="font-bold text-xs sm:text-sm truncate transition" style="color: ${isPlaying ? 'var(--accent)' : 'var(--text-primary)'}">${v.title}</h4>
+            <p class="text-[11px] truncate mt-0.5" style="color: var(--text-secondary)">${v.channel}</p>
           </div>
-        </div>
-      `).join('');
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded-lg shrink-0" style="color: var(--text-muted)">${v.duration}</span>
+        </div>`;
+      }).join('');
     }
 
     function goHome(stopPlayback = false) {
+      isMusicTabActive = false;
+      document.getElementById('searchInput').placeholder = "Telusuri video atau musik tanpa iklan...";
       if (stopPlayback) {
         videoPlayer.pause();
         syncAudio.pause();
@@ -1011,6 +1126,7 @@
     }
 
     function openWatchView(video) {
+      isMusicTabActive = false;
       document.getElementById('homeSection').classList.add('hidden');
       document.getElementById('musicSection').classList.add('hidden');
       document.getElementById('watchSection').classList.remove('hidden');
@@ -1020,6 +1136,8 @@
 
     function switchTab(tab) {
       if (tab === 'music') {
+        isMusicTabActive = true;
+        document.getElementById('searchInput').placeholder = "Cari judul lagu atau penyanyi...";
         document.getElementById('homeSection').classList.add('hidden');
         document.getElementById('watchSection').classList.add('hidden');
         document.getElementById('musicSection').classList.remove('hidden');
@@ -1029,9 +1147,95 @@
         document.getElementById('tabHomeDesktop').style.color = "var(--text-secondary)";
         document.getElementById('tabMusicMobile').style.color = "var(--accent)";
         document.getElementById('tabHomeMobile').style.color = "var(--text-secondary)";
+
+        if (currentMusicList.length === 0) {
+          loadMusicOnlyFeed("lagu pop indonesia hits terbaru");
+        }
       } else {
         goHome();
       }
+    }
+
+    function switchMusicSubTab(subTab) {
+      const qPane = document.getElementById('musicQueuePane');
+      const lPane = document.getElementById('musicLyricsPane');
+      const qBtn = document.getElementById('subTabQueueBtn');
+      const lBtn = document.getElementById('subTabLyricsBtn');
+      if (subTab === 'lyrics') {
+        qPane.classList.add('hidden');
+        lPane.classList.remove('hidden');
+        lBtn.className = "flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip-active transition";
+        qBtn.className = "flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip transition";
+      } else {
+        lPane.classList.add('hidden');
+        qPane.classList.remove('hidden');
+        qBtn.className = "flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip-active transition";
+        lBtn.className = "flex-1 py-2 rounded-2xl text-xs font-bold uppercase tracking-wider glass-chip transition";
+      }
+    }
+
+    async function fetchLyricsForSong(title, artist) {
+      const lyricsBox = document.getElementById('lyricsContentBox');
+      const badge = document.getElementById('lyricsSourceBadge');
+      lyricsBox.innerHTML = `<div class="py-8 text-center text-xs" style="color: var(--text-secondary)"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Mencari lirik lagu...</div>`;
+
+      let cleanSong = title;
+      let cleanSinger = artist;
+      if (title.includes(" - ")) {
+        const parts = title.split(" - ");
+        cleanSinger = parts[0].trim();
+        cleanSong = parts.slice(1).join(" - ").trim();
+      }
+      cleanSong = cleanSong.replace(/\(feat\..*?\)/gi, "").replace(/ft\..*/gi, "").trim();
+
+      // 1. Coba LRCLIB API (database lirik musik tercepat & akurat)
+      try {
+        const lrcRes = await fetch(`https://lrclib.net/api/search?track_name=${encodeURIComponent(cleanSong)}&artist_name=${encodeURIComponent(cleanSinger)}`);
+        if (lrcRes.ok) {
+          const lrcList = await lrcRes.json();
+          if (Array.isArray(lrcList) && lrcList.length > 0 && lrcList[0].plainLyrics) {
+            badge.textContent = `Lirik • ${lrcList[0].trackName || cleanSong}`;
+            lyricsBox.textContent = lrcList[0].plainLyrics;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // 2. Fallback pencarian umum LRCLIB
+      try {
+        const lrcRes2 = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(cleanSong + " " + cleanSinger)}`);
+        if (lrcRes2.ok) {
+          const lrcList2 = await lrcRes2.json();
+          if (Array.isArray(lrcList2) && lrcList2.length > 0 && lrcList2[0].plainLyrics) {
+            badge.textContent = `Lirik • ${lrcList2[0].trackName || cleanSong}`;
+            lyricsBox.textContent = lrcList2[0].plainLyrics;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // 3. Fallback Lyrics.ovh
+      try {
+        const ovhRes = await fetch(`https://api.lyrics.ovh/v1/${encodeURIComponent(cleanSinger)}/${encodeURIComponent(cleanSong)}`);
+        if (ovhRes.ok) {
+          const ovhData = await ovhRes.json();
+          if (ovhData && ovhData.lyrics) {
+            badge.textContent = `Lirik • ${cleanSong}`;
+            lyricsBox.textContent = ovhData.lyrics;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      badge.textContent = "Lirik Belum Tersedia";
+      lyricsBox.innerHTML = `<div class="py-6 text-center text-xs space-y-2" style="color: var(--text-secondary)">
+        <p>Lirik untuk <b>${cleanSong}</b> belum ditemukan di database.</p>
+        <a href="https://www.google.com/search?q=lirik+${encodeURIComponent(cleanSong + ' ' + cleanSinger)}" target="_blank" class="inline-block px-3 py-1.5 rounded-xl font-semibold" style="background: var(--accent-soft); color: var(--accent)">Cari Lirik di Google</a>
+      </div>`;
+    }
+
+    function refreshCurrentLyrics() {
+      if (activeVideoObj) fetchLyricsForSong(activeVideoObj.title, activeVideoObj.channel);
     }
 
     async function playYouTubeVideo(video, preserveTime = 0, requestedQuality = null) {
@@ -1098,52 +1302,89 @@
       playYouTubeVideo(activeVideoObj, videoPlayer.currentTime, selectedQ);
     }
 
+    let musicModeType = "none"; // "html5" or "fallback"
     let musicFallbackPlaying = false;
 
+    function setMasterPlayIcon(isPlaying) {
+      document.getElementById('ytmPlayPauseIcon').className = isPlaying ? "fa-solid fa-pause text-lg" : "fa-solid fa-play text-lg ml-0.5";
+    }
+
     function activateMusicFallback(video) {
-      const fbBox = document.getElementById('musicFallbackBox');
+      musicModeType = "fallback";
       const fbFrame = document.getElementById('musicFallbackFrame');
       audioPlayer.pause();
       audioPlayer.classList.add('hidden');
-      fbBox.classList.remove('hidden');
       fbFrame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`;
       musicFallbackPlaying = true;
-      document.getElementById('musicFallbackIcon').className = "fa-solid fa-pause";
-      document.getElementById('musicFallbackBtnText').textContent = "Jeda Lagu";
-      document.getElementById('musicStatus').textContent = "Memutar audio bebas iklan";
+      setMasterPlayIcon(true);
+      document.getElementById('musicStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Memutar lagu`;
     }
 
-    function toggleMusicFallbackPlay() {
-      const fbFrame = document.getElementById('musicFallbackFrame');
-      if (!activeVideoObj) return;
-      if (musicFallbackPlaying) {
-        fbFrame.src = "";
-        musicFallbackPlaying = false;
-        document.getElementById('musicFallbackIcon').className = "fa-solid fa-play";
-        document.getElementById('musicFallbackBtnText').textContent = "Putar Ulang";
-        document.getElementById('musicStatus').textContent = "Dijeda";
+    function toggleMusicMasterPlay() {
+      if (!activeVideoObj) {
+        const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
+        if (list.length > 0) playYouTubeMusic(list[0]);
+        return;
+      }
+      if (musicModeType === "html5") {
+        if (audioPlayer.paused) {
+          audioPlayer.play();
+          setMasterPlayIcon(true);
+        } else {
+          audioPlayer.pause();
+          setMasterPlayIcon(false);
+        }
       } else {
-        fbFrame.src = `https://www.youtube-nocookie.com/embed/${activeVideoObj.id}?autoplay=1&rel=0&playsinline=1`;
-        musicFallbackPlaying = true;
-        document.getElementById('musicFallbackIcon').className = "fa-solid fa-pause";
-        document.getElementById('musicFallbackBtnText').textContent = "Jeda Lagu";
-        document.getElementById('musicStatus').textContent = "Memutar audio bebas iklan";
+        const fbFrame = document.getElementById('musicFallbackFrame');
+        if (musicFallbackPlaying) {
+          fbFrame.src = "";
+          musicFallbackPlaying = false;
+          setMasterPlayIcon(false);
+          document.getElementById('musicStatus').textContent = "Dijeda";
+        } else {
+          fbFrame.src = `https://www.youtube-nocookie.com/embed/${activeVideoObj.id}?autoplay=1&rel=0&playsinline=1`;
+          musicFallbackPlaying = true;
+          setMasterPlayIcon(true);
+          document.getElementById('musicStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Memutar lagu`;
+        }
       }
     }
 
+    function playNextSong() {
+      const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
+      if (!list.length) return;
+      const idx = list.findIndex(item => activeVideoObj && item.id === activeVideoObj.id);
+      const next = list[(idx + 1) % list.length];
+      playYouTubeMusic(next);
+    }
+
+    function playPrevSong() {
+      const list = currentMusicList.length > 0 ? currentMusicList : currentVideos;
+      if (!list.length) return;
+      const idx = list.findIndex(item => activeVideoObj && item.id === activeVideoObj.id);
+      const prev = list[(idx - 1 + list.length) % list.length];
+      playYouTubeMusic(prev);
+    }
+
+    audioPlayer.addEventListener('ended', playNextSong);
+    audioPlayer.addEventListener('play', () => setMasterPlayIcon(true));
+    audioPlayer.addEventListener('pause', () => setMasterPlayIcon(false));
+
     async function playYouTubeMusic(video) {
       activeVideoObj = video;
+      renderMusicPlaylist();
       updateMediaSession(video);
       videoPlayer.pause();
       syncAudio.pause();
 
-      const fbBox = document.getElementById('musicFallbackBox');
       const fbFrame = document.getElementById('musicFallbackFrame');
 
       document.getElementById('currentMusicTitle').textContent = video.title;
       document.getElementById('currentMusicArtist').textContent = video.channel;
       document.getElementById('musicThumb').src = video.thumb;
-      document.getElementById('musicStatus').textContent = "Menyiapkan audio...";
+      document.getElementById('musicThumbBg').src = video.thumb;
+      document.getElementById('musicStatus').textContent = "Menyiapkan lagu...";
+      fetchLyricsForSong(video.title, video.channel);
 
       const streamData = await resolveDirectStreams(video.id);
       let candidateAudio = null;
@@ -1159,14 +1400,15 @@
       }
 
       if (candidateAudio) {
-        fbBox.classList.add('hidden');
+        musicModeType = "html5";
         fbFrame.src = "";
         audioPlayer.classList.remove('hidden');
         audioPlayer.onerror = () => activateMusicFallback(video);
         audioPlayer.src = candidateAudio;
         try {
           await audioPlayer.play();
-          document.getElementById('musicStatus').textContent = "Memutar audio (Layar mati aktif)";
+          setMasterPlayIcon(true);
+          document.getElementById('musicStatus').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Audio HD (Layar mati aktif)`;
         } catch (e) {
           activateMusicFallback(video);
         }
